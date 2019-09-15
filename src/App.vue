@@ -1,5 +1,6 @@
 <template>
   <div id="app">
+    <div class="staging">{{msg}}</div>
     <div id="nav">
       <router-link to="/">Home</router-link> |
       <router-link to="/about">About</router-link>
@@ -8,7 +9,22 @@
   </div>
 </template>
 
+<script>
+export default {
+  data(){
+    return {
+      msg: process.env.VUE_APP_TITLE
+    }
+  }
+}
+</script>
+
 <style lang="scss">
+
+.staging{
+  background-color: yellow;
+}
+
 #app {
   font-family: 'Avenir', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;

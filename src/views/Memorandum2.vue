@@ -1,5 +1,6 @@
 <template>
     <div>
+        <h2>Bruno Cardeñosa</h2>
         <view-generator :name="name" :fields="fields" :model="model" :search="search" :orderOptions="orderOptions">
             <template v-slot:postSearch>
                 <div>
@@ -54,7 +55,7 @@ export default {
                 value: '-date', text: 'Fecha descendente'
             },
             {
-                value: '+date', text: 'Fecha ascendente'
+                value: 'date', text: 'Fecha ascendente'
             },
         ],
         model: {
@@ -98,9 +99,7 @@ export default {
     },
     async handleModel(){
         const model = {...this.$store.getters['memorandum/item']}
-        model.author = 'miguel'
-        //model.date = model.date || new Date()
-        //model.tea_id = this.$route.params._id
+        model.tea_id = this.$route.params.tea_id
         if(!model._id){
             await this.$store.dispatch('memorandum/post', model)
         }else{
@@ -111,7 +110,7 @@ export default {
     last(days){
         const dateInit = dayjs().subtract(days, 'day').format('YYYY-MM-DD')
         // eslint-disable-next-line
-        this.$router.push({query: {dateInit}}).catch(err => {})
+        this.$router.replace({query: {dateInit}}).catch(err => {})
     }
   }
 }
