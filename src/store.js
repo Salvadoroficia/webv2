@@ -5,7 +5,7 @@ import {createApiStore, m2mApiStore} from './apify'
 Vue.use(Vuex)
 
 const prefix = process.env.VUE_APP_API_URI
-const tea = createApiStore(prefix + '/tea')
+const tea = createApiStore(prefix + '/api/protected/tea')
 const memorandum = createApiStore(prefix + '/api/protected/memorandum', ()=>{
   return {text: '', date: new Date()}
 })

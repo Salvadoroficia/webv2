@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h2>Bruno Cardeñosa</h2>
+        <h2>Miguel Alarcos</h2>
         <view-generator :name="name" :fields="fields" :model="model" :search="search" :orderOptions="orderOptions">
             <template v-slot:postSearch>
                 <div>

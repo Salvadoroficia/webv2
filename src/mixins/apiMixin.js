@@ -4,13 +4,12 @@ import dayjs from "dayjs"
 export default {
     created(){
         const query = {...this.$route.params, ...this.$route.query, fields: this.fields}
-        this.$store.dispatch(this.name + '/fetch', {/*tea_id: this.$route.params._id,*/ ...query})
+        this.$store.dispatch(this.name + '/fetch', {...query})
     },
     watch: {
         '$route'(to){
             const query = {...this.$route.params, ...to.query, fields: this.fields}
-            this.$store.dispatch(this.name + '/fetch', {/*tea_id: this.$route.params._id,*/ ...query})
-            console.log('fetch')
+            this.$store.dispatch(this.name + '/fetch', {...query})
         }
     },
     computed: {
@@ -27,7 +26,6 @@ export default {
                     query[key] = dayjs(query[key]).format('YYYY-MM-DD')
                 }                
             }
-            query = {...this.$route.params, ...query}
             this.$router.replace({query})
         }
     }
