@@ -9,6 +9,7 @@
                 </div>
             </template>
             <template v-slot:preList>
+                <b-button class="mt-3 mr-3" variant="outline-danger" @click="programateWeek()">Programar próxima semana</b-button>
                 <div>
                     Escribe una nueva entrada en el memorandum:
                     <form-generator :getter="model.getter" :mutation="model.mutation" :schema="model.schema" @input="handleModel()"></form-generator>
@@ -16,12 +17,14 @@
             </template>
             <template v-slot:displayItem="{item}">
                 <b-card class="mt-2">
+                    <h3 style="float: right">{{dayOfWeek(item.date)}}</h3>
                     <div class="author">{{item.author}}</div>
                     <div class="date">{{item.date | myDate}}</div>
                     <div class="text">
                         {{item.text}}
                     </div>
-                    <b-button @click="edit(item._id)">editar</b-button>
+                    <b-button variant="outline-secondary" size="sm" @click="edit(item._id)">editar</b-button>
+                    <b-button style="float: right" variant="outline-danger" size="sm" @click="remove(item._id)">eliinar</b-button>
                 </b-card>
             </template>
         </view-generator>
@@ -48,6 +51,7 @@ export default {
     },
     data: function(){
     return {
+        selected: null,
         name: 'memorandum',
         fields: ['text', 'author', 'date'],
         orderOptions: [
@@ -94,7 +98,30 @@ export default {
     }
   },
   methods: {
+    dayOfWeek(date){
+        return dayjs(date).format('ddd')
+    },
+    async programateWeek(){
+        const tea_id = this.$route.params.tea_id
+        const dd = dayjs().day()
+        const monday = dayjs().add(7-dd+1, 'day')
+        await this.$store.dispatch('memorandum/postMany', 
+            [
+                {tea_id, text: 'Lunes', date: monday.toDate()}, 
+                {tea_id, text: 'Martes', date: monday.add(1, 'day').toDate()},
+                {tea_id, text: 'Miércoles', date: monday.add(2, 'day').toDate()},
+                {tea_id, text: 'Jueves', date: monday.add(3, 'day').toDate()},
+                {tea_id, text: 'Viernes', date: monday.add(4, 'day').toDate()}
+            ])
+        //this.fetch()
+        const query = {...this.$route.params, ...this.$route.query, fields: this.fields}
+        this.$store.dispatch(this.name + '/fetch', {...query})
+    },
+    remove(_id){
+        this.$store.dispatch('memorandum/delete', _id)
+    },
     edit(_id){
+        this.selected = _id
         this.$store.commit('memorandum/editItem', _id)
     },
     async handleModel(){

@@ -18,6 +18,11 @@ export default {
         }
     },
     methods: {
+        //pensar en quitarlo
+        fetch(){
+            const query = {...this.$route.params, ...this.$route.query, fields: this.fields}
+            this.$store.dispatch(this.name + '/fetch', {...query})
+        },
         handleSearch(){
             let query = {...this.$store.getters[this.name + '/search']}
             const keys = Object.keys(query)

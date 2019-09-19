@@ -13,6 +13,7 @@ import bcollapse from 'bootstrap-vue/es/components/collapse/collapse'
 import dtoggle from 'bootstrap-vue/es/directives/toggle/toggle'
 import bselect from 'bootstrap-vue/es/components/form-select/form-select'
 import bcard from 'bootstrap-vue/es/components/card/card'
+import { BVToastPlugin } from 'bootstrap-vue'
 
 import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap-vue/dist/bootstrap-vue.css'
@@ -30,4 +31,5 @@ Vue.component('b-collapse', bcollapse)
 Vue.directive('b-toggle', dtoggle)
 Vue.component('b-form-select', bselect)
 Vue.component('b-card', bcard)
+Vue.use(BVToastPlugin)
 

@@ -1,10 +1,15 @@
 <template>
-    <div>
+    <div>        
         <view-generator :name="name" :fields="fields" :search="search" :orderOptions="orderOptions">
             <template v-slot:displayItem="{item}">
-                <b-card class="mt-2">
-                    <div class="name">{{item.name + ' ' + item.surname}}</div>
-                    <router-link :to="{name: 'memorandum', params: {tea_id: item._id}}">Acceder al memorándum</router-link>
+                <b-card class="mt-2" style="cursor: pointer" >
+                    <div @click="select(item._id)" class="name">{{item.name + ' ' + item.surname}}</div>
+                    <div v-show="selected === item._id">
+                        <hr>
+                        <router-link :to="{name: 'memorandum', params: {tea_id: item._id}}">Acceder al memorándum</router-link>
+                        <div>Ver hoja de asociado</div>
+                        <div>Consultar programación</div>
+                    </div>
                 </b-card>
             </template>
         </view-generator>
@@ -17,10 +22,17 @@ import StringInput from '@/components/formify/String'
 
 export default {
     components: {
-        ViewGenerator
+        ViewGenerator,
+    },
+    methods: {
+        select(_id){
+            this.$store.commit('memorandum/reset')
+            this.selected = _id
+        }
     },
     data: function(){
     return {
+        selected: null,
         name: 'tea',
         fields: ['name', 'surname'],
         orderOptions: [

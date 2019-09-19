@@ -121,6 +121,7 @@ function makeApiMutations(initialModel){
         newItem(state, item){
             state.item = item
             state.items = {...state.items, [item._id]: JSON.parse(JSON.stringify(item))}
+            //state.items = {[item._id]: item, ...state.items.filter(x=>x._id !== item._id)}
             state.itemList = Object.keys(state.items)
         },
         newItems(state, items){
@@ -142,6 +143,12 @@ function makeApiMutations(initialModel){
         },
         editItem(state, _id){
             state.item = {...state.items[_id]}
+        },        
+        removeItem(state, _id){
+            // eslint-disable-next-line
+            let {[_id]:_, ...rest} = state.items
+            state.items = rest
+            state.itemList = state.itemList.filter(x => x !== _id)
         },
         resetModel(state){
             if(initialModel){
@@ -156,7 +163,12 @@ function makeApiMutations(initialModel){
         reset(state){
             state.items = {}
             state.itemList = []
-            state.item = {}
+            //state.item = {}
+            if(initialModel){
+                state.item = initialModel()
+            }else{
+                state.item = {}
+            }
             state.search = {}
         }
     }
@@ -192,6 +204,16 @@ function makeApiCalls(path){
                 commit('setToast', {text: err.response.data.error, variant: 'error'}, {root: true})
             }
         },
+        async postMany({commit, rootState}, arr){
+            try{
+                await axios.post(path, arr, {
+                    headers: {Authorization: "Bearer " + rootState.JWT}
+                })
+                commit('toast', {text: 'Datos guardados con éxito', variant: 'success'}, {root: true})
+            }catch(err){
+                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+            }
+        },
         async post({commit, rootState}, body){
             delete body._id
             try{
@@ -212,6 +234,18 @@ function makeApiCalls(path){
                 })
                 body._id = _id
                 commit('updateItem', body)
+                commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
+            }catch(err){
+                console.log(err)
+                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+            }
+        },
+        async delete({commit, rootState}, _id){
+            try{
+                await axios.delete(path + '/'  + _id, {
+                    headers: {Authorization: "Bearer " + rootState.JWT}
+                })
+                commit('removeItem', _id)
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
                 console.log(err)
