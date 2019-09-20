@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h2>Miguel Alarcos</h2>
+        <h2>{{userName.name}}</h2>
         <view-generator :name="name" :fields="fields" :model="model" :search="search" :orderOptions="orderOptions">
             <template v-slot:postSearch>
                 <div>
@@ -43,6 +43,11 @@ export default {
     components: {
         ViewGenerator,
         FormGenerator
+    },
+    computed: {
+        userName(){
+            return this.$store.getters['tea/itemById'](this.$route.params.tea_id)
+        }
     },
     filters: {
         myDate(date){

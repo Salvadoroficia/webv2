@@ -13,7 +13,7 @@
 export default {
   data(){
     return {
-      msg: process.env.VUE_APP_TITLE
+      msg: process.env.VUE_APP_TITLE + ' - ' + process.env.VUE_APP_API_URI
     }
   },
   computed: {

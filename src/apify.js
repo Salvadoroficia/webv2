@@ -99,6 +99,9 @@ function createApiStore(path, initialModel){
             item: (state) =>{
                 return state.item
             },
+            itemById: (state) => (_id) => {
+                return state.items[_id]
+            },
             search: (state) =>{
                 return state.search
             },
