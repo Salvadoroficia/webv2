@@ -12,7 +12,8 @@
                 <b-button class="mt-3 mr-3" variant="outline-danger" @click="programateWeek()">Programar próxima semana</b-button>
                 <div>
                     Escribe una nueva entrada en el memorandum:
-                    <form-generator :getter="model.getter" :mutation="model.mutation" :schema="model.schema" @input="handleModel()"></form-generator>
+                    <form-generator :getter="model.getter" :mutation="model.mutation" :schema="model.schema" 
+                                    @input="handleModel()" @debounce="handleDebounced()"></form-generator>
                 </div>
             </template>
             <template v-slot:displayItem="{item}">
@@ -128,6 +129,15 @@ export default {
     edit(_id){
         this.selected = _id
         this.$store.commit('memorandum/editItem', _id)
+    },
+    async handleDebounced(){
+        const model = {...this.$store.getters['memorandum/item']}
+        model.tea_id = this.$route.params.tea_id
+        if(!model._id){
+            await this.$store.dispatch('memorandum/post', model)
+        }else{
+            await this.$store.dispatch('memorandum/patch', {_id: model._id, body: model})
+        }
     },
     async handleModel(){
         const model = {...this.$store.getters['memorandum/item']}

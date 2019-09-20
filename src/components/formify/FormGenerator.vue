@@ -10,7 +10,7 @@
                     >
                         <component :getter="getter"
                                    :validate="validate"
-                                   @input="validate($event)"
+                                   @input="debounce()"
                                    :mutation="mutation"
                                    :name="key" 
                                    :placeholder="schema[key].placeholder" 
@@ -26,8 +26,19 @@
 </template>
 
 <script>
+import debounce from 'lodash.debounce'
+
 export default {
-    props: ['schema', 'getter', 'mutation'],
+    props: ['schema', 'getter', 'mutation', 'debounceTime'],
+    created(){
+        this.stream = debounce(()=>{
+            if(this.$refs.observer.validate())
+                this.$emit('debounce')
+        }, this.debounceTime || 3000)
+    },
+    destroyed(){
+        this.stream.cancel()
+    },
     mounted(){
         this.$refs.observer.validate()
     },
@@ -37,9 +48,9 @@ export default {
         }
     },
     methods: {
-        //handleInput(validate, v){
-        //    validate(v)
-        //},
+        debounce(){
+            this.stream()
+        },
         state(errors){
             return errors.length === 0? true: false
         },

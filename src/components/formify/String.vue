@@ -7,7 +7,7 @@
 <script>
  
 export default {
-    props: ['name', 'value', 'state', 'placeholder', 'getter', 'mutation'],
+    props: ['name', 'value', 'state', 'placeholder', 'getter', 'mutation', 'validate'],
     computed: {
         x: {
             get(){
@@ -17,6 +17,11 @@ export default {
                 this.$store.commit(this.mutation, {name: this.name, value: v})
                 this.$emit('input', v)
             }
+        }
+    },
+    watch: {
+        x(newVal){
+            this.validate(newVal)
         }
     }
 }

@@ -15,7 +15,7 @@ export default {
             },
             set(v){
                 this.$store.commit(this.mutation, {name: this.name, value: v})
-                //this.$emit('input', v)
+                this.$emit('input', v)
             }
         }
     },
