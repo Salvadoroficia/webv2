@@ -31,9 +31,10 @@ import debounce from 'lodash.debounce'
 export default {
     props: ['schema', 'getter', 'mutation', 'debounceTime'],
     created(){
-        this.stream = debounce(()=>{
-            if(this.$refs.observer.validate())
+        this.stream = debounce(async ()=>{
+            if(await this.$refs.observer.validate()){
                 this.$emit('debounce')
+            }
         }, this.debounceTime || 3000)
     },
     destroyed(){
