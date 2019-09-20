@@ -1,6 +1,6 @@
 <template>
     <div>
-        <ValidationObserver v-slot="{ valid }">
+        <ValidationObserver ref="observer" v-slot="{ invalid, validate }">
             <div v-for="key in keys" :key="key">
                 <ValidationProvider :name="schema[key].name" :rules="schema[key].rule" v-slot="{ validate, errors }">                    
                     <b-form-group
@@ -9,6 +9,7 @@
                         :state="state(errors)"
                     >
                         <component :getter="getter"
+                                   :validate="validate"
                                    @input="validate($event)"
                                    :mutation="mutation"
                                    :name="key" 
@@ -19,7 +20,7 @@
                     </b-form-group>
                 </ValidationProvider>
             </div>
-            <button :disabled="!valid" @click="onSubmit">Submit</button>
+            <b-button :disabled="invalid" @click="onSubmit">Submit</b-button>
         </ValidationObserver>
     </div>    
 </template>
@@ -27,6 +28,9 @@
 <script>
 export default {
     props: ['schema', 'getter', 'mutation'],
+    mounted(){
+        this.$refs.observer.validate()
+    },
     computed: {
         keys(){
             return Object.keys(this.schema)
