@@ -38,7 +38,7 @@ function m2mApiStore(path){
                     })
                     commit('newItems', response.data)
                 }catch(err){
-                    commit('setToast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                    commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
                 }
             },
             async getRight({commit, rootState}, {_id, fields}){
@@ -52,7 +52,7 @@ function m2mApiStore(path){
                     })
                     commit('newItems', response.data)
                 }catch(err){
-                    commit('setToast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                    commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
                 }
             },
             async post({commit, rootState}, body){
@@ -204,7 +204,7 @@ function makeApiCalls(path){
                 })
                 commit('newItems', response.data)
             }catch(err){
-                commit('setToast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
             }
         },
         async postMany({commit, rootState}, arr){
@@ -251,7 +251,7 @@ function makeApiCalls(path){
                 commit('removeItem', _id)
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
-                console.log(err)
+                console.log(err.response.data)
                 commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
             }
         }
