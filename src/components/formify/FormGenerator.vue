@@ -56,6 +56,7 @@ export default {
             return errors.length === 0? true: false
         },
         onSubmit(){
+            this.stream.cancel()
             this.$emit('input')
         }
     }
