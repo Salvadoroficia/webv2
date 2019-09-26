@@ -123,9 +123,8 @@ function makeApiMutations(initialModel){
     return {
         newItem(state, item){
             state.item = item
-            //state.items = {...state.items, [item._id]: item}
-            state.items = {[item._id]: item, ...state.items}
-            state.itemList = Object.keys(state.items)
+            state.items = {...state.items, [item._id]: item}            
+            state.itemList = [item._id, ...state.itemList]
         },
         newItems(state, items){
             state.items = items.reduce((obj, v)=>{
