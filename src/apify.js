@@ -123,8 +123,8 @@ function makeApiMutations(initialModel){
     return {
         newItem(state, item){
             state.item = item
-            state.items = {...state.items, [item._id]: JSON.parse(JSON.stringify(item))}
-            //state.items = {[item._id]: item, ...state.items.filter(x=>x._id !== item._id)}
+            //state.items = {...state.items, [item._id]: item}
+            state.items = {[item._id]: item, ...state.items}
             state.itemList = Object.keys(state.items)
         },
         newItems(state, items){
@@ -181,6 +181,7 @@ function makeApiCalls(path){
     return {
         async fetchOne({commit, rootState}, {_id, query}){
             try{
+                commit('loading', true, {root: true})
                 const response = await axios.get(path + '/' + _id, {
                     headers: { Authorization: "Bearer " + rootState.JWT },
                     params: query,
@@ -188,13 +189,18 @@ function makeApiCalls(path){
                         return qs.stringify(params, {arrayFormat: 'comma' })
                     }
                 })
-                commit('newItem', response.data)
+                console.log(response.data)
+                commit('newItems', [response.data])
+                //commit('newItem', response.data)
             }catch(err){
-                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+            }finally{
+                commit('loading', false, {root: true})
             }
         },
         async fetch({commit, rootState}, query){
             try{
+                console.log('fetch', query)
                 const response = await axios.get(path, {
                     headers: { Authorization: "Bearer " + rootState.JWT },
                     params: query,
@@ -204,7 +210,7 @@ function makeApiCalls(path){
                 })
                 commit('newItems', response.data)
             }catch(err){
-                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         },
         async postMany({commit, rootState}, arr){
@@ -214,7 +220,7 @@ function makeApiCalls(path){
                 })
                 commit('toast', {text: 'Datos guardados con éxito', variant: 'success'}, {root: true})
             }catch(err){
-                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         },
         async post({commit, rootState}, body){
@@ -227,7 +233,7 @@ function makeApiCalls(path){
                 commit('newItem', body)
                 commit('toast', {text: 'Datos guardados con éxito', variant: 'success'}, {root: true})
             }catch(err){
-                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         },
         async patch({commit, rootState}, {_id, body}){
@@ -240,7 +246,7 @@ function makeApiCalls(path){
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
                 console.log(err)
-                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         },
         async delete({commit, rootState}, _id){
@@ -252,7 +258,7 @@ function makeApiCalls(path){
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
                 console.log(err.response.data)
-                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         }
     }

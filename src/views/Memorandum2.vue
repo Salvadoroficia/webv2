@@ -1,34 +1,39 @@
 <template>
     <div>
-        <h2>{{userName.name}}</h2>
-        <view-generator :name="name" :fields="fields" :model="model" :search="search" :orderOptions="orderOptions">
-            <template v-slot:postSearch>
-                <div>
-                    <b-button class="mt-3 mr-3" variant="outline-primary" @click="last(7)">Últimos 7 días</b-button>
-                    <b-button class="mt-3" variant="outline-primary" @click="last(30)">Último mes</b-button>
-                </div>
-            </template>
-            <template v-slot:preList>
-                <b-button class="mt-3 mr-3" variant="outline-danger" @click="programateWeek()">Programar próxima semana</b-button>
-                <div>
-                    Escribe una nueva entrada en el memorandum:
-                    <form-generator :getter="model.getter" :mutation="model.mutation" :schema="model.schema" 
-                                    @input="handleModel()" @debounce="handleDebounced()"></form-generator>
-                </div>
-            </template>
-            <template v-slot:displayItem="{item}">
-                <b-card class="mt-2">
-                    <h3 style="float: right">{{dayOfWeek(item.date)}}</h3>
-                    <div class="author">{{item.author}}</div>
-                    <div class="date">{{item.date | myDate}}</div>
-                    <div class="text">
-                        {{item.text}}
+        <div v-if="loading">
+            loading...
+        </div>
+        <div v-else>
+            <h2>{{userName.name}}</h2>
+            <view-generator :name="name" :fields="fields" :model="model" :search="search" :orderOptions="orderOptions">
+                <template v-slot:postSearch>
+                    <div>
+                        <b-button class="mt-3 mr-3" variant="outline-primary" @click="last(7)">Últimos 7 días</b-button>
+                        <b-button class="mt-3" variant="outline-primary" @click="last(30)">Último mes</b-button>
                     </div>
-                    <b-button variant="outline-secondary" size="sm" @click="edit(item._id)">editar</b-button>
-                    <b-button style="float: right" variant="outline-danger" size="sm" @click="remove(item._id)">eliinar</b-button>
-                </b-card>
-            </template>
-        </view-generator>
+                </template>
+                <template v-slot:preList>
+                    <b-button class="mt-3 mr-3" variant="outline-danger" @click="programateWeek()">Programar próxima semana</b-button>
+                    <div>
+                        Escribe una nueva entrada en el memorandum:
+                        <form-generator :getter="model.getter" :mutation="model.mutation" :schema="model.schema" 
+                                        @input="handleModel()" @debounce="handleDebounced()"></form-generator>
+                    </div>
+                </template>
+                <template v-slot:displayItem="{item}">
+                    <b-card class="mt-2">
+                        <h3 style="float: right">{{dayOfWeek(item.date)}}</h3>
+                        <div class="author">{{item.author}}</div>
+                        <div class="date">{{item.date | myDate}}</div>
+                        <div class="text">
+                            {{item.text}}
+                        </div>
+                        <b-button v-if="isAuthor(item) && notTimeOut(item)" variant="outline-secondary" size="sm" @click="edit(item._id)">editar</b-button>
+                        <b-button v-if="isAuthor(item) && item.text === ''" style="float: right" variant="outline-danger" size="sm" @click="remove(item._id)">eliinar</b-button>
+                    </b-card>
+                </template>
+            </view-generator>
+        </div>
     </div>   
 </template>
 
@@ -46,6 +51,9 @@ export default {
         FormGenerator
     },
     computed: {
+        loading(){
+            return this.$store.state.loading
+        },
         userName(){
             return this.$store.getters['tea/itemById'](this.$route.params.tea_id)
         }
@@ -59,7 +67,7 @@ export default {
     return {
         selected: null,
         name: 'memorandum',
-        fields: ['text', 'author', 'date'],
+        fields: ['text', 'author', 'date', 'userId'],
         orderOptions: [
             {
                 value: '-date', text: 'Fecha descendente'
@@ -103,7 +111,17 @@ export default {
         }
     }
   },
+  created(){
+    this.$store.dispatch('tea/fetchOne', {_id: this.$route.params.tea_id, query: {fields: ['name']}})
+  },
   methods: {
+    notTimeOut(item){
+        const date = dayjs().subtract(7, 'day')
+        return dayjs(item.date).isAfter(date)
+    },
+    isAuthor(item){
+        return item.userId === this.$store.state.userId
+    },
     dayOfWeek(date){
         return dayjs(date).format('ddd')
     },
@@ -175,5 +193,6 @@ export default {
 .text{
     margin-top: 10px;
     font-size: 12pt;
+    white-space: pre-line; 
 }
 </style>

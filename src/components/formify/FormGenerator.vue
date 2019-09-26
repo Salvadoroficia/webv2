@@ -13,6 +13,7 @@
                                    @input="debounce()"
                                    :mutation="mutation"
                                    :name="key" 
+                                   :vid="key"
                                    :placeholder="schema[key].placeholder" 
                                    :is="schema[key].component" 
                                    :opts="schema[key].opts" 
