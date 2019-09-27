@@ -5,8 +5,8 @@
             <p id="profile-name" class="profile-name-card"></p>
             <form class="form-signin">
                 <span id="reauth-email" class="reauth-email"></span>
-                <input name="email" type="email" id="inputEmail" class="form-control" placeholder="Email address" autofocus>
-                <input name="password" type="password" id="inputPassword" class="form-control" placeholder="Password">
+                <input v-model="email" name="email" type="email" id="inputEmail" class="form-control" placeholder="Email address" autofocus>
+                <input v-model="password" name="password" type="password" id="inputPassword" class="form-control" placeholder="Password">
                 <button class="btn btn-lg btn-primary btn-block btn-signin" @click="handle($event)">Sign in</button>
             </form>
             <a href="#" class="forgot-password">
@@ -20,10 +20,17 @@
 
 export default {
   name: 'LoginForm',
+  data(){
+      return {
+          email: null,
+          password: null
+      }
+  },
   methods: {
       handle(e){
           e.preventDefault()
-          this.$router.push({name: 'tea'})
+          this.$store.dispatch('login', {email: this.email, password: this.password})
+          //this.$router.push({name: 'tea'})
       }
   }
 }

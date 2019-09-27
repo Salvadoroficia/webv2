@@ -1,6 +1,8 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
 import {createApiStore, m2mApiStore} from './apify'
+import axios from 'axios'
+import router from './router'
 
 Vue.use(Vuex)
 
@@ -26,12 +28,30 @@ export default new Vuex.Store({
     msg: null,
     toast: '',
     loading: false,
-    userId: 'th@k.es',
-    //terapeuta
-    JWT: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJ0aEBrLmVzIiwibmFtZSI6InRlcmFwZXV0YSIsInJvbGUiOiJ0ZXJhcGV1dGEiLCJpYXQiOjE1NjkyMzI1NDh9.B3bOqvo-3_c-2jkDAFNNeAbAB6mXKWt7TMLeION4vb8',
-    //JWT: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjb29yZEBrLmVzIiwibmFtZSI6Im1pZ3VlbCIsInJvbGUiOiJqZWZhIiwic2VkZSI6ImNhcnRhZ2VuYSIsImlhdCI6MTU2ODgzNTA4MH0.UowsFpuTMNmbUZuGxCA9Ye-CZaav583_Ek-0TNf8uCE'
+    userId: null,
+    JWT: null
+  },
+  actions:{
+    async login({commit}, {email, password}){
+      const ret = await axios.post(prefix + '/api/login',{
+        email,
+        password
+      })
+      console.log(ret.data)
+      if(ret.data.error){
+        commit('toast', {text: ret.data.error, variant: 'danger'})
+      }else{
+        const {email, jwt} = ret.data
+        commit('user', {email, jwt})
+        router.push({name: 'tea'})
+      }
+    }
   },
   mutations: {
+    user(state, {email, jwt}){
+      state.userId = email
+      state.JWT = jwt
+    },
     toast(state, v){
       state.toast = v
     },
