@@ -188,7 +188,6 @@ function makeApiCalls(path){
                         return qs.stringify(params, {arrayFormat: 'comma' })
                     }
                 })
-                console.log(response.data)
                 commit('newItems', [response.data])
                 //commit('newItem', response.data)
             }catch(err){
@@ -199,7 +198,6 @@ function makeApiCalls(path){
         },
         async fetch({commit, rootState}, query){
             try{
-                console.log('fetch', query)
                 const response = await axios.get(path, {
                     headers: { Authorization: "Bearer " + rootState.JWT },
                     params: query,
@@ -244,7 +242,6 @@ function makeApiCalls(path){
                 commit('updateItem', body)
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
-                console.log(err)
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         },
@@ -256,7 +253,6 @@ function makeApiCalls(path){
                 commit('removeItem', _id)
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
-                console.log(err.response.data)
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         }

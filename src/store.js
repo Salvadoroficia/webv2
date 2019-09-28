@@ -29,6 +29,8 @@ export default new Vuex.Store({
     toast: '',
     loading: false,
     userId: null,
+    role: null,
+    therapistId: null,
     JWT: null
   },
   actions:{
@@ -37,20 +39,21 @@ export default new Vuex.Store({
         email,
         password
       })
-      console.log(ret.data)
       if(ret.data.error){
         commit('toast', {text: ret.data.error, variant: 'danger'})
       }else{
-        const {email, jwt} = ret.data
-        commit('user', {email, jwt})
+        const {email, jwt, role, therapistId} = ret.data
+        commit('user', {email, jwt, role, therapistId})
         router.push({name: 'tea'})
       }
     }
   },
   mutations: {
-    user(state, {email, jwt}){
+    user(state, {email, jwt, role, therapistId}){
       state.userId = email
       state.JWT = jwt
+      state.role = role
+      state.therapistId = therapistId
     },
     toast(state, v){
       state.toast = v

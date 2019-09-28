@@ -10,6 +10,8 @@ Vue.config.productionTip = false
 
 extend('required', required)
 extend('email', email)
+// eslint-disable-next-line
+extend('pass', value => true)
 
 Vue.component('ValidationProvider', ValidationProvider)
 Vue.component('ValidationObserver', ValidationObserver)

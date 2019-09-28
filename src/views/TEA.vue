@@ -6,7 +6,7 @@
                     <div @click="select(item._id)" class="name">{{item.name + ' ' + item.surname}}</div>
                     <div v-show="selected === item._id">
                         <hr>
-                        <router-link :to="{name: 'memorandum', params: {tea_id: item._id}}">Acceder al memorándum</router-link>
+                        <router-link :to="{name: 'memorandum', params: {tea_id: item._id, therapistId}}">Acceder al memorándum</router-link>
                         <div>Ver hoja de asociado</div>
                         <div>Consultar programación</div>
                     </div>
@@ -23,6 +23,11 @@ import StringInput from '@/components/formify/String'
 export default {
     components: {
         ViewGenerator,
+    },
+    computed: {
+        therapistId(){
+            return this.$store.state.therapistId
+        }
     },
     methods: {
         select(_id){

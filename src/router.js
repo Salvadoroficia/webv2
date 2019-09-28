@@ -1,9 +1,8 @@
 import Vue from 'vue'
 import Router from 'vue-router'
 import Home from './views/Home.vue'
-import Memorandum from './views/Memorandum2.vue'
+import Memorandum from './views/MemorandumWeek.vue'
 import TEA from './views/TEA.vue'
-//import Testing from './views/Testing'
 
 Vue.use(Router)
 
@@ -22,7 +21,8 @@ export default new Router({
       component: TEA //Home
     },
     {
-      path: '/memorandum/:tea_id',
+      //path: '/memorandum/:tea_id',
+      path: '/memorandum/:tea_id/:therapistId',
       name: 'memorandum',
       component: Memorandum
     },

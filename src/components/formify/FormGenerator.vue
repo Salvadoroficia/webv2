@@ -2,7 +2,7 @@
     <div>
         <ValidationObserver ref="observer" v-slot="{ invalid, validate }">
             <div v-for="key in keys" :key="key">
-                <ValidationProvider :name="schema[key].name" :rules="schema[key].rule" v-slot="{ validate, errors }">                    
+                <ValidationProvider :name="schema[key].name" :rules="schema[key].rule || ''" v-slot="{ validate, errors }">                    
                     <b-form-group
                         :label="schema[key].placeholder"
                         :invalid-feedback="schema[key].errorMsg"
