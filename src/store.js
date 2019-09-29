@@ -44,7 +44,9 @@ export default new Vuex.Store({
       }else{
         const {email, jwt, role, therapistId} = ret.data
         commit('user', {email, jwt, role, therapistId})
-        router.push({name: 'tea'})
+        //router.push({name: 'tea'})
+        router.push(router.currentRoute.query.nextUrl || {name: 'tea'})
+
       }
     }
   },

@@ -1,10 +1,10 @@
 <template>
   <div id="app">
     <div class="staging">{{msg}}</div>
-    <div id="nav">
+    <!--<div id="nav">
       <router-link to="/">Home</router-link> |
       <router-link to="/about">About</router-link>
-    </div>
+    </div>-->
     <router-view/>
   </div>
 </template>
@@ -38,6 +38,9 @@ export default {
 
 .staging{
   background-color: yellow;
+  position: fixed;
+  top: 0;
+  z-index: 100;
 }
 
 #app {

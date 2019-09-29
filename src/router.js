@@ -3,6 +3,8 @@ import Router from 'vue-router'
 import Home from './views/Home.vue'
 import Memorandum from './views/MemorandumWeek.vue'
 import TEA from './views/TEA.vue'
+import Protected from './views/Protected.vue'
+import store from './store'
 
 Vue.use(Router)
 
@@ -16,15 +18,29 @@ export default new Router({
       component: Home
     },
     {
-      path: '/tea',
-      name: 'tea',
-      component: TEA //Home
-    },
-    {
-      //path: '/memorandum/:tea_id',
-      path: '/memorandum/:tea_id/:therapistId',
-      name: 'memorandum',
-      component: Memorandum
+      path: '/protected',
+      component: Protected,
+      beforeEnter: (to, from, next) => {
+        if(store.state.JWT === null){
+          next({name: 'home', query: {nextUrl: to.fullPath}})
+        }
+        else{
+          next()
+        }
+      },
+      children: [
+        {
+          path: 'tea',
+          name: 'tea',
+          component: TEA
+        },
+        {
+          //path: '/memorandum/:tea_id',
+          path: 'memorandum/:tea_id/:therapistId',
+          name: 'memorandum',
+          component: Memorandum
+        }
+      ]
     },
     {
       path: '/about',

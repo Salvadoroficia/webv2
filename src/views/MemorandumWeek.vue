@@ -158,7 +158,7 @@ export default {
 
 .date{
     margin-top: 2px;
-    font-size: 12px;
+    font-size: 20px;
     font-weight: 400;
 }
 
