@@ -65,7 +65,7 @@ export default {
     },
     data: function(){
     return {
-        day:null,
+        day:dayjs().toDate(),
         selected: null,
         name: 'memorandum',
         fields: ['text', 'author', 'date', 'therapistId'],
