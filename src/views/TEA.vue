@@ -6,7 +6,7 @@
                     <div @click="select(item._id)" class="name">{{item.name + ' ' + item.surname}}</div>
                     <div v-show="selected === item._id">
                         <hr>
-                        <router-link :to="{name: 'memorandum', params: {tea_id: item._id, therapistId}}">Acceder al memorándum</router-link>
+                        <router-link :to="{name: 'memorandum', params: {tea_id: item._id, therapistId}, query: query()}">Acceder al memorándum</router-link>
                         <div>Ver hoja de asociado</div>
                         <div>Consultar programación</div>
                     </div>
@@ -19,6 +19,7 @@
 <script>
 import ViewGenerator from './ViewGenerator'
 import StringInput from '@/components/formify/String'
+import dayjs from 'dayjs'
 
 export default {
     components: {
@@ -33,6 +34,14 @@ export default {
         select(_id){
             this.$store.commit('memorandum/reset')
             this.selected = _id
+        },
+        query(){
+            const dd = dayjs().day()
+            const monday = dayjs().add(-dd+1, 'day')
+            const friday = monday.add(5, 'day')
+            const dateInit = monday.format('YYYY-MM-DD')
+            const dateEnd = friday.format('YYYY-MM-DD')
+            return {dateInit, dateEnd, sort: 'date'}
         }
     },
     data: function(){

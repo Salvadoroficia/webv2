@@ -92,7 +92,7 @@ export default {
         const friday = monday.add(5, 'day')
         const dateInit = monday.format('YYYY-MM-DD')
         const dateEnd = friday.format('YYYY-MM-DD')
-        const query = {dateInit, dateEnd}
+        const query = {dateInit, dateEnd, sort: 'date'}
         this.$router.replace({query})
     },  
     notTimeOut(item){
