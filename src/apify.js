@@ -189,11 +189,18 @@ function makeApiCalls(path){
                     }
                 })
                 commit('newItems', [response.data])
-                //commit('newItem', response.data)
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }finally{
                 commit('loading', false, {root: true})
+            }
+        },
+        async fetchOneAndEdit({commit, dispatch}, {_id, query}){
+            try{
+                await dispatch('fetchOne', {_id, query})
+                commit('editItem', _id)
+            }catch(err){
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         },
         async fetch({commit, rootState}, query){
