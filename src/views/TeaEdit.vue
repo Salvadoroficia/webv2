@@ -1,0 +1,74 @@
+<template>
+    <div>
+        <div v-if="loading">
+            loading...
+        </div>
+        <div v-else>
+            <form-generator :getter="model.getter" :mutation="model.mutation" :schema="model.schema" 
+                            @input="handleModel()" @debounce="handleDebounced()"></form-generator>
+        </div>
+    </div>   
+</template>
+
+<script>
+import FormGenerator from '../components/formify/FormGenerator'
+import DatePicker from '../components/formify/Date'
+import StringField from '../components/formify/String'
+
+export default {
+    components: {
+        FormGenerator
+    },
+    computed: {
+        loading(){
+            return this.$store.state.loading
+        }
+    },
+    data: function(){
+    return {
+        name: 'tea',
+        fields: ['name', 'surname', 'dateOfBirth'],
+        model: {
+            getter: 'tea/getModel',
+            mutation: 'tea/updateModel',
+            schema: {
+                name: {
+                    component: StringField,
+                    rule: 'required',
+                    errorMsg: 'El campo es obligatorio',
+                    name: 'nombre'
+                },
+                surname: {
+                    component: StringField,
+                    errorMsg: 'El campo es obligatorio',
+                    rule: 'required',
+                    name: 'apellido'
+                },
+                dateOfBirth: {
+                    component: DatePicker,
+                    name: 'fechaNacimiento'
+                }
+            }
+        }
+    }
+  },
+  created(){
+    this.$store.dispatch('tea/fetchOneAndEdit', {_id: this.$route.params._id, query: {fields: this.fields}})
+  },
+  methods: {
+    async handleDebounced(){
+        const model = {...this.$store.getters['tea/item']}
+        this.$store.dispatch('tea/save', model)
+    },
+    async handleModel(){
+        const model = {...this.$store.getters['tea/item']}
+        this.$store.dispatch('tea/save', model)
+        this.$store.commit('tea/resetModel')
+    }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+
+</style>

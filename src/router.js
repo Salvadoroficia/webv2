@@ -2,7 +2,9 @@ import Vue from 'vue'
 import Router from 'vue-router'
 import Home from './views/Home.vue'
 import Memorandum from './views/MemorandumWeek.vue'
+import Memorandum2 from './views/Memorandum2.vue'
 import TEA from './views/TEA.vue'
+import TeaEdit from './views/TeaEdit.vue'
 import Protected from './views/Protected.vue'
 import store from './store'
 
@@ -35,7 +37,16 @@ export default new Router({
           component: TEA
         },
         {
-          //path: '/memorandum/:tea_id',
+          path: 'teaedit/:_id',
+          name: 'teaEdit',
+          component: TeaEdit
+        },
+        {
+          path: '/memorandumview/:tea_id',
+          name: 'memorandum2',
+          component: Memorandum2
+        },
+        {
           path: 'memorandum/:tea_id/:therapistId',
           name: 'memorandum',
           component: Memorandum

@@ -42,7 +42,7 @@ export default {
         this.stream.cancel()
     },
     mounted(){
-        this.$refs.observer.validate()
+        //this.$refs.observer.validate()
     },
     computed: {
         keys(){

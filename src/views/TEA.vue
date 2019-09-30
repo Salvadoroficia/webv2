@@ -6,9 +6,11 @@
                     <div @click="select(item._id)" class="name">{{item.name + ' ' + item.surname}}</div>
                     <div v-show="selected === item._id">
                         <hr>
-                        <router-link :to="{name: 'memorandum', params: {tea_id: item._id, therapistId}, query: query()}">Acceder al memorándum</router-link>
-                        <div>Ver hoja de asociado</div>
-                        <div>Consultar programación</div>
+                        <ul>
+                            <li><router-link :to="{name: 'memorandum', params: {tea_id: item._id, therapistId}, query: query()}">Escribir en el memorándum</router-link></li>
+                            <li><router-link :to="{name: 'memorandum2', params: {tea_id: item._id}}">Leer el memorándum</router-link></li>                            
+                            <li><router-link :to="{name: 'teaEdit', params: {_id: item._id}}">Editar hoja de asociado</router-link></li>
+                        </ul>
                     </div>
                 </b-card>
             </template>

@@ -252,6 +252,13 @@ function makeApiCalls(path){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         },
+        async save({dispatch}, model){
+            if(!model._id){
+                dispatch('post', model)
+            }else{
+                dispatch('patch', {_id: model._id, body: model})
+            }
+        }, 
         async delete({commit, rootState}, _id){
             try{
                 await axios.delete(path + '/'  + _id, {
