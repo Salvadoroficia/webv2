@@ -6,7 +6,7 @@ import Memorandum2 from './views/Memorandum2.vue'
 import TEA from './views/TEA.vue'
 import TeaEdit from './views/TeaEdit.vue'
 import Protected from './views/Protected.vue'
-import store from './store'
+import { getUserData } from './user'
 
 Vue.use(Router)
 
@@ -17,13 +17,23 @@ export default new Router({
     {
       path: '/',
       name: 'home',
-      component: Home
+      component: Home,
+      beforeEnter: (to, from, next) => {
+        const JWT = getUserData('JWT')
+        if(JWT){
+          next({name: 'tea'})
+        }
+        else{
+          next()
+        }
+      }
     },
     {
       path: '/protected',
       component: Protected,
       beforeEnter: (to, from, next) => {
-        if(store.state.JWT === null){
+        const JWT = getUserData('JWT')
+        if(!JWT){
           next({name: 'home', query: {nextUrl: to.fullPath}})
         }
         else{

@@ -3,6 +3,7 @@ import Vuex from 'vuex'
 import {createApiStore, m2mApiStore} from './apify'
 import axios from 'axios'
 import router from './router'
+import { setUserData, clearCacheUserData } from './user'
 
 Vue.use(Vuex)
 
@@ -12,12 +13,7 @@ const memorandum = createApiStore(prefix + '/api/protected/memorandum', ()=>{
   return {text: '', date: new Date()}
 })
 const TH = m2mApiStore(prefix + '/api/protected/m2m/xxx')
-/*
-const tea = api('http://localhost:3000/tea')
-const memorandum = api('http://localhost:3000/memorandum', ()=>{
-  return {text: '', date: new Date()}
-})
-*/
+
 export default new Vuex.Store({
   modules: {
     tea,
@@ -34,7 +30,13 @@ export default new Vuex.Store({
     JWT: null
   },
   actions:{
-    async login({commit}, {email, password}){
+    signout(){
+      localStorage.removeItem('userData')
+      sessionStorage.removeItem('userData')
+      clearCacheUserData()
+      router.push({name: 'home'})
+    },
+    async login({commit}, {email, password, persistence}){
       const ret = await axios.post(prefix + '/api/login',{
         email,
         password
@@ -43,8 +45,8 @@ export default new Vuex.Store({
         commit('toast', {text: ret.data.error, variant: 'danger'})
       }else{
         const {email, jwt, role, therapistId} = ret.data
-        commit('user', {email, jwt, role, therapistId})
-        //router.push({name: 'tea'})
+        //commit('user', {email, jwt, role, therapistId})
+        setUserData({JWT: jwt, userId: email, role, therapistId}, persistence)
         router.push(router.currentRoute.query.nextUrl || {name: 'tea'})
 
       }

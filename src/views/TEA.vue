@@ -22,6 +22,7 @@
 import ViewGenerator from './ViewGenerator'
 import StringInput from '@/components/formify/String'
 import dayjs from 'dayjs'
+import { getUserData } from './../user'
 
 export default {
     components: {
@@ -29,7 +30,8 @@ export default {
     },
     computed: {
         therapistId(){
-            return this.$store.state.therapistId
+            return getUserData('therapistId')
+            //return this.$store.state.therapistId
         }
     },
     methods: {

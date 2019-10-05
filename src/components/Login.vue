@@ -9,6 +9,7 @@
                 <input v-model="password" name="password" type="password" id="inputPassword" class="form-control" placeholder="Password">
                 <button class="btn btn-lg btn-primary btn-block btn-signin" @click="handle($event)">Sign in</button>
             </form>
+            <input type="checkbox" v-model="persistence" /><span class="forgot-password">Recordarme en este ordenador</span>
             <a href="#" class="forgot-password">
                 ¿Olvidaste la contraseña?
             </a>
@@ -23,13 +24,14 @@ export default {
   data(){
       return {
           email: null,
-          password: null
+          password: null,
+          persistence: false
       }
   },
   methods: {
       handle(e){
           e.preventDefault()
-          this.$store.dispatch('login', {email: this.email, password: this.password})
+          this.$store.dispatch('login', {email: this.email, password: this.password, persistence: this.persistence})
           //this.$router.push({name: 'tea'})
       }
   }
