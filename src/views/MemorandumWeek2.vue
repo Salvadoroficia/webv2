@@ -14,7 +14,7 @@
                             <div class="date">{{day.day | myDate }}</div>
                             <div v-if="selected === day.n">
                                 <form-generator :getter="model.getter" :mutation="model.mutation" :schema="model.schema" 
-                                                @input="handleModel()" @debounce="handleDebounced()">
+                                                @input="handleModel()">
                                 </form-generator>
                             </div>
                             <div v-else>
@@ -60,7 +60,8 @@ export default {
             return ret
         },
         loading(){
-            return this.$store.state.loading
+            //return this.$store.state.loading
+            return this.loadingMixin
         },
         userName(){
             return this.$store.getters['tea/itemById'](this.$route.params.tea_id)
@@ -73,7 +74,7 @@ export default {
     },
     data: function(){
     return {
-        day:dayjs().toDate(),
+        day:dayjs(this.$route.query.dateInit).toDate(),
         selected: null,
         name: 'memorandum',
         fields: ['text', 'author', 'date', 'therapistId'],
@@ -91,9 +92,12 @@ export default {
     }
   },
   created(){
-    this.$store.dispatch('tea/fetchOne', {_id: this.$route.params.tea_id, query: {fields: ['name']}})
+    //this.$store.dispatch('tea/fetchOne', {_id: this.$route.params.tea_id, query: {fields: ['name']}})
   },
   methods: {
+    async additionalFetch(){
+        await this.$store.dispatch('tea/fetchOne', {_id: this.$route.params.tea_id, query: {fields: ['name']}})
+      },
     handleDate(date){
         const dd = dayjs(date).day()
         const monday = dayjs(date).add(-dd+1, 'day')

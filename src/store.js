@@ -3,7 +3,7 @@ import Vuex from 'vuex'
 import {createApiStore, m2mApiStore} from './apify'
 import axios from 'axios'
 import router from './router'
-import { setUserData, clearCacheUserData } from './user'
+import { setUserData, clearUserData } from './user'
 
 Vue.use(Vuex)
 
@@ -30,10 +30,8 @@ export default new Vuex.Store({
     JWT: null
   },
   actions:{
-    signout(){
-      localStorage.removeItem('userData')
-      sessionStorage.removeItem('userData')
-      clearCacheUserData()
+    signout(){      
+      clearUserData()
       router.push({name: 'home'})
     },
     async login({commit}, {email, password, persistence}){

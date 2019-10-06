@@ -23,8 +23,10 @@ function setUserData(obj, persistence){
         sessionStorage.setItem('userData', JSON.stringify(obj))
 }
 
-function clearCacheUserData(){
+function clearUserData(){
+    localStorage.removeItem('userData')
+    sessionStorage.removeItem('userData')
     mem.clear(getUserData)
 }
 
-export {getUserData, setUserData, clearCacheUserData}
+export {getUserData, setUserData, clearUserData}

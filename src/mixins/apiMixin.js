@@ -3,8 +3,14 @@ import dayjs from "dayjs"
 
 export default {
     created(){
-        const query = {...this.$route.params, ...this.$route.query, fields: this.fields}
-        this.$store.dispatch(this.name + '/fetch', {...query})
+        this.fetch()
+        //const query = {...this.$route.params, ...this.$route.query, fields: this.fields}
+        //this.$store.dispatch(this.name + '/fetch', {...query})
+    },
+    data(){
+        return {
+            loadingMixin: false
+        }
     },
     watch: {
         '$route'(to){
@@ -18,10 +24,19 @@ export default {
         }
     },
     methods: {
-        //pensar en quitarlo
-        fetch(){
-            const query = {...this.$route.params, ...this.$route.query, fields: this.fields}
-            this.$store.dispatch(this.name + '/fetch', {...query})
+        async fetch(){
+            try{
+                this.loadingMixin = true
+                const query = {...this.$route.params, ...this.$route.query, fields: this.fields}
+                await this.$store.dispatch(this.name + '/fetch', {...query})
+                if(this.additionalFetch){
+                    await this.additionalFetch()
+                }
+            }catch(err){
+                console.log(err)
+            }finally{
+                this.loadingMixin = false
+            }
         },
         handleSearch(){
             let query = {...this.$store.getters[this.name + '/search']}
