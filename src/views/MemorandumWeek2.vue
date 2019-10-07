@@ -14,7 +14,7 @@
                             <div class="date">{{day.day | myDate }}</div>
                             <div v-if="selected === day.n">
                                 <form-generator :getter="model.getter" :mutation="model.mutation" :schema="model.schema" 
-                                                @input="handleModel()">
+                                                @input="handleModel()" :posting="model.posting">
                                 </form-generator>
                             </div>
                             <div v-else>
@@ -46,17 +46,23 @@ export default {
     },
     mixins: [apiMixin],
     computed: {
+        posting(){
+            return this.$store.getters['memorandum/posting']
+        },
         days(){
             const dd = dayjs(this.day).day()
             const monday = dayjs(this.day).add(-dd+1, 'day')
+            console.log(monday)
             let r = {}
             for(let item of this.$store.getters['memorandum/items']){
                 r[dayjs(item.date).day()] = item               
             }
             let ret = []
             for(let n of [1,2,3,4,5]){
-                ret.push({n, item: r[n], day: monday.add(n-1, 'day').toDate()}) //ojo utc +1 o +2
+                //ret.push({n, item: r[n], day: monday.add(n-1, 'day').toDate()})
+                ret.push({n, item: r[n], day: monday.add(n-1, 'day').format('YYYY-MM-DD')})
             }
+            console.log(ret)
             return ret
         },
         loading(){
@@ -81,6 +87,7 @@ export default {
         model: {
             getter: 'memorandum/getModel',
             mutation: 'memorandum/updateModel',
+            posting: 'memorandum/posting',
             schema: {
                 text: {
                     component: Text,

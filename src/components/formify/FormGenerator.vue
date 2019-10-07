@@ -21,7 +21,7 @@
                     </b-form-group>
                 </ValidationProvider>
             </div>
-            <b-button :disabled="invalid" @click="onSubmit">Submit</b-button>
+            <b-button :disabled="invalid || isPosting" @click="onSubmit">Submit</b-button>
         </ValidationObserver>
     </div>    
 </template>
@@ -30,7 +30,7 @@
 import debounce from 'lodash.debounce'
 
 export default {
-    props: ['schema', 'getter', 'mutation', 'debounceTime'],
+    props: ['schema', 'getter', 'mutation', 'debounceTime', 'posting'],
     created(){
         this.stream = debounce(async ()=>{
             if(await this.$refs.observer.validate()){
@@ -47,6 +47,10 @@ export default {
     computed: {
         keys(){
             return Object.keys(this.schema)
+        },
+        isPosting(){
+            console.log(this.posting, this.$store.getters[this.posting])
+            return this.$store.getters[this.posting]
         }
     },
     methods: {

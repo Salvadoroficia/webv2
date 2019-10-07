@@ -4,8 +4,8 @@
             loading...
         </div>
         <div v-else>
-            <form-generator :getter="model.getter" :mutation="model.mutation" :schema="model.schema" 
-                            @input="handleModel()" @debounce="handleDebounced()"></form-generator>
+            <form-generator :getter="model.getter" :mutation="model.mutation" :schema="model.schema" :posting="model.posting"
+                            @input="handleModel()"></form-generator>
         </div>
     </div>   
 </template>
@@ -31,6 +31,7 @@ export default {
         model: {
             getter: 'tea/getModel',
             mutation: 'tea/updateModel',
+            posting: 'tea/posting',
             schema: {
                 name: {
                     component: StringField,
@@ -63,7 +64,7 @@ export default {
     async handleModel(){
         const model = {...this.$store.getters['tea/item']}
         this.$store.dispatch('tea/save', model)
-        this.$store.commit('tea/resetModel')
+        //this.$store.commit('tea/resetModel')
     }
   }
 }
