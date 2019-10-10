@@ -8,7 +8,7 @@
                     </div>
                     <div v-else>
                         <h1>Calendario del memorándum</h1>
-                        <h2>{{userName.name}}</h2>
+                        <h2>{{user.name}}</h2>
                         <datepicker v-model="day" @input="handleDate($event)" :inline="true" :monday-first="true"></datepicker>
                         <div v-for="day in days" :key="day.n">
                             <div class="date">{{day.day | myDate }}</div>
@@ -52,25 +52,26 @@ export default {
         days(){
             const dd = dayjs(this.day).day()
             const monday = dayjs(this.day).add(-dd+1, 'day')
-            console.log(monday)
+
             let r = {}
             for(let item of this.$store.getters['memorandum/items']){
-                r[dayjs(item.date).day()] = item               
+                //r[dayjs(item.date).day()] = item         
+                r[dayjs(item.date).format('YYYY-MM-DD')] = item         
             }
             let ret = []
             for(let n of [1,2,3,4,5]){
-                //ret.push({n, item: r[n], day: monday.add(n-1, 'day').toDate()})
-                ret.push({n, item: r[n], day: monday.add(n-1, 'day').format('YYYY-MM-DD')})
+                let day = monday.add(n-1, 'day').format('YYYY-MM-DD')
+                ret.push({n, item: r[day], day})
             }
             console.log(ret)
             return ret
         },
         loading(){
-            //return this.$store.state.loading
-            return this.loadingMixin
+            return false
+            //return this.loadingMixin
         },
-        userName(){
-            return this.$store.getters['tea/itemById'](this.$route.params.tea_id)
+        user(){
+            return this.$store.getters['tea/itemById'](this.$route.params.tea_id) || {}
         }
     },
     filters: {

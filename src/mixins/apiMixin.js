@@ -14,6 +14,7 @@ export default {
     },
     watch: {
         '$route'(to){
+            //fetchRoute(to)
             const query = {...this.$route.params, ...to.query, fields: this.fields}
             this.$store.dispatch(this.name + '/fetch', {...query})
         }
@@ -24,6 +25,12 @@ export default {
         }
     },
     methods: {
+        async fetchRoute(to){
+            this.loadingMixin = true
+            const query = {...this.$route.params, ...to.query, fields: this.fields}
+            await this.$store.dispatch(this.name + '/fetch', {...query})
+            this.loadingMixin = false
+        },
         async fetch(){
             try{
                 this.loadingMixin = true

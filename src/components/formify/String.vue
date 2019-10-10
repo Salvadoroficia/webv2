@@ -1,6 +1,6 @@
 <template>
     <div>
-        <b-form-input :placeholder="placeholder" v-model="x" :state="state"></b-form-input>
+        <b-form-input v-model="x" :state="state"></b-form-input>
     </div>
 </template>
 

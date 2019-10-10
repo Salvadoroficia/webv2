@@ -21,7 +21,8 @@ export default {
     },
     computed: {
         loading(){
-            return this.$store.state.loading
+            return false
+            //return this.$store.state.tea.loading
         }
     },
     data: function(){
@@ -37,24 +38,33 @@ export default {
                     component: StringField,
                     rule: 'required',
                     errorMsg: 'El campo es obligatorio',
-                    name: 'nombre'
+                    name: 'nombre',
+                    placeholder: 'Nombre'
                 },
                 surname: {
                     component: StringField,
                     errorMsg: 'El campo es obligatorio',
                     rule: 'required',
-                    name: 'apellido'
+                    name: 'apellido',
+                    placeholder: 'Apellidos'
                 },
                 dateOfBirth: {
                     component: DatePicker,
-                    name: 'fechaNacimiento'
+                    name: 'fechaNacimiento',
+                    placeholder: 'Fecha de nacimiento'
                 }
             }
         }
     }
   },
   created(){
-    this.$store.dispatch('tea/fetchOneAndEdit', {_id: this.$route.params._id, query: {fields: this.fields}})
+      this.$store.commit('tea/resetModel')
+      if(this.$route.params._id){
+        //this.$store.commit('tea/resetModel')
+        this.$store.dispatch('tea/fetchOneAndEdit', {_id: this.$route.params._id, query: {fields: this.fields}})
+      }else{
+          //this.$store.commit('tea/resetModel')
+      }
   },
   methods: {
     async handleDebounced(){

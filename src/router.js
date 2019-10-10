@@ -47,7 +47,7 @@ export default new Router({
           component: TEA
         },
         {
-          path: 'teaedit/:_id',
+          path: 'teaedit/:_id?',
           name: 'teaEdit',
           component: TeaEdit
         },

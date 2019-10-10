@@ -40,7 +40,9 @@ export default {
     },
     computed: {
         loading(){
-            return this.$store.state.loading
+            return false
+            //return this.loadingMixin
+            //return this.$store.state.loading
         },
         userName(){
             const tea = this.$store.getters['tea/itemById'](this.$route.params.tea_id)

@@ -94,7 +94,8 @@ function createApiStore(path, initialModel){
             itemList: [],
             item: initialModel ? initialModel() : {},
             search: {},
-            posting: false
+            posting: false,
+            loading: false
         },
         mutations,
         getters: {
@@ -126,6 +127,9 @@ function createApiStore(path, initialModel){
 
 function makeApiMutations(initialModel){
     return {
+        loading(state, v){
+            state.loading = v
+        },
         posting(state, v){
             state.posting = v
         },
@@ -192,7 +196,7 @@ function makeApiCalls(path){
     return {
         async fetchOne({commit}, {_id, query}){
             try{
-                commit('loading', true, {root: true})
+                commit('loading', true) //, {root: true})
                 const response = await axios.get(path + '/' + _id, {
                     headers: { Authorization: "Bearer " + getJWT() },
                     params: query,
@@ -204,7 +208,7 @@ function makeApiCalls(path){
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }finally{
-                commit('loading', false, {root: true})
+                commit('loading', false) //, {root: true})
             }
         },
         async fetchOneAndEdit({commit, dispatch}, {_id, query}){

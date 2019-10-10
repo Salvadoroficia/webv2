@@ -27,11 +27,11 @@
 </template>
 
 <script>
-import debounce from 'lodash.debounce'
+//import debounce from 'lodash.debounce'
 
 export default {
     props: ['schema', 'getter', 'mutation', 'debounceTime', 'posting'],
-    created(){
+    /*created(){
         this.stream = debounce(async ()=>{
             if(await this.$refs.observer.validate()){
                 this.$emit('debounce')
@@ -40,7 +40,7 @@ export default {
     },
     destroyed(){
         this.stream.cancel()
-    },
+    },*/
     mounted(){
         //this.$refs.observer.validate()
     },
@@ -49,20 +49,21 @@ export default {
             return Object.keys(this.schema)
         },
         isPosting(){
-            console.log(this.posting, this.$store.getters[this.posting])
             return this.$store.getters[this.posting]
         }
     },
     methods: {
         debounce(){
-            this.stream()
+            //this.stream()
         },
         state(errors){
             return errors.length === 0? true: false
         },
-        onSubmit(){
-            this.stream.cancel()
-            this.$emit('input')
+        async onSubmit(){
+            if(await this.$refs.observer.validate()){
+                //this.stream.cancel()
+                this.$emit('input')
+            }
         }
     }
 }
