@@ -13,7 +13,7 @@
                         <div v-for="day in days" :key="day.n">
                             <div class="date">{{day.day | myDate }}</div>
                             <div v-if="selected === day.n">
-                                <form-generator :getter="model.getter" :mutation="model.mutation" :schema="model.schema" 
+                                <form-generator :module_="model.module_" :getter="model.getter" :mutation="model.mutation" :schema="model.schema" 
                                                 @input="handleModel()" :posting="model.posting">
                                 </form-generator>
                             </div>
@@ -63,7 +63,7 @@ export default {
                 let day = monday.add(n-1, 'day').format('YYYY-MM-DD')
                 ret.push({n, item: r[day], day})
             }
-            console.log(ret)
+            
             return ret
         },
         loading(){
@@ -86,14 +86,14 @@ export default {
         name: 'memorandum',
         fields: ['text', 'author', 'date', 'therapistId'],
         model: {
-            getter: 'memorandum/getModel',
-            mutation: 'memorandum/updateModel',
-            posting: 'memorandum/posting',
+            module_: 'memorandum',
+            getter: 'getModel',
+            mutation: 'updateModel',
             schema: {
                 text: {
                     component: Text,
                     name: 'texto',
-                    opts: {rows: "7"}, 
+                    opts: {rows: "7"}
                 }
             }
         }

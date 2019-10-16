@@ -23,6 +23,7 @@ import ViewGenerator from './ViewGenerator'
 import StringInput from '@/components/formify/String'
 import dayjs from 'dayjs'
 import { getUserData } from './../user'
+import latinize from 'latinize'
 
 export default {
     components: {
@@ -62,13 +63,16 @@ export default {
             },
         ],
         search: {
-            getter: 'tea/getSearch',
-            mutation: 'tea/updateSearch',
+            module_: 'tea',
+            getter: 'getSearch',
+            mutation: 'updateSearch',
             schema: {
                 surname: {
                     component: StringInput,
                     placeholder: 'Apellido',
-                    name: 'surname'
+                    name: 'surname',
+                    regex: /.+/,
+                    map: (v) => latinize(v)
                 }
             }   
         }

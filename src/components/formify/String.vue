@@ -1,27 +1,34 @@
 <template>
     <div>
-        <b-form-input v-model="x" :state="state"></b-form-input>
+        <b-form-input v-model="x"></b-form-input>
+        <span class="text-danger">{{error?errorMsg:''}}</span>
     </div>
 </template>
 
 <script>
  
 export default {
-    props: ['name', 'value', 'state', 'placeholder', 'getter', 'mutation', 'validate'],
+    props: ['module_', 'name', 'value', 'placeholder', 'getter', 'mutation', 'regex', 'clicked', 'errorMsg'],
     computed: {
+        error(){
+            let regex = this.regex || /.*/
+            return !regex.test(this.x) && this.clicked
+        },
+        /*errorMsg2(){
+            if(this.error){
+                return this.errorMsg
+            }else{
+                return ''
+            }
+        },*/
         x: {
             get(){
-                return this.$store.getters[this.getter](this.name)
+                return this.$store.getters[this.module_ + '/' + this.getter](this.name)
             },
             set(v){
-                this.$store.commit(this.mutation, {name: this.name, value: v})
+                this.$store.commit(this.module_ + '/' + this.mutation, {name: this.name, value: v})
                 this.$emit('input', v)
             }
-        }
-    },
-    watch: {
-        x(newVal){
-            this.validate(newVal)
         }
     }
 }

@@ -1,69 +1,63 @@
 <template>
     <div>
-        <ValidationObserver ref="observer" v-slot="{ invalid, validate }">
-            <div v-for="key in keys" :key="key">
-                <ValidationProvider :name="schema[key].name" :rules="schema[key].rule || ''" v-slot="{ validate, errors }">                    
-                    <b-form-group
-                        :label="schema[key].placeholder"
-                        :invalid-feedback="schema[key].errorMsg"
-                        :state="state(errors)"
-                    >
-                        <component :getter="getter"
-                                   :validate="validate"
-                                   @input="debounce()"
-                                   :mutation="mutation"
-                                   :name="key" 
-                                   :vid="key"
-                                   :placeholder="schema[key].placeholder" 
-                                   :is="schema[key].component" 
-                                   :opts="schema[key].opts" 
-                                   :state="state(errors)"></component>
-                    </b-form-group>
-                </ValidationProvider>
-            </div>
-            <b-button :disabled="invalid || isPosting" @click="onSubmit">Submit</b-button>
-        </ValidationObserver>
+        <div v-for="key in keys" :key="key">
+            <b-form-group
+                :label="schema[key].placeholder"
+            >
+                <component  :module_="module_"
+                            :clicked="clicked"
+                            :getter="getter"
+                            :mutation="mutation"
+                            :name="key" 
+                            :regex="schema[key].regex"
+                            :errorMsg="schema[key].errorMsg"
+                            :is="schema[key].component" 
+                            :opts="schema[key].opts">
+                </component>
+            </b-form-group>
+        </div>
+        <b-button :disabled="isPosting" @click="onSubmit">Submit</b-button>
     </div>    
 </template>
 
 <script>
-//import debounce from 'lodash.debounce'
 
 export default {
-    props: ['schema', 'getter', 'mutation', 'debounceTime', 'posting'],
-    /*created(){
-        this.stream = debounce(async ()=>{
-            if(await this.$refs.observer.validate()){
-                this.$emit('debounce')
-            }
-        }, this.debounceTime || 3000)
-    },
-    destroyed(){
-        this.stream.cancel()
-    },*/
-    mounted(){
-        //this.$refs.observer.validate()
+    props: ['module_', 'search', 'schema', 'getter', 'mutation'],    
+    data(){
+        return {
+            clicked: false
+        }
     },
     computed: {
+        isNotValid(){
+            return !this.isValid
+        },
+        isValid(){
+            //const item = this.$store.getters[this.module_ + '/item']
+            const type = this.search ? 'search': 'item'
+            const item = this.$store.getters[this.module_ + '/' + type]
+            for(let key of Object.keys(this.schema)){
+                if(this.schema[key].regex){
+                    if(!this.schema[key].regex.test(item[key] || '')){
+                        return false
+                    }
+                }
+            }
+            return true
+        },
         keys(){
             return Object.keys(this.schema)
         },
         isPosting(){
-            return this.$store.getters[this.posting]
+            return this.$store.getters[this.module_ + '/posting']
         }
     },
     methods: {
-        debounce(){
-            //this.stream()
-        },
-        state(errors){
-            return errors.length === 0? true: false
-        },
         async onSubmit(){
-            if(await this.$refs.observer.validate()){
-                //this.stream.cancel()
+            this.clicked = true
+            if(this.isValid)
                 this.$emit('input')
-            }
         }
     }
 }

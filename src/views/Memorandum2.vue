@@ -45,7 +45,7 @@ export default {
             //return this.$store.state.loading
         },
         userName(){
-            const tea = this.$store.getters['tea/itemById'](this.$route.params.tea_id)
+            const tea = this.$store.getters['tea/itemById'](this.$route.params.tea_id) || {}
             return tea.name + ' ' + tea.surname
         }
     },
@@ -68,24 +68,28 @@ export default {
             },
         ],
         search: {
-            getter: 'memorandum/getSearch',
-            mutation: 'memorandum/updateSearch',
+            module_: 'memorandum',
+            getter: 'getSearch',
+            mutation: 'updateSearch',
             schema: {
                 dateInit: {
                     component: DatePicker, 
                     placeholder: 'Fecha de inicio', 
-                    name: 'fechaInicio'
+                    name: 'fechaInicio',
+                    map: (v) => dayjs(v).format('YYYY-MM-DD')
                 },
                 dateEnd: {
                     component: DatePicker, 
                     placeholder: 'Fecha fin', 
-                    name: 'fechaFin'
+                    name: 'fechaFin',
+                    map: (v) => dayjs(v).format('YYYY-MM-DD')
                 }
             }   
         }
     }
   },
   created(){
+    console.log('created')
     this.$store.dispatch('tea/fetchOne', {_id: this.$route.params.tea_id, query: {fields: ['name', 'surname']}})
   },
   methods: {

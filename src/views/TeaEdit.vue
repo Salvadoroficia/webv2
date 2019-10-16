@@ -4,7 +4,7 @@
             loading...
         </div>
         <div v-else>
-            <form-generator :getter="model.getter" :mutation="model.mutation" :schema="model.schema" :posting="model.posting"
+            <form-generator :module_="model.module_" :getter="model.getter" :mutation="model.mutation" :schema="model.schema" :posting="model.posting"
                             @input="handleModel()"></form-generator>
         </div>
     </div>   
@@ -30,23 +30,23 @@ export default {
         name: 'tea',
         fields: ['name', 'surname', 'dateOfBirth'],
         model: {
-            getter: 'tea/getModel',
-            mutation: 'tea/updateModel',
-            posting: 'tea/posting',
+            module_: 'tea',
+            getter: 'getModel',
+            mutation: 'updateModel',
             schema: {
                 name: {
                     component: StringField,
-                    rule: 'required',
                     errorMsg: 'El campo es obligatorio',
                     name: 'nombre',
-                    placeholder: 'Nombre'
+                    placeholder: 'Nombre',
+                    regex: /.+/
                 },
                 surname: {
                     component: StringField,
-                    errorMsg: 'El campo es obligatorio',
-                    rule: 'required',
                     name: 'apellido',
-                    placeholder: 'Apellidos'
+                    placeholder: 'Apellidos',
+                    errorMsg: 'El campo es obligatorio',
+                    regex: /.+/
                 },
                 dateOfBirth: {
                     component: DatePicker,
@@ -60,10 +60,7 @@ export default {
   created(){
       this.$store.commit('tea/resetModel')
       if(this.$route.params._id){
-        //this.$store.commit('tea/resetModel')
         this.$store.dispatch('tea/fetchOneAndEdit', {_id: this.$route.params._id, query: {fields: this.fields}})
-      }else{
-          //this.$store.commit('tea/resetModel')
       }
   },
   methods: {
@@ -74,7 +71,6 @@ export default {
     async handleModel(){
         const model = {...this.$store.getters['tea/item']}
         this.$store.dispatch('tea/save', model)
-        //this.$store.commit('tea/resetModel')
     }
   }
 }

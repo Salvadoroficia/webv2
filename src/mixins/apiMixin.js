@@ -1,5 +1,5 @@
-import { isDate } from "util"
-import dayjs from "dayjs"
+//import { isDate } from "util"
+//import dayjs from "dayjs"
 
 export default {
     created(){
@@ -49,8 +49,11 @@ export default {
             let query = {...this.$store.getters[this.name + '/search']}
             const keys = Object.keys(query)
             for(let key of keys){
-                if(isDate(query[key])){
-                    query[key] = dayjs(query[key]).format('YYYY-MM-DD')
+                //if(isDate(query[key])){
+                //    query[key] = dayjs(query[key]).format('YYYY-MM-DD')
+                //}           
+                if(this.search.schema[key].map){
+                    query[key] = this.search.schema[key].map(query[key])
                 }                
             }
             this.$router.replace({query})

@@ -8,24 +8,20 @@
 import Datepicker from 'vuejs-datepicker'
  
 export default {
-    props: ['name', 'value', 'state', 'placeholder', 'getter', 'mutation', 'opts', 'validate'],
+    props: ['module_', 'name', 'value', 'getter', 'mutation', 'opts'],
     components: {
         Datepicker
     },
     computed: {
         x: {
             get(){
-                return this.$store.getters[this.getter](this.name)
+                console.log(this.module_, this.getter)
+                return this.$store.getters[this.module_ + '/' + this.getter](this.name)
             },
             set(v){
-                this.$store.commit(this.mutation, {name: this.name, value: v})
+                this.$store.commit(this.module_ + '/' + this.mutation, {name: this.name, value: v})
                 this.$emit('input', v)
             }
-        }
-    },
-    watch: {
-        x(newVal){
-            this.validate(newVal)
         }
     }
 }
