@@ -1,10 +1,11 @@
 <template>
     <div>
-        <datepicker v-model="x" v-bind="opts"></datepicker>
+        <datepicker v-model="x" v-bind="opts" :monday-first="true"></datepicker>
     </div>
 </template>
 
 <script>
+import dayjs from 'dayjs'
 import Datepicker from 'vuejs-datepicker'
  
 export default {
@@ -15,10 +16,10 @@ export default {
     computed: {
         x: {
             get(){
-                console.log(this.module_, this.getter)
                 return this.$store.getters[this.module_ + '/' + this.getter](this.name)
             },
             set(v){
+                v = dayjs(v).startOf('day').toISOString()
                 this.$store.commit(this.module_ + '/' + this.mutation, {name: this.name, value: v})
                 this.$emit('input', v)
             }
