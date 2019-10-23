@@ -51,17 +51,17 @@ export default {
         },
         days(){
             const dd = dayjs(this.day).day()
-            const monday = dayjs(this.day).add(-dd+1, 'day')
+            const monday = dayjs(this.day).startOf('day').add(-dd+1, 'day')
 
             let r = {}
             for(let item of this.$store.getters['memorandum/items']){
-                //r[dayjs(item.date).day()] = item         
                 r[dayjs(item.date).format('YYYY-MM-DD')] = item         
             }
             let ret = []
             for(let n of [1,2,3,4,5]){
                 let day = monday.add(n-1, 'day').format('YYYY-MM-DD')
-                ret.push({n, item: r[day], day})
+                let iso = monday.add(n-1, 'day').toISOString()
+                ret.push({n, item: r[day], day, iso})
             }
             
             return ret
@@ -108,10 +108,10 @@ export default {
       },
     handleDate(date){
         const dd = dayjs(date).day()
-        const monday = dayjs(date).add(-dd+1, 'day')
+        const monday = dayjs(date).startOf('day').add(-dd+1, 'day')
         const friday = monday.add(5, 'day')
-        const dateInit = monday.format('YYYY-MM-DD')
-        const dateEnd = friday.format('YYYY-MM-DD')
+        const dateInit = monday.toISOString() // format('YYYY-MM-DD')
+        const dateEnd = friday.toISOString() // format('YYYY-MM-DD')
         const query = {dateInit, dateEnd, sort: 'date'}
         this.$router.replace({query})
     },
@@ -123,8 +123,8 @@ export default {
         if(day.item){
             this.$store.commit('memorandum/editItem', day.item._id)
         }else{
-            this.$store.commit('memorandum/resetModel')    
-            this.$store.commit('memorandum/updateModel', {name: 'date', value: day.day})
+            this.$store.commit('memorandum/resetModel') 
+            this.$store.commit('memorandum/updateModel', {name: 'date', value: day.iso})
         }
     },
     async handleModel(){

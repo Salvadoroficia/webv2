@@ -8,7 +8,7 @@
                         <hr>
                         <ul>
                             <li><router-link :to="{name: 'memorandum', params: {tea_id: item._id, therapistId}, query: query()}">Escribir en el memorándum</router-link></li>
-                            <li><router-link :to="{name: 'memorandum2', params: {tea_id: item._id}}">Leer el memorándum</router-link></li>                            
+                            <li><router-link :to="{name: 'memorandum2', params: {tea_id: item._id}, query: query()}">Leer el memorándum</router-link></li>                            
                             <li><router-link :to="{name: 'teaEdit', params: {_id: item._id}}">Editar hoja de asociado</router-link></li>
                         </ul>
                     </div>
@@ -42,10 +42,10 @@ export default {
         },
         query(){
             const dd = dayjs().day()
-            const monday = dayjs().add(-dd+1, 'day')
+            const monday = dayjs().startOf('day').add(-dd+1, 'day')
             const friday = monday.add(5, 'day')
-            const dateInit = monday.format('YYYY-MM-DD')
-            const dateEnd = friday.format('YYYY-MM-DD')
+            const dateInit = monday.toISOString() // format('YYYY-MM-DD')
+            const dateEnd = friday.toISOString() // format('YYYY-MM-DD')
             return {dateInit, dateEnd, sort: 'date'}
         }
     },

@@ -76,20 +76,19 @@ export default {
                     component: DatePicker, 
                     placeholder: 'Fecha de inicio', 
                     name: 'fechaInicio',
-                    map: (v) => dayjs(v).format('YYYY-MM-DD')
+                    //map: (v) => dayjs(v).format('YYYY-MM-DD')
                 },
                 dateEnd: {
                     component: DatePicker, 
                     placeholder: 'Fecha fin', 
                     name: 'fechaFin',
-                    map: (v) => dayjs(v).format('YYYY-MM-DD')
+                    //map: (v) => dayjs(v).format('YYYY-MM-DD')
                 }
             }   
         }
     }
   },
   created(){
-    console.log('created')
     this.$store.dispatch('tea/fetchOne', {_id: this.$route.params.tea_id, query: {fields: ['name', 'surname']}})
   },
   methods: {
@@ -97,9 +96,9 @@ export default {
         return dayjs(date).format('ddd')
     },
     last(days){
-        const dateInit = dayjs().subtract(days, 'day').format('YYYY-MM-DD')
+        const dateInit = dayjs().startOf('day').subtract(days, 'day').toISOString() // format('YYYY-MM-DD')
         // eslint-disable-next-line
-        this.$router.replace({query: {dateInit}}).catch(err => {})
+        this.$router.replace({query: {dateInit, sort: '-date'}}).catch(err => {})
     }
   }
 }
