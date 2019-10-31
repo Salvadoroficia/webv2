@@ -71,9 +71,26 @@ export default {
                     component: StringInput,
                     placeholder: 'Apellido',
                     name: 'surname',
-                    regex: /.+/,
+                    regex: /(....*|^$)/,
+                    errorMsg: 'Al menos tres caracteres',
                     map: (v) => latinize(v)
-                }
+                },
+                minAge: {
+                    component: StringInput,
+                    placeholder: 'Mayor o igual que',
+                    name: 'minAge',
+                    regex: /\d{1,2}/,
+                    errorMsg: 'El campo es numérico',
+                    map: (v) => dayjs().startOf('day').subtract(parseInt(v), 'year').toISOString()
+                },
+                maxAge: {
+                    component: StringInput,
+                    placeholder: 'Menor o igual que',
+                    name: 'maxAge',
+                    regex: /\d{1,2}/,
+                    errorMsg: 'El campo es numérico',
+                    map: (v) => dayjs().startOf('day').subtract(parseInt(v) + 1, 'year').toISOString()
+                },
             }   
         }
     }

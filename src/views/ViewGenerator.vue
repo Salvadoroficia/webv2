@@ -18,7 +18,10 @@
             </div>
             <div v-for="item in items" :key="item._id">
                 <slot name="displayItem" v-bind:item="item"></slot>
-            </div>    
+            </div>   
+            <div>
+              {{numItems}} resultados obtenidos.  
+            </div> 
         </div>
       </b-col>
     </b-row>

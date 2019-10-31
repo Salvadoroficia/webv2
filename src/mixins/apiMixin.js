@@ -22,6 +22,9 @@ export default {
     computed: {
         items(){
             return this.$store.getters[this.name + '/items']
+        },
+        numItems(){
+            return this.items.length
         }
     },
     methods: {
@@ -49,10 +52,10 @@ export default {
             let query = {...this.$store.getters[this.name + '/search']}
             const keys = Object.keys(query)
             for(let key of keys){
-                //if(isDate(query[key])){
-                //    query[key] = dayjs(query[key]).format('YYYY-MM-DD')
-                //}           
-                if(this.search.schema[key].map){
+                if(query[key] === ''){
+                    delete query[key]
+                }
+                else if(this.search.schema[key].map){
                     query[key] = this.search.schema[key].map(query[key])
                 }                
             }
