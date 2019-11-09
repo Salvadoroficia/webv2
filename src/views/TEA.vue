@@ -21,6 +21,7 @@
 <script>
 import ViewGenerator from './ViewGenerator'
 import StringInput from '@/components/formify/String'
+import Reference from '@/components/formify/Reference'
 import dayjs from 'dayjs'
 import { getUserData } from './../user'
 import latinize from 'latinize'
@@ -63,9 +64,11 @@ export default {
             },
         ],
         search: {
-            module_: 'tea',
-            getter: 'getSearch',
-            mutation: 'updateSearch',
+            //module_: 'tea',
+            item: 'tea/search',
+            posting: 'tea/posting',
+            getter: 'tea/getSearch',
+            mutation: 'tea/updateSearch',
             schema: {
                 surname: {
                     component: StringInput,
@@ -74,6 +77,26 @@ export default {
                     regex: /(....*|^$)/,
                     errorMsg: 'Al menos tres caracteres',
                     map: (v) => latinize(v)
+                },
+                father: {
+                    component: Reference,
+                    placeholder: 'Padre',
+                    opts: {
+                        item: 'parent/search',                        
+                        schema: {
+                            surname: {
+                                component: StringInput,
+                                placeholder: 'Apellido',
+                                name: 'surname',
+                                regex: /(....*|^$)/,
+                                errorMsg: 'Al menos tres caracteres',
+                                map: (v) => latinize(v)
+                            }
+                        },
+                        getter: 'parent/getSearch',
+                        mutation: 'parent/updateSearch'
+                    },
+                    map: (v) => v._id
                 },
                 minAge: {
                     component: StringInput,

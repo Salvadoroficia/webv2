@@ -9,6 +9,7 @@ Vue.use(Vuex)
 
 const prefix = process.env.VUE_APP_API_URI
 const tea = createApiStore(prefix + '/api/protected/tea')
+const parent = createApiStore(prefix + '/api/protected/parent')
 const memorandum = createApiStore(prefix + '/api/protected/memorandum', ()=>{
   return {text: '', date: new Date()}
 })
@@ -17,6 +18,7 @@ const TH = m2mApiStore(prefix + '/api/protected/m2m/xxx')
 export default new Vuex.Store({
   modules: {
     tea,
+    parent,
     memorandum,
     TH
   },
