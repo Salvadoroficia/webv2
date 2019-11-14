@@ -1,0 +1,184 @@
+import axios from 'axios'
+import qs from 'qs'
+import { getUserData } from './user'
+
+
+function createApiStore({path, initialState, mapping}){
+    const mutations = makeApiMutations(initialState)
+    const actions = makeApiCalls(path, mapping)
+    return {
+        namespaced: true,
+        state: {
+            posting: false,
+            ...initialState()
+        },
+        mutations,
+        getters: {
+            item: (state) => (tag) => {
+                return state[tag]
+            },
+            items: (state) => (tag) =>{
+                return state[tag]
+            },
+            getModel: (state) => (tag, field) => {
+              return state[tag][field]
+            },
+            posting: (state) => {
+                return state.posting
+            }
+        },
+        actions
+    }
+}
+
+function makeApiMutations(initialState){
+    return {
+        posting(state, v){
+            state.posting = v
+        },
+        updateItem(state, {item, tag}){            
+            state[tag] = state[tag].map(x =>{
+                if(x._id === item._id){
+                    return {...item}
+                }else
+                    return x
+            })
+        },
+        newItems(state, {items, tag}){
+            state[tag] = [...items]
+        },
+        newItem(state, {item, tag}){
+            state[tag] = [...state[tag], {...item}]
+        },
+        updateModel(state, {tag, name, value}){
+            state[tag] = {...state[tag], [name]: value}
+        },
+        editItem(state, {_id, tag, listTag}){
+            const item = state[listTag].filter(x => x._id === _id)[0]
+            state[tag] = {...item}
+        },        
+        removeItem(state, {_id, tag}){
+            state[tag] = state[tag.filter(x => x._id !== _id)]
+        },
+        setItem(state, {data, tag}){
+            state[tag] = data
+        },
+        reset(state){
+            state.posting = false
+            const init = initialState()
+            for(let key of init){
+                state[key] = init[key]
+            }  
+        }
+    }
+}
+
+function getJWT(){
+    return getUserData('JWT')
+}
+
+function makeApiCalls(path, mapping){
+    return {
+        async fetchOne({commit, state}, {_id, fetch, tag, listTag}){
+            try{
+                const response = await axios.get(path + '/' + _id, {
+                    headers: { Authorization: "Bearer " + getJWT() },
+                    params: {fields: state[fetch].fields},
+                    paramsSerializer: params => {
+                        return qs.stringify(params, {arrayFormat: 'comma' })
+                    }
+                })
+                commit('newItems', {tag: listTag, items: [response.data]})
+                if(tag)
+                    commit('setItem', {data: response.data, tag})
+            }catch(err){
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+            }
+        },
+        async fetch({commit, state}, {fetch, tag}){
+            const search = state[fetch]
+            const query = {fields: search.fields, sort: search.sort}
+            for(let key of search.query){
+                if(search[key] !== ''){
+                    if(mapping[key])
+                        query[key] = mapping[key](search[key])
+                    else
+                        query[key] = search[key]
+                }
+            }
+            try{
+                const response = await axios.get(path, {
+                    headers: { Authorization: "Bearer " + getJWT() },
+                    params: query,
+                    paramsSerializer: params => {
+                        return qs.stringify(params, {arrayFormat: 'comma' })
+                    }
+                })
+                commit('newItems', {tag, items: response.data})
+            }catch(err){
+                console.log(err)
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+            }
+        },
+        async post({commit, dispatch, state}, tag, {fetch, dest}){
+            const body = {...state[tag]}
+            delete body._id
+            try{
+                commit('posting', true)
+                const response = await axios.post(path, body, {
+                    headers: {Authorization: "Bearer " + getJWT()}
+                })
+                body._id = response.data._id
+                commit('setItem', {data: body, tag})
+                if(fetch){
+                    dispatch('fetch', {fetch, tag: dest})
+                }else if(dest){
+                    commit('newItem', {item: body, tag: dest})
+                }
+                commit('toast', {text: 'Datos guardados con éxito', variant: 'success'}, {root: true})
+            }catch(err){
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+            }finally{
+                commit('posting', false)
+            }
+        },
+        async patch({commit, state, dispatch}, tag, {fetch, dest}){
+            const {_id, ...body} = {...state[tag]}
+            try{
+                await axios.patch(path + '/'  + _id, body, {
+                    headers: {Authorization: "Bearer " + getJWT()}
+                })
+                body._id = _id
+                if(fetch){
+                    dispatch('fetch', {fetch, tag: dest})
+                }else if(dest){
+                    commit('updateItem', {item: body, tag: dest})
+                }
+                commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
+            }catch(err){
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+            }
+        },
+        async save({dispatch, state}, tag, {fetch, dest}){
+            const model = {...state[tag]}
+            if(!model._id){
+                await dispatch('post', tag, {fetch, dest})
+            }else{
+                await dispatch('patch', tag, {fetch, dest})
+            }
+        }, 
+        async delete({commit}, {_id, tag}){
+            try{
+                await axios.delete(path + '/'  + _id, {
+                    headers: {Authorization: "Bearer " + getJWT()}
+                })
+                commit('removeItem', {_id, tag})
+                commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
+            }catch(err){
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+            }
+        }
+    }
+}
+
+export {createApiStore}

@@ -1,9 +1,12 @@
 <template>
     <div>
-        <form-generator :item="item" :schema="schema" :getter="getter" :mutation="mutation">
+        <form-generator @input="fetchData()" :tag="search" 
+                                             :schema="schema" 
+                                             :getter="getter" 
+                                             :mutation="mutation">
         </form-generator>
-        <div v-for="item in items" :key="item._id">
-            {{JSON.stringify(item)}}<b-button @click="$emit('selection', item)">Seleccionar</b-button> 
+        <div v-for="item in itemList" :key="item._id">
+            <slot v-bind:item="item"></slot> 
         </div>
     </div>
 </template>
@@ -12,15 +15,27 @@
 import FormGenerator from './FormGenerator'
 
 export default {
-    props: ['item', 'schema', 'getter', 'mutation', 'fields', 'fetch'], 
+    props: ['namespace', 'schema', 'search', 'items'], 
+    created(){
+        this.fetchData()
+    },
     components: {
         FormGenerator
     },
     computed: {
-        items: ()=>[{_id: '0', name: 'm'}, {_id: '1', name: 'a'}]
+        fetch(){return this.namespace + '/fetch'},
+        getter(){ return this.namespace + '/getModel'},
+        mutation(){return this.namespace + '/updateModel'},
+        itemsGetter(){return this.namespace + "/items"},
+        itemList(){
+            console.log(this.itemsGetter, this.items)
+            return this.$store.getters[this.itemsGetter](this.items)
+        }
     },
     methods: {
-
+        fetchData(){
+            this.$store.dispatch(this.fetch, {fetch: this.search, tag: this.items})
+        }
     }
 }
 </script>

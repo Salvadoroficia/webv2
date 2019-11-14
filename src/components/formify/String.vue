@@ -8,7 +8,7 @@
 <script>
  
 export default {
-    props: ['name', 'value', 'placeholder', 'getter', 'mutation', 'regex', 'clicked', 'errorMsg'],
+    props: ['tag', 'name', 'getter', 'mutation', 'regex', 'clicked', 'errorMsg'],
     computed: {
         error(){
             let regex = this.regex || /.*/
@@ -16,10 +16,11 @@ export default {
         },
         x: {
             get(){
-                return this.$store.getters[this.getter](this.name)
+                console.log(this.getter, this.tag, this.name)
+                return this.$store.getters[this.getter](this.tag, this.name)
             },
             set(v){
-                this.$store.commit(this.mutation, {name: this.name, value: v})
+                this.$store.commit(this.mutation, {tag: this.tag, name: this.name, value: v})
                 //this.$emit('input', v)
             }
         }

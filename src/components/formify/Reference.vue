@@ -1,14 +1,24 @@
 <template>
     <div>
         <b-button @click="handle()">buscar</b-button>
-        {{JSON.stringify(x)}}
+        <div v-for="item in x" :key="item._id">
+            {{JSON.stringify(item)}}
+            <b-button @click="handleRemove(item)">borrar</b-button>
+        </div>
         <b-modal v-model="show">
-            <search-generator :item="opts.item" 
-                              :schema="opts.schema"
-                              :getter="opts.getter"
-                              :mutation="opts.mutation"
-                              @selection="handleSelection($event)"
-                              >                
+            <search-generator 
+                          :namespace="opts.namespace"
+                          :search="opts.search" 
+                          :items="opts.items"
+                          :schema="opts.schema" 
+            >
+                <template v-slot="{item}">
+                    <b-card class="mt-2" style="cursor: pointer" >
+                        <div @click="handleSelection(item)" class="name">
+                            <slot v-bind:item="item"></slot>
+                        </div>    
+                    </b-card>
+                </template>
             </search-generator>
         </b-modal>
     </div>
@@ -18,7 +28,7 @@
 import SearchGenerator from './SearchGenerator'
 
 export default {
-    props: ['name', 'getter', 'mutation', 'opts'],
+    props: ['tag', 'name', 'getter', 'mutation', 'opts'],
     components: {
         SearchGenerator
     },
@@ -29,7 +39,15 @@ export default {
     },
     computed: {
         x(){
-            return this.$store.getters[this.getter](this.name)
+            if(this.opts.multiple){
+                return this.$store.getters[this.getter](this.tag, this.name) || []
+            }else{
+                let v = this.$store.getters[this.getter](this.tag, this.name)
+                if(v)
+                    return [v]
+                else 
+                    return []
+            }
         }
     },
     methods: {
@@ -37,8 +55,21 @@ export default {
             this.show = true
         },
         handleSelection(v){
-            this.$store.commit(this.mutation, {name: this.name, value: v})
+            if(this.opts.multiple){
+                let w = [...this.x, v]
+                this.$store.commit(this.mutation, {tag: this.tag, name: this.name, value: w})
+            }else{
+                this.$store.commit(this.mutation, {tag: this.tag, name: this.name, value: v})
+            }
             this.show = false
+        },
+        handleRemove(item){
+            if(this.opts.multiple){
+                let w = this.x.filter(x=>x._id !== item._id)
+                this.$store.commit(this.mutation, {tag: this.tag, name: this.name, w})
+            }else{
+                this.$store.commit(this.mutation, {tag: this.tag, name: this.name, value: null})
+            }
         }
     }
 }

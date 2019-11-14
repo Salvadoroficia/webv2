@@ -8,6 +8,7 @@
                             :clicked="clicked"
                             :getter="schema[key].getter || getter"
                             :mutation="schema[key].mutation || mutation"
+                            :tag="tag"
                             :name="key" 
                             :regex="schema[key].regex"
                             :errorMsg="schema[key].errorMsg"
@@ -23,7 +24,7 @@
 <script>
 
 export default {
-    props: ['item', 'schema', 'getter', 'mutation', 'posting'],    
+    props: ['tag', 'schema', 'getter', 'mutation', 'posting'],    
     data(){
         return {
             clicked: false
@@ -34,7 +35,7 @@ export default {
             return !this.isValid
         },
         isValid(){
-            const item = this.$store.getters[this.item]
+            const item = this.$store.getters['item'](this.tag)
             for(let key of Object.keys(this.schema)){
                 if(this.schema[key].regex){
                     if(!this.schema[key].regex.test(item[key] || '')){

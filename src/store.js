@@ -1,15 +1,52 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
 import {createApiStore, m2mApiStore} from './apify'
+import {createApiStore as createApiStorev2} from './apifyv2'
 import axios from 'axios'
 import router from './router'
 import { setUserData, clearUserData } from './user'
+import latinize from 'latinize'
 
 Vue.use(Vuex)
 
 const prefix = process.env.VUE_APP_API_URI
-const tea = createApiStore(prefix + '/api/protected/tea')
-const parent = createApiStore(prefix + '/api/protected/parent')
+const tea = createApiStorev2({path: prefix + '/api/protected/tea', 
+                              initialState: ()=>({
+                                items: [], 
+                                item: {
+                                  name: '',
+                                  surname: ''
+                                },
+                                search: {
+                                  surname: '',
+                                  query: ['surname'],
+                                  fields: ['name', 'surname'],
+                                  sort: '-surname'
+                                }
+                              }),
+                              mapping: {
+                                surname: (v) => latinize(v)
+                              }
+                            })
+
+const parent = createApiStorev2({
+  path: prefix + '/api/protected/parent',
+  initialState: () => ({
+    items: [{_id: '0', name: 'miguelito', surname: 'alarcos'}, {_id: '1', name: 'diego', surname: 'alarcos'}], 
+    item: {
+      name: '',
+      surname: ''
+    },
+    modalSearch: {
+      surname: '',
+      query: ['surname'],
+      fields: ['name', 'surname'],
+      sort: '-surname'
+    }
+  }),
+  mapping: {}
+})                            
+//const parent = createApiStore(prefix + '/api/protected/parent')
 const memorandum = createApiStore(prefix + '/api/protected/memorandum', ()=>{
   return {text: '', date: new Date()}
 })

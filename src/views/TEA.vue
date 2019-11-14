@@ -82,7 +82,8 @@ export default {
                     component: Reference,
                     placeholder: 'Padre',
                     opts: {
-                        item: 'parent/search',                        
+                        item: 'parent/search',     
+                        //multiple: true,                   
                         schema: {
                             surname: {
                                 component: StringInput,
