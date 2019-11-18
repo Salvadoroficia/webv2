@@ -16,7 +16,6 @@ export default {
         },
         x: {
             get(){
-                console.log(this.getter, this.tag, this.name)
                 return this.$store.getters[this.getter](this.tag, this.name)
             },
             set(v){

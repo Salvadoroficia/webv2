@@ -1,81 +1,59 @@
 <template>
     <div>
-        <div v-if="loading">
-            loading...
-        </div>
-        <div v-else>
-            <form-generator :module_="model.module_" :getter="model.getter" :mutation="model.mutation" :schema="model.schema" :posting="model.posting"
-                            @input="handleModel()"></form-generator>
-        </div>
-    </div>   
+        <form-generator @input="save()" 
+                        :tag="'item'" 
+                        :schema="schema" 
+                        :getter="'tea/getModel'" 
+                        :mutation="'tea/updateModel'">
+        </form-generator>
+    </div>
 </template>
 
 <script>
 import FormGenerator from '../components/formify/FormGenerator'
-import DatePicker from '../components/formify/Date'
 import StringField from '../components/formify/String'
+import ParentReference from '../components/ParentReference'
 
 export default {
+    created(){
+        this.$store.commit('tea/resetItem', 'item')
+        const _id = this.$route.params._id
+        if(_id){
+            this.fetchData(_id)
+        }
+    },
     components: {
         FormGenerator
     },
-    computed: {
-        loading(){
-            return false
-            //return this.$store.state.tea.loading
-        }
-    },
-    data: function(){
-    return {
-        name: 'tea',
-        fields: ['name', 'surname', 'dateOfBirth'],
-        model: {
-            module_: 'tea',
-            getter: 'getModel',
-            mutation: 'updateModel',
+    data(){
+        return {
             schema: {
                 name: {
-                    component: StringField,
-                    errorMsg: 'El campo es obligatorio',
-                    name: 'nombre',
                     placeholder: 'Nombre',
-                    regex: /.+/
+                    component: StringField,
+                    regex: /.+/,
+                    errorMsg: 'El campo es obligatorio',
                 },
                 surname: {
-                    component: StringField,
-                    name: 'apellido',
                     placeholder: 'Apellidos',
+                    component: StringField,
+                    regex: /.+/,
                     errorMsg: 'El campo es obligatorio',
-                    regex: /.+/
                 },
-                dateOfBirth: {
-                    component: DatePicker,
-                    name: 'fechaNacimiento',
-                    placeholder: 'Fecha de nacimiento'
+                father: {
+                    placeholder: 'Padre',
+                    component: ParentReference
                 }
             }
         }
-    }
-  },
-  created(){
-      this.$store.commit('tea/resetModel')
-      if(this.$route.params._id){
-        this.$store.dispatch('tea/fetchOneAndEdit', {_id: this.$route.params._id, query: {fields: this.fields}})
-      }
-  },
-  methods: {
-    async handleDebounced(){
-        const model = {...this.$store.getters['tea/item']}
-        this.$store.dispatch('tea/save', model)
     },
-    async handleModel(){
-        const model = {...this.$store.getters['tea/item']}
-        this.$store.dispatch('tea/save', model)
+    methods: {
+        fetchData(_id){            
+            this.$store.dispatch('tea/fetchOne', {_id, fetch: 'fetchOne', tag: 'item'})
+        },
+        save(){
+            this.$store.dispatch('tea/save', {tag: 'item'})
+        }
     }
-  }
 }
 </script>
-
-<style scoped lang="scss">
-
-</style>

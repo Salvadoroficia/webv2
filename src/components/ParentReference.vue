@@ -20,7 +20,7 @@ export default {
             opts: {        
                 namespace: 'parent',
                 search: 'modalSearch',
-                items: 'items',
+                items: 'modalItems',
                 schema: {
                     surname: {
                         component: StringInput,

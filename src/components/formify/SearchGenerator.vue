@@ -17,6 +17,7 @@ import FormGenerator from './FormGenerator'
 export default {
     props: ['namespace', 'schema', 'search', 'items'], 
     created(){
+        this.$store.commit(this.namespace + '/resetItem', this.search)
         this.fetchData()
     },
     components: {
@@ -28,12 +29,12 @@ export default {
         mutation(){return this.namespace + '/updateModel'},
         itemsGetter(){return this.namespace + "/items"},
         itemList(){
-            console.log(this.itemsGetter, this.items)
             return this.$store.getters[this.itemsGetter](this.items)
         }
     },
     methods: {
         fetchData(){
+            console.log(this.fetch, this.search, this.items)
             this.$store.dispatch(this.fetch, {fetch: this.search, tag: this.items})
         }
     }

@@ -2,7 +2,8 @@
     <div>
         <b-button @click="handle()">buscar</b-button>
         <div v-for="item in x" :key="item._id">
-            {{JSON.stringify(item)}}
+            <!--{{JSON.stringify(item)}}-->
+            <slot v-bind:item="item"></slot>
             <b-button @click="handleRemove(item)">borrar</b-button>
         </div>
         <b-modal v-model="show">

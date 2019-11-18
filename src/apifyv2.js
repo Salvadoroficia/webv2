@@ -3,8 +3,8 @@ import qs from 'qs'
 import { getUserData } from './user'
 
 
-function createApiStore({path, initialState, mapping}){
-    const mutations = makeApiMutations(initialState)
+function createApiStore({path, initialState, mapping, reset}){
+    const mutations = makeApiMutations(initialState, reset)
     const actions = makeApiCalls(path, mapping)
     return {
         namespaced: true,
@@ -31,7 +31,7 @@ function createApiStore({path, initialState, mapping}){
     }
 }
 
-function makeApiMutations(initialState){
+function makeApiMutations(initialState, reset){
     return {
         posting(state, v){
             state.posting = v
@@ -63,6 +63,9 @@ function makeApiMutations(initialState){
         setItem(state, {data, tag}){
             state[tag] = data
         },
+        resetItem(state, tag){
+            state[tag] = {...state[tag], ...reset[tag]}
+        },
         reset(state){
             state.posting = false
             const init = initialState()
@@ -79,7 +82,8 @@ function getJWT(){
 
 function makeApiCalls(path, mapping){
     return {
-        async fetchOne({commit, state}, {_id, fetch, tag, listTag}){
+        //async fetchOne({commit, state}, {_id, fetch, tag, listTag}){
+        async fetchOne({commit, state}, {_id, fetch, tag}){
             try{
                 const response = await axios.get(path + '/' + _id, {
                     headers: { Authorization: "Bearer " + getJWT() },
@@ -88,7 +92,7 @@ function makeApiCalls(path, mapping){
                         return qs.stringify(params, {arrayFormat: 'comma' })
                     }
                 })
-                commit('newItems', {tag: listTag, items: [response.data]})
+                //commit('newItems', {tag: listTag, items: [response.data]})
                 if(tag)
                     commit('setItem', {data: response.data, tag})
             }catch(err){
@@ -99,7 +103,7 @@ function makeApiCalls(path, mapping){
             const search = state[fetch]
             const query = {fields: search.fields, sort: search.sort}
             for(let key of search.query){
-                if(search[key] !== ''){
+                if(search[key] !== '' && search[key] !== null){
                     if(mapping[key])
                         query[key] = mapping[key](search[key])
                     else
@@ -120,7 +124,7 @@ function makeApiCalls(path, mapping){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         },
-        async post({commit, dispatch, state}, tag, {fetch, dest}){
+        async post({commit, dispatch, state}, {tag, fetch, dest}){
             const body = {...state[tag]}
             delete body._id
             try{
@@ -142,8 +146,9 @@ function makeApiCalls(path, mapping){
                 commit('posting', false)
             }
         },
-        async patch({commit, state, dispatch}, tag, {fetch, dest}){
+        async patch({commit, state, dispatch}, {tag, fetch, dest}){
             const {_id, ...body} = {...state[tag]}
+            console.log(_id, body, state[tag])
             try{
                 await axios.patch(path + '/'  + _id, body, {
                     headers: {Authorization: "Bearer " + getJWT()}
@@ -159,12 +164,12 @@ function makeApiCalls(path, mapping){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         },
-        async save({dispatch, state}, tag, {fetch, dest}){
+        async save({dispatch, state}, {tag, fetch, dest}){
             const model = {...state[tag]}
             if(!model._id){
-                await dispatch('post', tag, {fetch, dest})
+                await dispatch('post', {tag, fetch, dest})
             }else{
-                await dispatch('patch', tag, {fetch, dest})
+                await dispatch('patch', {tag, fetch, dest})
             }
         }, 
         async delete({commit}, {_id, tag}){

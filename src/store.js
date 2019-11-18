@@ -5,48 +5,93 @@ import {createApiStore as createApiStorev2} from './apifyv2'
 import axios from 'axios'
 import router from './router'
 import { setUserData, clearUserData } from './user'
-import latinize from 'latinize'
+//import latinize from 'latinize'
 
 Vue.use(Vuex)
 
 const prefix = process.env.VUE_APP_API_URI
-const tea = createApiStorev2({path: prefix + '/api/protected/tea', 
-                              initialState: ()=>({
-                                items: [], 
-                                item: {
-                                  name: '',
-                                  surname: ''
-                                },
-                                search: {
-                                  surname: '',
-                                  query: ['surname'],
-                                  fields: ['name', 'surname'],
-                                  sort: '-surname'
-                                }
-                              }),
-                              mapping: {
-                                surname: (v) => latinize(v)
-                              }
-                            })
+const tea = createApiStorev2({
+  path: prefix + '/api/protected/tea', 
+  initialState: ()=>({
+    items: [], 
+    item: {
+      name: '',
+      surname: '',
+      father: null,
+      mother: null
+    },
+    fetchOne: {
+      fields: ['name', 'surname', 'father', 'father.name', 'father.surname'],
+    },
+    search: {
+      surname: '',
+      father: null,
+      mother: null,
+      query: ['surname', 'father', 'mother'],
+      fields: ['name', 'surname'],
+      sort: '-surname'
+    }
+  }),
+  reset: {
+    item: {
+      name: '',
+      surname: '',
+      father: null,
+      mother: null
+    },
+    search: {
+      surname: '',
+      father: null,
+      mother: null
+    }
+  },
+  mapping: {
+    //surname: (v) => latinize(v),
+    father: (v) => v &&  v._id,
+    mother: (v) => v && v._id
+  }
+})
 
 const parent = createApiStorev2({
   path: prefix + '/api/protected/parent',
   initialState: () => ({
-    items: [{_id: '0', name: 'miguelito', surname: 'alarcos'}, {_id: '1', name: 'diego', surname: 'alarcos'}], 
+    items: [], 
+    item: {
+      name: '',
+      surname: ''
+    },
+    modalItems: [],
+    fetchOne: {
+      fields: ['name', 'surname', 'phone'],
+    },
+    search: {
+      surname: '',
+      query: ['surname'],
+      fields: ['name', 'surname', 'phone'],
+      sort: '-surname'
+    },
+    modalSearch: {
+      surname: '',
+      query: ['surname'],
+      fields: ['name', 'surname', 'phone'],
+      sort: '-surname'
+    }
+  }),
+  reset: {
     item: {
       name: '',
       surname: ''
     },
     modalSearch: {
-      surname: '',
-      query: ['surname'],
-      fields: ['name', 'surname'],
-      sort: '-surname'
+      surname: ''
+    },
+    search: {
+      surname: ''
     }
-  }),
+  },
   mapping: {}
 })                            
-//const parent = createApiStore(prefix + '/api/protected/parent')
+
 const memorandum = createApiStore(prefix + '/api/protected/memorandum', ()=>{
   return {text: '', date: new Date()}
 })

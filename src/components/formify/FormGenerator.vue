@@ -35,14 +35,14 @@ export default {
             return !this.isValid
         },
         isValid(){
-            const item = this.$store.getters['item'](this.tag)
+            /*const item = this.$store.getters['item'](this.tag)
             for(let key of Object.keys(this.schema)){
                 if(this.schema[key].regex){
                     if(!this.schema[key].regex.test(item[key] || '')){
                         return false
                     }
                 }
-            }
+            }*/
             return true
         },
         keys(){
