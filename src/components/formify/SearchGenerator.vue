@@ -34,7 +34,6 @@ export default {
     },
     methods: {
         fetchData(){
-            console.log(this.fetch, this.search, this.items)
             this.$store.dispatch(this.fetch, {fetch: this.search, tag: this.items})
         }
     }

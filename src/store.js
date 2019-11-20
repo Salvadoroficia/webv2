@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
-import {createApiStore, m2mApiStore} from './apify'
+import {m2mApiStore} from './apify'
 import {createApiStore as createApiStorev2} from './apifyv2'
 import axios from 'axios'
 import router from './router'
@@ -14,6 +14,7 @@ const tea = createApiStorev2({
   path: prefix + '/api/protected/tea', 
   initialState: ()=>({
     items: [], 
+    modalItems: [],
     item: {
       name: '',
       surname: '',
@@ -30,6 +31,12 @@ const tea = createApiStorev2({
       query: ['surname', 'father', 'mother'],
       fields: ['name', 'surname'],
       sort: '-surname'
+    },
+    modalSearch: {
+      surname: '',
+      query: ['surname'],
+      fields: ['name', 'surname'],
+      sort: '-surname'
     }
   }),
   reset: {
@@ -43,6 +50,9 @@ const tea = createApiStorev2({
       surname: '',
       father: null,
       mother: null
+    },
+    modalSearch: {
+      surname: ''
     }
   },
   mapping: {
@@ -92,9 +102,39 @@ const parent = createApiStorev2({
   mapping: {}
 })                            
 
-const memorandum = createApiStore(prefix + '/api/protected/memorandum', ()=>{
-  return {text: '', date: new Date()}
+const memorandum = createApiStorev2({
+  path: prefix + '/api/protected/memorandum', 
+  initialState: ()=>({
+    items: [], 
+    item: {
+      author: '',
+      tea: null,
+      date: '',
+      text: ''
+    },
+    search: {
+      query: [],
+      fields: ['author', 'tea', 'date', 'text'],
+      sort: '-date'
+    }
+  }),
+  reset: {
+    item: {
+      author: '',
+      tea: null,
+      date: '',
+      text: ''
+    },
+    search: {
+    }
+  },
+  mapping: {
+  }
 })
+
+//const memorandum = createApiStore(prefix + '/api/protected/memorandum', ()=>{
+//  return {text: '', date: new Date()}
+//})
 const TH = m2mApiStore(prefix + '/api/protected/m2m/xxx')
 
 export default new Vuex.Store({

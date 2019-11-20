@@ -9,19 +9,19 @@ import dayjs from 'dayjs'
 import Datepicker from 'vuejs-datepicker'
  
 export default {
-    props: ['module_', 'name', 'value', 'getter', 'mutation', 'opts'],
+    props: ['tag', 'name', 'getter', 'mutation', 'opts', 'clicked'],
     components: {
         Datepicker
     },
     computed: {
         x: {
             get(){
-                return this.$store.getters[this.module_ + '/' + this.getter](this.name)
+                return this.$store.getters[this.getter](this.tag, this.name)
             },
             set(v){
                 v = dayjs(v).startOf('day').toISOString()
-                this.$store.commit(this.module_ + '/' + this.mutation, {name: this.name, value: v})
-                this.$emit('input', v)
+                this.$store.commit(this.mutation, {tag: this.tag, name: this.name, value: v})
+                //this.$emit('input', v)
             }
         }
     }

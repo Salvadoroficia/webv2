@@ -102,6 +102,7 @@ function makeApiCalls(path, mapping){
         async fetch({commit, state}, {fetch, tag}){
             const search = state[fetch]
             const query = {fields: search.fields, sort: search.sort}
+            console.log(fetch, tag, search)
             for(let key of search.query){
                 if(search[key] !== '' && search[key] !== null){
                     if(mapping[key])
@@ -148,7 +149,6 @@ function makeApiCalls(path, mapping){
         },
         async patch({commit, state, dispatch}, {tag, fetch, dest}){
             const {_id, ...body} = {...state[tag]}
-            console.log(_id, body, state[tag])
             try{
                 await axios.patch(path + '/'  + _id, body, {
                     headers: {Authorization: "Bearer " + getJWT()}
