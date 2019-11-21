@@ -1,12 +1,13 @@
 <template>
     <div>
+        <span class="text-danger">{{error ? errorMsg : ''}}</span>
         <b-button @click="handle()">buscar</b-button>
         <div v-for="item in x" :key="item._id">
-            <!--{{JSON.stringify(item)}}-->
-            <slot v-bind:item="item"></slot>
-            <b-button @click="handleRemove(item)">borrar</b-button>
+            <slot v-bind="{item, removeItem: handleRemove, showRemove: true}"></slot>
+            <!--<slot v-bind:item="item" v-bind:removeItem="handleRemove"></slot>-->
+            <!--<b-button @click="handleRemove(item)">borrar</b-button>-->
         </div>
-        <b-modal v-model="show">
+        <b-modal v-model="show" :hide-footer="true">
             <search-generator 
                           :namespace="opts.namespace"
                           :search="opts.search" 
@@ -16,7 +17,8 @@
                 <template v-slot="{item}">
                     <b-card class="mt-2" style="cursor: pointer" >
                         <div @click="handleSelection(item)" class="name">
-                            <slot v-bind:item="item"></slot>
+                            <slot v-bind="{item, showRemove: false}"></slot>
+                            <!--<slot v-bind:item="item"></slot>-->
                         </div>    
                     </b-card>
                 </template>
@@ -29,7 +31,7 @@
 import SearchGenerator from './SearchGenerator'
 
 export default {
-    props: ['tag', 'name', 'getter', 'mutation', 'opts'],
+    props: ['tag', 'name', 'getter', 'mutation', 'opts', 'errorMsg', 'required'],
     components: {
         SearchGenerator
     },
@@ -49,7 +51,11 @@ export default {
                 else 
                     return []
             }
-        }
+        },
+        error(){
+            const x = this.$store.getters[this.getter](this.tag, this.name)
+            return x === null && this.required
+        },
     },
     methods: {
         handle(){

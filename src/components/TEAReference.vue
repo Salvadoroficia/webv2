@@ -1,7 +1,7 @@
 <template>
     <reference v-bind="$props" :opts="opts" namespace="tea">
-         <template v-slot="{item}">
-             <div>{{item.name}}, {{item.surname}}</div>
+         <template v-slot="{item, removeItem, showRemove}">
+             <div>{{item.name}} {{item.surname}} <span v-if="showRemove" class="remove-x" @click="removeItem(item)">x</span></div>
          </template>
     </reference>
 </template>
@@ -11,7 +11,7 @@ import Reference from './formify/Reference'
 import StringInput from './formify/String'
 
 export default {
-    props: ['tag', 'name', 'getter', 'mutation'],
+    props: ['tag', 'name', 'getter', 'mutation', 'errorMsg', 'required'],
     components: {
         Reference
     },
@@ -35,3 +35,9 @@ export default {
     }
 }
 </script>
+
+<style scoped>
+.remove-x{
+    cursor: pointer;
+}
+</style>

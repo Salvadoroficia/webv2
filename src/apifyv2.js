@@ -64,7 +64,7 @@ function makeApiMutations(initialState, reset){
             state[tag] = data
         },
         resetItem(state, tag){
-            state[tag] = {...state[tag], ...reset[tag]}
+            state[tag] = {...state[tag], ...reset[tag]} //pendar esto
         },
         reset(state){
             state.posting = false

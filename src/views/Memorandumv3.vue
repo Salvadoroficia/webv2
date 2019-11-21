@@ -1,5 +1,6 @@
 <template>
     <div>
+        <b-button variant="success" @click="newMem()">Nueva entrada en el memorandum</b-button>
         <div v-for="day in days" :key="day">
             <h3>{{day | myDate}}</h3>
             <div v-for="mem in memorandums(day)" :key="mem._id">
@@ -7,9 +8,10 @@
                 {{mem.text}}
             </div>
         </div>
-        <b-modal v-model="show">
+        <b-modal v-model="show" :hide-footer="true">
             <form-generator @input="handle()"
                             :tag="'item'"
+                            :itemGetter="'memorandum/item'"
                             :schema="schema"
                             :getter="'memorandum/getModel'"
                             :mutation="'memorandum/updateModel'"
@@ -33,15 +35,21 @@ export default {
             schema: {
                 date: {
                     placeholder: 'Fecha',
-                    component: DatePicker
+                    component: DatePicker,
+                    required: true,
+                    errorMsg: 'El campo es obligatorio'
                 },
                 tea: {
                     placeholder: 'Usuario',
-                    component: TEAReference
+                    component: TEAReference,
+                    required: true,
+                    errorMsg: 'El campo es obligatorio'
                 },
                 text: {
                     placeholder: 'Texto',
-                    component: Text
+                    component: Text,
+                    required: true,
+                    errorMsg: 'El campo es obligatorio'
                 }
             }
         }
@@ -58,6 +66,10 @@ export default {
         }
     },
     methods: {
+        newMem(){
+            this.$store.commit('memorandum/resetItem', 'item')
+            this.show = true
+        },
         handle(){
             this.$store.dispatch('memorandum/save', {tag: 'item', fetch: 'search', dest: 'items'})
             this.show = false
