@@ -31,7 +31,7 @@
 import SearchGenerator from './SearchGenerator'
 
 export default {
-    props: ['tag', 'name', 'getter', 'mutation', 'opts', 'errorMsg', 'required'],
+    props: ['tag', 'name', 'getter', 'mutation', 'opts', 'errorMsg', 'required', 'clicked'],
     components: {
         SearchGenerator
     },
@@ -54,7 +54,7 @@ export default {
         },
         error(){
             const x = this.$store.getters[this.getter](this.tag, this.name)
-            return x === null && this.required
+            return this.clicked && x === null && this.required
         },
     },
     methods: {

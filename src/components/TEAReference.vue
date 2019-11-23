@@ -11,7 +11,7 @@ import Reference from './formify/Reference'
 import StringInput from './formify/String'
 
 export default {
-    props: ['tag', 'name', 'getter', 'mutation', 'errorMsg', 'required'],
+    props: ['tag', 'name', 'getter', 'mutation', 'errorMsg', 'required', 'clicked'],
     components: {
         Reference
     },

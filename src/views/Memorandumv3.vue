@@ -1,14 +1,19 @@
 <template>
+<b-container>
+    <b-row align-h="center">      
+      <b-col sm="8">
     <div>
+        <h2>Memorándum</h2>
         <b-button variant="success" @click="newMem()">Nueva entrada en el memorandum</b-button>
         <div v-for="day in days" :key="day">
             <h3>{{day | myDate}}</h3>
             <div v-for="mem in memorandums(day)" :key="mem._id">
                 <b class="tea" @click="updateMem(mem)">@{{mem.tea.name}}, </b>
-                {{mem.text}}
+                <span>{{mem.text}}</span>
+                <div class="absent" v-if="mem.absent">Ausente: {{mem.absentReason}}</div>
             </div>
         </div>
-        <b-modal v-model="show" :hide-footer="true">
+        <b-modal v-model="show" :hide-footer="true" title="Crear una entrada en el memorándum">            
             <form-generator @input="handle()"
                             :tag="'item'"
                             :itemGetter="'memorandum/item'"
@@ -19,6 +24,9 @@
             </form-generator>
         </b-modal>
     </div>
+    </b-col>
+    </b-row>
+  </b-container>
 </template>
 
 <script>
@@ -26,6 +34,8 @@ import dayjs from 'dayjs'
 import FormGenerator from '@/components/formify/FormGenerator.vue'
 import DatePicker from '@/components/formify/Date.vue'
 import Text from '@/components/formify/Text.vue'
+import StringField from '@/components/formify/String.vue'
+import Check from '@/components/formify/Check.vue'
 import TEAReference from '@/components/TEAReference.vue'
 
 export default {
@@ -37,7 +47,11 @@ export default {
                     placeholder: 'Fecha',
                     component: DatePicker,
                     required: true,
-                    errorMsg: 'El campo es obligatorio'
+                    errorMsg: 'El campo es obligatorio',
+                    opts: {
+                        //inline: true,
+                        "monday-first": true
+                    }
                 },
                 tea: {
                     placeholder: 'Usuario',
@@ -49,7 +63,18 @@ export default {
                     placeholder: 'Texto',
                     component: Text,
                     required: true,
-                    errorMsg: 'El campo es obligatorio'
+                    errorMsg: 'El campo es obligatorio',
+                    opts: {
+                        rows: "7"
+                    }
+                },
+                absent: {
+                    placeholder: 'Ausente',
+                    component: Check,
+                },
+                absentReason: {
+                    placeholder: 'Motivo',
+                    component: StringField,
                 }
             }
         }
@@ -87,7 +112,7 @@ export default {
     },
     computed: {
         items(){
-            return this.$store.getters['memorandum/items']('items')//[{_id: '0', a:5, b:2}, {_id: '1', a:6, b:3}, {_id: '2', a:7, b:3}]
+            return this.$store.getters['memorandum/items']('items')
         },
         days(){
             return this.items.map(item => item.date).filter((value, index, self) => self.indexOf(value) === index)
@@ -100,5 +125,9 @@ export default {
 .tea {
     color: blue;
     cursor: pointer;
+}
+
+.absent {
+    color: red;
 }
 </style>

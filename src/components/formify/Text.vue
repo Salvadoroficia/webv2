@@ -11,7 +11,7 @@ export default {
     props: ['tag', 'name', 'getter', 'mutation', 'opts', 'regex', 'clicked', 'required', 'errorMsg'],
     computed: {
         error(){
-            if(this.required && this.x === '')
+            if(this.clicked && this.required && this.x === '')
                 return true
             let regex = this.regex || /.*/
             return !regex.test(this.x) && this.clicked

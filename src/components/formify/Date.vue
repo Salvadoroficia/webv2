@@ -16,7 +16,7 @@ export default {
     },
     computed: {
         error(){
-            return this.required && this.x === ''
+            return this.clicked && this.required && this.x === ''
         },
         x: {
             get(){

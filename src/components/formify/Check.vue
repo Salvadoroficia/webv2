@@ -7,15 +7,15 @@
 <script>
  
 export default {
-    props: ['name', 'value', 'getter', 'mutation', 'module_'],
+    props: ['tag', 'name', 'getter', 'mutation'],
     computed: {
         x: {
             get(){
-                return this.$store.getters[this.module_ + '/' + this.getter](this.name)
+                return this.$store.getters[this.getter](this.tag, this.name)
             },
             set(v){
-                this.$store.commit(this.module_ + '/' + this.mutation, {name: this.name, value: v})
-                this.$emit('input', v)
+                this.$store.commit(this.mutation, {tag: this.tag, name: this.name, value: v})
+                //this.$emit('input', v)
             }
         }
     }

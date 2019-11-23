@@ -107,23 +107,29 @@ const memorandum = createApiStorev2({
   initialState: ()=>({
     items: [], 
     item: {
+      _id: null,
       author: '',
       tea: null,
       date: '',
-      text: ''
+      text: '',
+      absent: false,
+      absentReason: ''
     },
     search: {
       query: [],
-      fields: ['author', 'tea', 'date', 'text'],
+      fields: ['author', 'tea', 'date', 'text', 'absent', 'absentReason'],
       sort: '-date'
     }
   }),
   reset: {
     item: {
+      _id: null,
       author: '',
       tea: null,
       date: '',
-      text: ''
+      text: '',
+      absent: false,
+      absentReason: ''
     },
     search: {
     }
@@ -132,9 +138,6 @@ const memorandum = createApiStorev2({
   }
 })
 
-//const memorandum = createApiStore(prefix + '/api/protected/memorandum', ()=>{
-//  return {text: '', date: new Date()}
-//})
 const TH = m2mApiStore(prefix + '/api/protected/m2m/xxx')
 
 export default new Vuex.Store({
