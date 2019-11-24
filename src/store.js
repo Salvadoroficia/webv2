@@ -106,6 +106,7 @@ const memorandum = createApiStorev2({
   path: prefix + '/api/protected/memorandum', 
   initialState: ()=>({
     items: [], 
+    absents: [],
     item: {
       _id: null,
       author: '',
@@ -114,6 +115,11 @@ const memorandum = createApiStorev2({
       text: '',
       absent: false,
       absentReason: ''
+    },
+    searchAbsents: {
+      dateInit: '',
+      dateEnd: '',
+      query: ['dateInit', 'dateEnd']
     },
     search: {
       query: [],

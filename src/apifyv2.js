@@ -82,7 +82,32 @@ function getJWT(){
 
 function makeApiCalls(path, mapping){
     return {
-        //async fetchOne({commit, state}, {_id, fetch, tag, listTag}){
+        async aggregate({commit, state}, {fetch, tag, name}){
+            const search = state[fetch]
+            const query = {}
+
+            for(let key of search.query){
+                if(search[key] !== '' && search[key] !== null){
+                    if(mapping[key])
+                        query[key] = mapping[key](search[key])
+                    else
+                        query[key] = search[key]
+                }
+            }
+            try{
+                const response = await axios.get(path + '/aggregate/' + name, {
+                    headers: { Authorization: "Bearer " + getJWT() },
+                    params: query,
+                    paramsSerializer: params => {
+                        return qs.stringify(params, {arrayFormat: 'comma' })
+                    }
+                })
+                commit('newItems', {tag, items: response.data})
+            }catch(err){
+                console.log(err)
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+            }
+        },
         async fetchOne({commit, state}, {_id, fetch, tag}){
             try{
                 const response = await axios.get(path + '/' + _id, {
@@ -92,7 +117,6 @@ function makeApiCalls(path, mapping){
                         return qs.stringify(params, {arrayFormat: 'comma' })
                     }
                 })
-                //commit('newItems', {tag: listTag, items: [response.data]})
                 if(tag)
                     commit('setItem', {data: response.data, tag})
             }catch(err){
@@ -102,7 +126,7 @@ function makeApiCalls(path, mapping){
         async fetch({commit, state}, {fetch, tag}){
             const search = state[fetch]
             const query = {fields: search.fields, sort: search.sort}
-            console.log(fetch, tag, search)
+
             for(let key of search.query){
                 if(search[key] !== '' && search[key] !== null){
                     if(mapping[key])

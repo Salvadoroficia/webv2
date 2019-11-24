@@ -4,6 +4,7 @@ import Home from './views/Home.vue'
 import Memorandum from './views/MemorandumWeek2.vue'
 import Memorandum2 from './views/Memorandum2.vue'
 import Memorandumv3 from './views/Memorandumv3.vue'
+import MemorandumAbsent from './views/MemorandumAbsent.vue'
 import TEA from './views/TEAv2.vue'
 import TeaEdit from './views/TeaEdit.vue'
 import ParentEdit from './views/ParentEdit.vue'
@@ -23,7 +24,7 @@ export default new Router({
       beforeEnter: (to, from, next) => {
         const JWT = getUserData('JWT')
         if(JWT){
-          next({name: 'memorandumv3'}) //tea, parentEdit, teaEdit
+          next({name: 'absent'}) //tea, parentEdit, teaEdit, memorandumv3
         }
         else{
           next()
@@ -62,6 +63,11 @@ export default new Router({
           path: 'memorandumv3',
           name: 'memorandumv3',
           component: Memorandumv3
+        },
+        {
+          path: 'memorandumabsent',
+          name: 'absent',
+          component: MemorandumAbsent
         },
         {
           path: '/memorandumview/:tea_id',
