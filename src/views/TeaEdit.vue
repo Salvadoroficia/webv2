@@ -3,6 +3,7 @@
         <form-generator @input="save()" 
                         :tag="'item'" 
                         :schema="schema" 
+                        :itemGetter="'tea/item'"
                         :getter="'tea/getModel'" 
                         :mutation="'tea/updateModel'">
         </form-generator>

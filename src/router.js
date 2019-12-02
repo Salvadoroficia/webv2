@@ -24,7 +24,7 @@ export default new Router({
       beforeEnter: (to, from, next) => {
         const JWT = getUserData('JWT')
         if(JWT){
-          next({name: 'absent'}) //tea, parentEdit, teaEdit, memorandumv3
+          next({name: 'tea'}) //tea, parentEdit, teaEdit, memorandumv3, absent
         }
         else{
           next()

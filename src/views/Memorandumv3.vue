@@ -1,7 +1,4 @@
 <template>
-<b-container>
-    <b-row align-h="center">      
-      <b-col sm="8">
     <div>
         <h2>Memorándum</h2>
         <b-button variant="success" @click="newMem()">Nueva entrada en el memorandum</b-button>
@@ -24,9 +21,6 @@
             </form-generator>
         </b-modal>
     </div>
-    </b-col>
-    </b-row>
-  </b-container>
 </template>
 
 <script>
@@ -75,6 +69,9 @@ export default {
                 absentReason: {
                     placeholder: 'Motivo',
                     component: StringField,
+                    show: (x) => x.absent,
+                    required: (x) => x.absent,
+                    errorMsg: 'El campo es obligatorio'
                 }
             }
         }

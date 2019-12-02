@@ -5,7 +5,8 @@ import {createApiStore as createApiStorev2} from './apifyv2'
 import axios from 'axios'
 import router from './router'
 import { setUserData, clearUserData } from './user'
-//import latinize from 'latinize'
+import latinize from 'latinize'
+import dayjs from 'dayjs'
 
 Vue.use(Vuex)
 
@@ -30,12 +31,16 @@ const tea = createApiStorev2({
       mother: null,
       query: ['surname', 'father', 'mother'],
       fields: ['name', 'surname'],
+      page: 1,
+      limit: 2,
       sort: '-surname'
     },
     modalSearch: {
       surname: '',
       query: ['surname'],
       fields: ['name', 'surname'],
+      page: 1,
+      //limit: 50,
       sort: '-surname'
     }
   }),
@@ -56,7 +61,9 @@ const tea = createApiStorev2({
     }
   },
   mapping: {
-    //surname: (v) => latinize(v),
+    surname: (v) => latinize(v),
+    minAge: (v) => dayjs().startOf('day').subtract(parseInt(v), 'year').toISOString(),
+    maxAge: (v) => dayjs().startOf('day').subtract(parseInt(v) + 1, 'year').toISOString(),
     father: (v) => v &&  v._id,
     mother: (v) => v && v._id
   }

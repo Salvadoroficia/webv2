@@ -15,6 +15,8 @@ import bselect from 'bootstrap-vue/es/components/form-select/form-select'
 import bcard from 'bootstrap-vue/es/components/card/card'
 import { BVToastPlugin } from 'bootstrap-vue'
 import bmodal from 'bootstrap-vue/es/components/modal/modal'
+import bdropdown from 'bootstrap-vue/es/components/dropdown/dropdown'
+import bdropdownitem from 'bootstrap-vue/es/components/dropdown/dropdown-item'
 
 import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap-vue/dist/bootstrap-vue.css'
@@ -33,6 +35,8 @@ Vue.directive('b-toggle', dtoggle)
 Vue.component('b-form-select', bselect)
 Vue.component('b-card', bcard)
 Vue.component('b-modal', bmodal)
+Vue.component('b-dropdown', bdropdown)
+Vue.component('b-dropdown-item', bdropdownitem)
 
 Vue.use(BVToastPlugin)
 

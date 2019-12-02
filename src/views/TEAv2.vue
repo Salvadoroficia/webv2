@@ -7,7 +7,14 @@
         >
             <template v-slot="{item}">
                 <b-card class="mt-2" style="cursor: pointer" >
-                    <div @click="select(item._id)" class="name">{{item.name + ' ' + item.surname}}</div>    
+                    <div class="name">
+                        <span>{{item.name + ' ' + item.surname}}</span>
+                        <b-dropdown style="float: right" text="Acciones">
+                            <b-dropdown-item href="#" v-for="action in actions" :key="action.code">
+                                <span @click="select(item._id, action.code)">{{action.text}}</span>
+                            </b-dropdown-item>
+                        </b-dropdown>
+                    </div>    
                 </b-card>
             </template>
         </search-generator>
@@ -20,8 +27,6 @@ import SearchGenerator from '@/components/formify/SearchGenerator'
 import StringInput from '@/components/formify/String'
 import SelectInput from '@/components/formify/Select'
 import ParentReference from '@/components/ParentReference'
-//import Reference from '@/components/formify/Reference'
-import dayjs from 'dayjs'
 import { getUserData } from './../user'
 
 export default {
@@ -31,33 +36,32 @@ export default {
     computed: {
         therapistId(){
             return getUserData('therapistId')
+        },
+        role(){
+            return getUserData('role')
+        },
+        actions(){
+            return [
+            {
+                text: 'Editar usuario',
+                code: 'edit',
+                roles: ['admin', 'terapeuta']
+            }
+            ].filter(x => x.roles.includes(this.role))
         }
     },
     methods: {
-        select(_id){
-            //this.$store.commit('memorandum/reset')
-            this.selected = _id
-        },
-        query(){
-            const dd = dayjs().day()
-            const monday = dayjs().startOf('day').add(-dd+1, 'day')
-            const friday = monday.add(5, 'day')
-            const dateInit = monday.toISOString() // format('YYYY-MM-DD')
-            const dateEnd = friday.toISOString() // format('YYYY-MM-DD')
-            return {dateInit, dateEnd, sort: 'date'}
+        select(_id, code){
+            this.$store.commit('memorandum/reset')
+            if(code === 'edit'){
+                this.$router.push({name: 'teaEdit', params: {_id}})
+            }
+            //this.selected = _id
         }
     },
     data: function(){
     return {
         selected: null,
-        orderOptions: [
-            {
-                value: '-surname', text: 'Apellido descendente'
-            },
-            {
-                value: 'surname', text: 'Apellido ascendente'
-            },
-        ],
         search: {
             posting: 'tea/posting',
             getter: 'tea/getModel',
@@ -68,6 +72,26 @@ export default {
                     placeholder: 'Apellido',
                     regex: /(....*|^$)/,
                     errorMsg: 'Al menos tres caracteres'
+                },
+                father: {
+                    component: ParentReference,
+                    placeholder: 'Padre'
+                },
+                minAge: {
+                    component: StringInput,
+                    placeholder: 'Mayor o igual que',
+                    name: 'minAge',
+                    regex: /\d{0,2}/,
+                    errorMsg: 'El campo es numérico',
+                    //map: (v) => dayjs().startOf('day').subtract(parseInt(v), 'year').toISOString()
+                },
+                maxAge: {
+                    component: StringInput,
+                    placeholder: 'Menor o igual que',
+                    name: 'maxAge',
+                    regex: /\d{0,2}/,
+                    errorMsg: 'El campo es numérico',
+                    //map: (v) => dayjs().startOf('day').subtract(parseInt(v) + 1, 'year').toISOString()
                 },
                 sort: {
                     component: SelectInput,
@@ -82,27 +106,7 @@ export default {
                             },
                         ],
                     }
-                },
-                father: {
-                    component: ParentReference,
-                    placeholder: 'Padre'
-                },/*
-                minAge: {
-                    component: StringInput,
-                    placeholder: 'Mayor o igual que',
-                    name: 'minAge',
-                    regex: /\d{1,2}/,
-                    errorMsg: 'El campo es numérico',
-                    map: (v) => dayjs().startOf('day').subtract(parseInt(v), 'year').toISOString()
-                },
-                maxAge: {
-                    component: StringInput,
-                    placeholder: 'Menor o igual que',
-                    name: 'maxAge',
-                    regex: /\d{1,2}/,
-                    errorMsg: 'El campo es numérico',
-                    map: (v) => dayjs().startOf('day').subtract(parseInt(v) + 1, 'year').toISOString()
-                },*/
+                }
             }   
         }
     }

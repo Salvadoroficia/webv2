@@ -1,6 +1,7 @@
 import axios from 'axios'
 import qs from 'qs'
 import { getUserData } from './user'
+import router from './router'
 
 
 function createApiStore({path, initialState, mapping, reset}){
@@ -69,7 +70,7 @@ function makeApiMutations(initialState, reset){
         reset(state){
             state.posting = false
             const init = initialState()
-            for(let key of init){
+            for(let key of Object.keys(init)){
                 state[key] = init[key]
             }  
         }
@@ -104,8 +105,10 @@ function makeApiCalls(path, mapping){
                 })
                 commit('newItems', {tag, items: response.data})
             }catch(err){
-                console.log(err)
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+                if(err.response.data.error === 'token invalid'){
+                    router.push({name: 'home'})
+                }
             }
         },
         async fetchOne({commit, state}, {_id, fetch, tag}){
@@ -121,11 +124,21 @@ function makeApiCalls(path, mapping){
                     commit('setItem', {data: response.data, tag})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+                if(err.response.data.error === 'token invalid'){
+                    router.push({name: 'home'})
+                }
             }
         },
-        async fetch({commit, state}, {fetch, tag}){
+        async fetch({commit, state}, {fetch, tag, pagination}){
+            if(!pagination){
+                commit('updateModel', {tag: fetch, name: 'page', value: 1})
+            }
             const search = state[fetch]
-            const query = {fields: search.fields, sort: search.sort}
+            const query = {fields: search.fields, 
+                           sort: search.sort, 
+                           limit: search.limit,
+                           page: search.page}
+            console.log(query)
 
             for(let key of search.query){
                 if(search[key] !== '' && search[key] !== null){
@@ -145,8 +158,10 @@ function makeApiCalls(path, mapping){
                 })
                 commit('newItems', {tag, items: response.data})
             }catch(err){
-                console.log(err)
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+                if(err.response.data.error === 'token invalid'){
+                    router.push({name: 'home'})
+                }
             }
         },
         async post({commit, dispatch, state}, {tag, fetch, dest}){
@@ -167,6 +182,9 @@ function makeApiCalls(path, mapping){
                 commit('toast', {text: 'Datos guardados con éxito', variant: 'success'}, {root: true})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+                if(err.response.data.error === 'token invalid'){
+                    router.push({name: 'home'})
+                }
             }finally{
                 commit('posting', false)
             }
@@ -186,6 +204,9 @@ function makeApiCalls(path, mapping){
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+                if(err.response.data.error === 'token invalid'){
+                    router.push({name: 'home'})
+                }
             }
         },
         async save({dispatch, state}, {tag, fetch, dest}){
@@ -205,6 +226,9 @@ function makeApiCalls(path, mapping){
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+                if(err.response.data.error === 'token invalid'){
+                    router.push({name: 'home'})
+                }
             }
         }
     }

@@ -2,12 +2,14 @@
     <div>
         <form-generator @input="fetchData()" :tag="search" 
                                              :schema="schema" 
-                                             :getter="getter" 
+                                             :getter="getter"
+                                             :itemGetter="itemGetter" 
                                              :mutation="mutation">
         </form-generator>
         <div v-for="item in itemList" :key="item._id">
             <slot v-bind:item="item"></slot> 
         </div>
+        <b-button v-if="page > 1" @click="minus()">-</b-button>{{page}}<b-button @click="more()">+</b-button>
     </div>
 </template>
 
@@ -24,17 +26,33 @@ export default {
         FormGenerator
     },
     computed: {
+        page(){
+            return this.$store.getters[this.itemGetter](this.search).page
+        },
         fetch(){return this.namespace + '/fetch'},
         getter(){ return this.namespace + '/getModel'},
         mutation(){return this.namespace + '/updateModel'},
         itemsGetter(){return this.namespace + "/items"},
+        itemGetter(){return this.namespace + "/item"},
         itemList(){
             return this.$store.getters[this.itemsGetter](this.items)
         }
     },
     methods: {
-        fetchData(){
-            this.$store.dispatch(this.fetch, {fetch: this.search, tag: this.items})
+        more(){
+            this.$store.commit(this.mutation, {tag: this.search, name: 'page', value: this.page + 1})
+            this.fetchData(true)
+        },
+        minus(){
+            this.$store.commit(this.mutation, {tag: this.search, name: 'page', value: this.page - 1})
+            this.fetchData(true)
+        },
+        fetchData(pagination){
+            if(pagination){
+                this.$store.dispatch(this.fetch, {fetch: this.search, tag: this.items, pagination: true})
+            }else{
+                this.$store.dispatch(this.fetch, {fetch: this.search, tag: this.items})
+            }
         }
     }
 }

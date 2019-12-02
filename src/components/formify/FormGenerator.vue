@@ -1,7 +1,7 @@
 <template>
     <div>
         <div v-for="key in keys" :key="key">
-            <b-form-group
+            <b-form-group v-show="show(schema[key].show)"
                 :label="schema[key].placeholder"
             >
                 <component
@@ -10,7 +10,7 @@
                             :mutation="schema[key].mutation || mutation"
                             :tag="tag"
                             :name="key" 
-                            :required="schema[key].required"
+                            :required="required(schema[key].required)"
                             :regex="schema[key].regex"
                             :errorMsg="schema[key].errorMsg"
                             :is="schema[key].component" 
@@ -38,7 +38,7 @@ export default {
         isValid(){
             const item = this.$store.getters[this.itemGetter](this.tag)
             for(let key of Object.keys(this.schema)){
-                if(this.schema[key].required && (item[key] === undefined || item[key] === null ||item[key] === '' ))
+                if(this.required(this.schema[key].required) && (item[key] === undefined || item[key] === null ||item[key] === '' ))
                    return false 
                 if(this.schema[key].regex){
                     if(!this.schema[key].regex.test(item[key] || '')){
@@ -56,6 +56,20 @@ export default {
         }
     },
     methods: {
+        required(r){
+            if(r === undefined) return false
+            if(r === true) return true
+            if(r === false) return false
+            const item = this.$store.getters[this.itemGetter](this.tag)
+            return r(item)
+        },
+        show(s){
+            if(s === undefined) return true
+            if(s === true) return true
+            if(s === false) return false
+            const item = this.$store.getters[this.itemGetter](this.tag)
+            return s(item)
+        },
         async onSubmit(){
             this.clicked = true
             if(this.isValid)
