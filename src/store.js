@@ -5,13 +5,15 @@ import {createApiStore as createApiStorev2} from './apifyv2'
 import axios from 'axios'
 import router from './router'
 import { setUserData, clearUserData } from './user'
-import latinize from 'latinize'
-import dayjs from 'dayjs'
+//import latinize from 'latinize'
+//import dayjs from 'dayjs'
+import tea from './storeApi/tea'
 
 Vue.use(Vuex)
 
 const prefix = process.env.VUE_APP_API_URI
-const tea = createApiStorev2({
+
+/*const tea = createApiStorev2({
   path: prefix + '/api/protected/tea', 
   initialState: ()=>({
     items: [], 
@@ -67,7 +69,7 @@ const tea = createApiStorev2({
     father: (v) => v &&  v._id,
     mother: (v) => v && v._id
   }
-})
+})*/
 
 const parent = createApiStorev2({
   path: prefix + '/api/protected/parent',
@@ -170,8 +172,10 @@ export default new Vuex.Store({
     JWT: null
   },
   actions:{
-    signout(){      
+    signout({commit}){      
       clearUserData()
+      commit('tea/reset')
+      commit('memorandum/reset')
       router.push({name: 'home'})
     },
     async login({commit}, {email, password, persistence}){
@@ -182,9 +186,9 @@ export default new Vuex.Store({
       if(ret.data.error){
         commit('toast', {text: ret.data.error, variant: 'danger'})
       }else{
-        const {email, jwt, role, therapistId} = ret.data
+        const {email, jwt, role, _id, therapistId} = ret.data
         //commit('user', {email, jwt, role, therapistId})
-        setUserData({JWT: jwt, userId: email, role, therapistId}, persistence)
+        setUserData({_id, JWT: jwt, email, role, therapistId}, persistence)
         router.push(router.currentRoute.query.nextUrl || {name: 'tea'})
 
       }

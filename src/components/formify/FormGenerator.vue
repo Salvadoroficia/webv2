@@ -18,14 +18,15 @@
                 </component>
             </b-form-group>
         </div>
-        <b-button :disabled="isPosting" @click="onSubmit">Submit</b-button>
+        <b-button variant="outline-primary" :disabled="isPosting" @click="onSubmit">{{buttonTitle || 'Guardar'}}</b-button>
+        <slot></slot>
     </div>    
 </template>
 
 <script>
 
 export default {
-    props: ['tag', 'schema', 'getter', 'mutation', 'posting', 'itemGetter'],    
+    props: ['tag', 'schema', 'getter', 'mutation', 'posting', 'itemGetter', 'buttonTitle'],    
     data(){
         return {
             clicked: false

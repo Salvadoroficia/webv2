@@ -1,15 +1,29 @@
 <template>
     <div>
-        <form-generator @input="fetchData()" :tag="search" 
-                                             :schema="schema" 
-                                             :getter="getter"
-                                             :itemGetter="itemGetter" 
-                                             :mutation="mutation">
-        </form-generator>
+        <!--<h3>Criterios de búsqueda</h3>-->
+        <b-button v-b-toggle.collapse-search variant="primary">Criterios de búsqueda</b-button>
+        <b-button variant="danger" v-if="createName" @click="$router.push({name: createName})">
+            Crear
+        </b-button>
+        <b-collapse id="collapse-search" class="mt-2">
+            <form-generator @input="fetchData()" :tag="search" 
+                                                buttonTitle="Buscar"
+                                                :schema="schema" 
+                                                :getter="getter"
+                                                :itemGetter="itemGetter" 
+                                                :mutation="mutation">
+            <template v-slot>
+                <b-button variant="danger" v-if="createName" @click="$router.push({name: createName})">
+                    Crear
+                </b-button>     
+            </template>
+            </form-generator>
+        </b-collapse>
+        <h3>Resultados de búsqueda</h3>
         <div v-for="item in itemList" :key="item._id">
             <slot v-bind:item="item"></slot> 
         </div>
-        <b-button v-if="page > 1" @click="minus()">-</b-button>{{page}}<b-button @click="more()">+</b-button>
+        <b-button v-if="page > 1" @click="minus()">-</b-button>página {{page}}<b-button @click="more()">+</b-button>
     </div>
 </template>
 
@@ -17,7 +31,7 @@
 import FormGenerator from './FormGenerator'
 
 export default {
-    props: ['namespace', 'schema', 'search', 'items'], 
+    props: ['namespace', 'schema', 'search', 'items', 'createName'], 
     created(){
         this.$store.commit(this.namespace + '/resetItem', this.search)
         this.fetchData()

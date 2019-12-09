@@ -4,8 +4,8 @@ import { getUserData } from './user'
 import router from './router'
 
 
-function createApiStore({path, initialState, mapping, reset}){
-    const mutations = makeApiMutations(initialState, reset)
+function createApiStore({path, initialState, mapping}){
+    const mutations = makeApiMutations(initialState)
     const actions = makeApiCalls(path, mapping)
     return {
         namespaced: true,
@@ -32,7 +32,7 @@ function createApiStore({path, initialState, mapping, reset}){
     }
 }
 
-function makeApiMutations(initialState, reset){
+function makeApiMutations(initialState){
     return {
         posting(state, v){
             state.posting = v
@@ -65,7 +65,8 @@ function makeApiMutations(initialState, reset){
             state[tag] = data
         },
         resetItem(state, tag){
-            state[tag] = {...state[tag], ...reset[tag]} //pendar esto            
+            //state[tag] = {...state[tag], ...reset[tag]} //pendar esto   
+            state[tag] = initialState()[tag]         
         },
         reset(state){
             state.posting = false
@@ -138,7 +139,6 @@ function makeApiCalls(path, mapping){
                            sort: search.sort, 
                            limit: search.limit,
                            page: search.page}
-            console.log(query)
 
             for(let key of search.query){
                 if(search[key] !== '' && search[key] !== null){

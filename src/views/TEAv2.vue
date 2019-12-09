@@ -1,9 +1,11 @@
 <template>
     <div>
+        <h1>Listado de usuarios</h1>
         <search-generator :namespace="'tea'"
                           :search="'search'" 
                           :items="'items'"
                           :schema="search.schema" 
+                          :createName="'teaEdit'"
         >
             <template v-slot="{item}">
                 <b-card class="mt-2" style="cursor: pointer" >

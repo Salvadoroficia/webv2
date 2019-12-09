@@ -1,7 +1,7 @@
 <template>
     <div>
         <span class="text-danger">{{error ? errorMsg : ''}}</span>
-        <b-button @click="handle()">buscar</b-button>
+        <b-button style="float: right;" @click="handle()">Buscar</b-button>
         <div v-for="item in x" :key="item._id">
             <slot v-bind="{item, removeItem: handleRemove, showRemove: true}"></slot>
             <!--<slot v-bind:item="item" v-bind:removeItem="handleRemove"></slot>-->

@@ -14,6 +14,7 @@
 import FormGenerator from '../components/formify/FormGenerator'
 import StringField from '../components/formify/String'
 import ParentReference from '../components/ParentReference'
+import DateField from '../components/formify/Date'
 
 export default {
     created(){
@@ -40,6 +41,13 @@ export default {
                     component: StringField,
                     regex: /.+/,
                     errorMsg: 'El campo es obligatorio',
+                },
+                dateOfBirth:{
+                    placeholder: 'Fecha de nacimiento',
+                    component: DateField,
+                    opts: {
+                        initialView: "year"
+                    }
                 },
                 father: {
                     placeholder: 'Padre',
