@@ -14,6 +14,8 @@
 import FormGenerator from '../components/formify/FormGenerator'
 import StringField from '../components/formify/String'
 import ParentReference from '../components/ParentReference'
+//import TherapistReference from '../components/EmployeeReference'
+import TherapistReference from '../components/TherapistReference'
 import DateField from '../components/formify/Date'
 
 export default {
@@ -52,6 +54,10 @@ export default {
                 father: {
                     placeholder: 'Padre',
                     component: ParentReference
+                },
+                therapists: {
+                    placeholder: 'Terapeutas',
+                    component: TherapistReference
                 }
             }
         }

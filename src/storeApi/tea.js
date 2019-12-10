@@ -22,10 +22,14 @@ export default createApiStorev2({
       surname: '',
       father: null,
       mother: null,
-      dateOfBirth: ''
+      dateOfBirth: '',
+      therapists: []
     },
     fetchOne: {
-      fields: ['name', 'surname', 'dateOfBirth', 'father', 'father.name', 'father.surname'],
+      fields: ['name', 'surname', 'dateOfBirth', 
+              'father', 'father.name', 'father.surname',
+              'therapists', 'therapists.name', 'therapists.surname' 
+            ],
     },
     search: {
       surname: '',

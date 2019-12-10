@@ -63,6 +63,7 @@ export default {
         },
         handleSelection(v){
             if(this.opts.multiple){
+                if(this.x.map(x=>x._id).includes(v._id)) return
                 let w = [...this.x, v]
                 this.$store.commit(this.mutation, {tag: this.tag, name: this.name, value: w})
             }else{
