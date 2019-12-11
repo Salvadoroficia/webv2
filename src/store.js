@@ -9,6 +9,7 @@ import { setUserData, clearUserData } from './user'
 //import dayjs from 'dayjs'
 import tea from './storeApi/tea'
 import employee from './storeApi/employee'
+import user from './storeApi/user'
 
 Vue.use(Vuex)
 
@@ -162,6 +163,7 @@ export default new Vuex.Store({
     parent,
     memorandum,
     employee,
+    user,
     TH
   },
   state: {

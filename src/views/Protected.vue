@@ -2,6 +2,8 @@
   <div>
     <div id="nav">
       <router-link to="/protected/tea">Home</router-link> |
+      <router-link to="/protected/employee">Empleados</router-link> |
+      <router-link to="/protected/user">Usuarios de aplicación</router-link> |
       <router-link :to="{name: 'memorandumv3'}">Memorandum</router-link> |
       <router-link :to="{name: 'absent'}">Ausentes</router-link>
       <!--<router-link to="/about">About</router-link>-->

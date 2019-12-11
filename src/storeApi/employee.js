@@ -8,11 +8,15 @@ export default createApiStorev2({
       modalTherapistItems: [],
       item: {
         name: '',
-        surname: ''
+        surname: '',
+        role: '',
+        phone: '',
+        car: '',
+        sede: ''
       },
       modalItems: [],
       fetchOne: {
-        fields: ['name', 'surname'],
+        fields: ['name', 'surname', 'role', 'phone', 'car', 'sede'],
       },
       search: {
         surname: '',

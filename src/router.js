@@ -7,8 +7,11 @@ import Memorandumv3 from './views/Memorandumv3.vue'
 import MemorandumAbsent from './views/MemorandumAbsent.vue'
 import TEA from './views/TEAv2.vue'
 import TeaEdit from './views/TeaEdit.vue'
+import Employee from './views/Employee.vue'
+import EmployeeEdit from './views/EmployeeEdit.vue'
 import ParentEdit from './views/ParentEdit.vue'
 import Protected from './views/Protected.vue'
+import User from './views/User.vue'
 import { getUserData } from './user'
 
 Vue.use(Router)
@@ -53,6 +56,21 @@ export default new Router({
           path: 'teaedit/:_id?',
           name: 'teaEdit',
           component: TeaEdit
+        },
+        {
+          path: 'employee',
+          name: 'employee',
+          component: Employee
+        },
+        {
+          path: 'employeeedit/:_id?',
+          name: 'employeeEdit',
+          component: EmployeeEdit
+        },
+        {
+          path: 'user',
+          name: 'user',
+          component: User
         },
         {
           path: 'parentedit/:_id?',

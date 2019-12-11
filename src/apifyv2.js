@@ -216,6 +216,26 @@ function makeApiCalls(path, mapping){
             }else{
                 await dispatch('patch', {tag, fetch, dest})
             }
+        },
+        async patchField({commit, dispatch}, {_id, field, value, fetch, dest}){
+            const body = {[field]: value}
+            try{
+                await axios.patch(path + '/'  + _id + '/' + field, {value}, {
+                    headers: {Authorization: "Bearer " + getJWT()}
+                })
+                body._id = _id
+                if(fetch){
+                    dispatch('fetch', {fetch, tag: dest})
+                }else if(dest){
+                    commit('updateItem', {item: body, tag: dest})
+                }
+                commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
+            }catch(err){
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+                if(err.response.data.error === 'token invalid'){
+                    router.push({name: 'home'})
+                }
+            }
         }, 
         async delete({commit}, {_id, tag}){
             try{

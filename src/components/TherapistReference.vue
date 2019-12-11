@@ -1,7 +1,7 @@
 <template>
     <reference v-bind="$props" :opts="opts">
-         <template v-slot="{item}">
-             <div>{{item.name}} {{item.surname}}</div>
+         <template v-slot="{item, removeItem, showRemove}">
+             <div>{{item.name}} {{item.surname}} <span v-if="showRemove" class="remove-x" @click="removeItem(item)">x</span></div>
          </template>
     </reference>
 </template>
@@ -36,3 +36,9 @@ export default {
     }
 }
 </script>
+
+<style scoped>
+.remove-x{
+    cursor: pointer;
+}
+</style>
