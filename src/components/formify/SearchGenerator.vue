@@ -23,7 +23,7 @@
         <div v-for="item in itemList" :key="item._id">
             <slot v-bind:item="item"></slot> 
         </div>
-        <b-button v-if="page > 1" @click="minus()">-</b-button>página {{page}}<b-button @click="more()">+</b-button>
+        <b-button pill v-if="page > 1" @click="minus()">-</b-button>página {{page}}<b-button pill @click="more()">+</b-button>
     </div>
 </template>
 

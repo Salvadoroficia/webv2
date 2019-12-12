@@ -12,6 +12,7 @@
                             :name="key" 
                             :required="required(schema[key].required)"
                             :regex="schema[key].regex"
+                            :errorDepends="depends(schema[key].depends)"
                             :errorMsg="schema[key].errorMsg"
                             :is="schema[key].component" 
                             :opts="schema[key].opts">
@@ -39,6 +40,8 @@ export default {
         isValid(){
             const item = this.$store.getters[this.itemGetter](this.tag)
             for(let key of Object.keys(this.schema)){
+                if(this.depends(this.schema[key].depends))
+                    return false
                 if(this.required(this.schema[key].required) && (item[key] === undefined || item[key] === null ||item[key] === '' ))
                    return false 
                 if(this.schema[key].regex){
@@ -57,6 +60,11 @@ export default {
         }
     },
     methods: {
+        depends(d){
+            if(d === undefined) return false
+            const item = this.$store.getters[this.itemGetter](this.tag)
+            return !d(item)
+        },
         required(r){
             if(r === undefined) return false
             if(r === true) return true

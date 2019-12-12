@@ -8,9 +8,11 @@
 <script>
  
 export default {
-    props: ['tag', 'name', 'getter', 'mutation', 'regex', 'clicked', 'errorMsg', 'required'],
+    props: ['tag', 'name', 'getter', 'mutation', 'regex', 'clicked', 
+            'errorMsg', 'required', 'errorDepends'],
     computed: {
         error(){
+            if(this.errorDepends) return true
             if(this.required && (this.x === '' || this.x === undefined) && this.clicked)
                 return true
             let regex = this.regex || /.*/

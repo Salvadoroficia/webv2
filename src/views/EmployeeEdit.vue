@@ -41,6 +41,18 @@ export default {
                     regex: /.+/,
                     errorMsg: 'El campo es obligatorio',
                 },
+                email: {
+                    placeholder: 'email',
+                    component: StringField,
+                    required: true,
+                    errorMsg: 'El campo es obligatorio',
+                },
+                emailRepeat: {
+                    placeholder: 'Repite el email',
+                    component: StringField,
+                    depends: (item) => item.email === item.emailRepeat,
+                    errorMsg: 'El email debe coincidir con el introducido anteriormente',
+                },
                 role:{
                     component: SelectInput,
                     placeholder: 'Rol',
