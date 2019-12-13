@@ -19,6 +19,15 @@
                 </b-card>
             </template>
         </search-generator>
+        <b-modal v-model="show" :hide-footer="true">
+            <div>
+                <div>Introduce el password</div>
+                <b-form-input v-model="password"></b-form-input>
+                <div>Repite el password</div>
+                <b-form-input v-model="passwordRepeat"></b-form-input>
+                <b-button :disabled="!equalPasswords" @click="changePassword()">Actualizar contraseña</b-button>
+            </div>
+        </b-modal>
     </div>   
 </template>
 
@@ -32,6 +41,9 @@ export default {
         SearchGenerator,
     },
     computed: {
+        equalPasswords(){
+            return this.password === this.passwordRepeat && this.password !== null
+        },
         role(){
             return getUserData('role')
         },
@@ -51,6 +63,17 @@ export default {
         }
     },
     methods: {
+        changePassword(){
+            this.$store.dispatch('user/patchField', 
+                {
+                    _id: this.selected,
+                    field: 'password', 
+                    value: this.password,
+                    fetch: 'search',
+                    dest: 'items'
+                })
+            this.show = false
+        },
         select(item, code){
             if(code === 'toggleActive'){
                 this.$store.dispatch('user/patchField', 
@@ -62,13 +85,17 @@ export default {
                                         dest: 'items'
                                     })
             }else if(code == 'changePassword'){
-                //this.$router.push({name: 'userEdit', params: item.email})
+                this.selected = item._id
+                this.show = true
             }
             //this.selected = _id
         }
     },
     data: function(){
     return {
+        show: false,
+        password: null,
+        passwordRepeat: null,
         selected: null,
         search: {   
             schema: {}

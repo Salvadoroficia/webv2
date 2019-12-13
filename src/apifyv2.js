@@ -1,8 +1,14 @@
 import axios from 'axios'
 import qs from 'qs'
 import { getUserData } from './user'
-import router from './router'
+//import router from './router'
+import store from './store'
 
+const MSG_TOKEN_INVALID_INACTIVE_USER = 'token invalid or inactive user'
+
+function signout(){
+    store.dispatch('signout')
+}
 
 function createApiStore({path, initialState, mapping}){
     const mutations = makeApiMutations(initialState)
@@ -107,8 +113,8 @@ function makeApiCalls(path, mapping){
                 commit('newItems', {tag, items: response.data})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
-                if(err.response.data.error === 'token invalid'){
-                    router.push({name: 'home'})
+                if(err.response.data.error === MSG_TOKEN_INVALID_INACTIVE_USER){
+                    signout()
                 }
             }
         },
@@ -125,8 +131,8 @@ function makeApiCalls(path, mapping){
                     commit('setItem', {data: response.data, tag})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
-                if(err.response.data.error === 'token invalid'){
-                    router.push({name: 'home'})
+                if(err.response.data.error === MSG_TOKEN_INVALID_INACTIVE_USER){
+                    signout()
                 }
             }
         },
@@ -159,8 +165,8 @@ function makeApiCalls(path, mapping){
                 commit('newItems', {tag, items: response.data})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
-                if(err.response.data.error === 'token invalid'){
-                    router.push({name: 'home'})
+                if(err.response.data.error === MSG_TOKEN_INVALID_INACTIVE_USER){
+                    signout()
                 }
             }
         },
@@ -182,8 +188,8 @@ function makeApiCalls(path, mapping){
                 commit('toast', {text: 'Datos guardados con éxito', variant: 'success'}, {root: true})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
-                if(err.response.data.error === 'token invalid'){
-                    router.push({name: 'home'})
+                if(err.response.data.error === MSG_TOKEN_INVALID_INACTIVE_USER){
+                    signout()
                 }
             }finally{
                 commit('posting', false)
@@ -204,8 +210,8 @@ function makeApiCalls(path, mapping){
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
-                if(err.response.data.error === 'token invalid'){
-                    router.push({name: 'home'})
+                if(err.response.data.error === MSG_TOKEN_INVALID_INACTIVE_USER){
+                    signout()
                 }
             }
         },
@@ -232,8 +238,8 @@ function makeApiCalls(path, mapping){
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
-                if(err.response.data.error === 'token invalid'){
-                    router.push({name: 'home'})
+                if(err.response.data.error === MSG_TOKEN_INVALID_INACTIVE_USER){
+                    signout()
                 }
             }
         }, 
@@ -246,8 +252,8 @@ function makeApiCalls(path, mapping){
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
-                if(err.response.data.error === 'token invalid'){
-                    router.push({name: 'home'})
+                if(err.response.data.error === MSG_TOKEN_INVALID_INACTIVE_USER){
+                    signout()
                 }
             }
         }

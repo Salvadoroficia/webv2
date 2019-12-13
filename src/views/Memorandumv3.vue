@@ -30,6 +30,7 @@ import DatePicker from '@/components/formify/Date.vue'
 import Text from '@/components/formify/Text.vue'
 import StringField from '@/components/formify/String.vue'
 import Check from '@/components/formify/Check.vue'
+import SelectInput from '@/components/formify/Select.vue'
 import TEAReference from '@/components/TEAReference.vue'
 
 export default {
@@ -66,6 +67,29 @@ export default {
                     placeholder: 'Ausente',
                     component: Check,
                 },
+                absentType:{
+                    placeholder: 'Tipo',
+                    component: SelectInput,
+                    show: (x) => x.absent,
+                    required: (x) => x.absent,
+                    errorMsg: 'El campo es obligatorio',
+                    opts: {
+                        options: [
+                            {
+                                value: 'individual', text: 'Individual'
+                            },
+                            {
+                                value: 'colegio', text: 'Colegio'
+                            },
+                            {
+                                value: 'domiciliaria', text: 'Domiciliaria'
+                            },
+                            {
+                                value: 'grupo', text: 'Grupo'
+                            }
+                        ],
+                    }
+                },
                 absentReason: {
                     placeholder: 'Motivo',
                     component: StringField,
@@ -77,6 +101,7 @@ export default {
         }
     },
     created(){
+        this.$store.commit('memorandum/reset')
         this.fetchData()
     },
     components: {

@@ -1,161 +1,19 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
-import {m2mApiStore} from './apify'
-import {createApiStore as createApiStorev2} from './apifyv2'
 import axios from 'axios'
 import router from './router'
 import { setUserData, clearUserData } from './user'
-//import latinize from 'latinize'
-//import dayjs from 'dayjs'
 import tea from './storeApi/tea'
 import employee from './storeApi/employee'
 import user from './storeApi/user'
+import memorandum from './storeApi/memorandum'
+import parent from './storeApi/parent'
 
 Vue.use(Vuex)
 
 const prefix = process.env.VUE_APP_API_URI
 
-/*const tea = createApiStorev2({
-  path: prefix + '/api/protected/tea', 
-  initialState: ()=>({
-    items: [], 
-    modalItems: [],
-    item: {
-      name: '',
-      surname: '',
-      father: null,
-      mother: null
-    },
-    fetchOne: {
-      fields: ['name', 'surname', 'father', 'father.name', 'father.surname'],
-    },
-    search: {
-      surname: '',
-      father: null,
-      mother: null,
-      query: ['surname', 'father', 'mother'],
-      fields: ['name', 'surname'],
-      page: 1,
-      limit: 2,
-      sort: '-surname'
-    },
-    modalSearch: {
-      surname: '',
-      query: ['surname'],
-      fields: ['name', 'surname'],
-      page: 1,
-      //limit: 50,
-      sort: '-surname'
-    }
-  }),
-  reset: {
-    item: {
-      name: '',
-      surname: '',
-      father: null,
-      mother: null
-    },
-    search: {
-      surname: '',
-      father: null,
-      mother: null
-    },
-    modalSearch: {
-      surname: ''
-    }
-  },
-  mapping: {
-    surname: (v) => latinize(v),
-    minAge: (v) => dayjs().startOf('day').subtract(parseInt(v), 'year').toISOString(),
-    maxAge: (v) => dayjs().startOf('day').subtract(parseInt(v) + 1, 'year').toISOString(),
-    father: (v) => v &&  v._id,
-    mother: (v) => v && v._id
-  }
-})*/
-
-const parent = createApiStorev2({
-  path: prefix + '/api/protected/parent',
-  initialState: () => ({
-    items: [], 
-    item: {
-      name: '',
-      surname: ''
-    },
-    modalItems: [],
-    fetchOne: {
-      fields: ['name', 'surname', 'phone'],
-    },
-    search: {
-      surname: '',
-      query: ['surname'],
-      fields: ['name', 'surname', 'phone'],
-      sort: '-surname'
-    },
-    modalSearch: {
-      surname: '',
-      query: ['surname'],
-      fields: ['name', 'surname', 'phone'],
-      sort: '-surname'
-    }
-  }),
-  reset: {
-    item: {
-      name: '',
-      surname: ''
-    },
-    modalSearch: {
-      surname: ''
-    },
-    search: {
-      surname: ''
-    }
-  },
-  mapping: {}
-})                            
-
-const memorandum = createApiStorev2({
-  path: prefix + '/api/protected/memorandum', 
-  initialState: ()=>({
-    items: [], 
-    absents: [],
-    item: {
-      _id: null,
-      author: '',
-      tea: null,
-      date: '',
-      text: '',
-      absent: false,
-      absentReason: ''
-    },
-    searchAbsents: {
-      dateInit: '',
-      dateEnd: '',
-      query: ['dateInit', 'dateEnd']
-    },
-    search: {
-      query: [],
-      fields: ['author', 'tea', 'date', 'text', 'absent', 'absentReason'],
-      sort: '-date'
-    }
-  }),
-  reset: {
-    item: {
-      _id: null,
-      author: '',
-      tea: null,
-      date: '',
-      text: '',
-      absent: false,
-      absentReason: ''
-    },
-    search: {
-    }
-  },
-  mapping: {
-  }
-})
-
-const TH = m2mApiStore(prefix + '/api/protected/m2m/xxx')
+//const TH = m2mApiStore(prefix + '/api/protected/m2m/xxx')
 
 export default new Vuex.Store({
   modules: {
@@ -164,7 +22,7 @@ export default new Vuex.Store({
     memorandum,
     employee,
     user,
-    TH
+    //TH
   },
   state: {
     msg: null,
@@ -180,6 +38,9 @@ export default new Vuex.Store({
       clearUserData()
       commit('tea/reset')
       commit('memorandum/reset')
+      commit('parent/reset')
+      commit('employee/reset')
+      commit('user/reset')
       router.push({name: 'home'})
     },
     async login({commit}, {email, password, persistence}){
