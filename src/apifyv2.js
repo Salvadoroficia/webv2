@@ -6,6 +6,22 @@ import store from './store'
 
 const MSG_TOKEN_INVALID_INACTIVE_USER = 'token invalid or inactive user'
 
+function checkVersion(version){
+    console.log('checking version', version)
+    version = parseInt(version)
+    if(store.state.version === null){
+        console.log('version state:', null)
+        store.commit('version', version)
+    }else if(store.state.version < version){
+        console.log('version state is <')
+        store.commit('toast', {
+            text: "Hay una nueva versión. Haz click en refrescar app", 
+            variant: 'info',
+            noAutoHide: true
+        })//, {root: true})                
+    }
+}
+
 function signout(){
     store.dispatch('signout')
 }
@@ -127,8 +143,9 @@ function makeApiCalls(path, mapping){
                         return qs.stringify(params, {arrayFormat: 'comma' })
                     }
                 })
+                checkVersion(response.data.version)
                 if(tag)
-                    commit('setItem', {data: response.data, tag})
+                    commit('setItem', {data: response.data.data, tag})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
                 if(err.response.data.error === MSG_TOKEN_INVALID_INACTIVE_USER){
@@ -162,7 +179,8 @@ function makeApiCalls(path, mapping){
                         return qs.stringify(params, {arrayFormat: 'comma' })
                     }
                 })
-                commit('newItems', {tag, items: response.data})
+                checkVersion(response.data.version)
+                commit('newItems', {tag, items: response.data.data})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
                 if(err.response.data.error === MSG_TOKEN_INVALID_INACTIVE_USER){
@@ -178,13 +196,14 @@ function makeApiCalls(path, mapping){
                 const response = await axios.post(path, body, {
                     headers: {Authorization: "Bearer " + getJWT()}
                 })
-                body._id = response.data._id
+                body._id = response.data.data._id
                 commit('setItem', {data: body, tag})
                 if(fetch){
                     dispatch('fetch', {fetch, tag: dest})
                 }else if(dest){
                     commit('newItem', {item: body, tag: dest})
                 }
+                checkVersion(response.data.version)
                 commit('toast', {text: 'Datos guardados con éxito', variant: 'success'}, {root: true})
             }catch(err){
                 commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
@@ -198,9 +217,10 @@ function makeApiCalls(path, mapping){
         async patch({commit, state, dispatch}, {tag, fetch, dest}){
             const {_id, ...body} = {...state[tag]}
             try{
-                await axios.patch(path + '/'  + _id, body, {
+                const response = await axios.patch(path + '/'  + _id, body, {
                     headers: {Authorization: "Bearer " + getJWT()}
                 })
+                checkVersion(response.data.version)
                 body._id = _id
                 if(fetch){
                     dispatch('fetch', {fetch, tag: dest})

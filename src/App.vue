@@ -27,6 +27,7 @@ export default {
           title: 'Notificación',
           autoHideDelay: 3000,
           variant: newVal.variant,
+          noAutoHide: newVal.noAutoHide,
           solid: true
       })
     }

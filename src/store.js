@@ -27,6 +27,7 @@ export default new Vuex.Store({
   state: {
     msg: null,
     toast: '',
+    version: null,
     loading: false,
     userId: null,
     role: null,
@@ -60,6 +61,9 @@ export default new Vuex.Store({
     }
   },
   mutations: {
+    version(state, version){
+      state.version = version
+    },
     user(state, {email, jwt, role, therapistId}){
       state.userId = email
       state.JWT = jwt
