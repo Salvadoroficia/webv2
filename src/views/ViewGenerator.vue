@@ -6,7 +6,7 @@
             <b-card>
                 <b-button v-b-toggle.collapse-search variant="primary">Filtros de búsqueda</b-button>
                 <b-collapse id="collapse-search" class="mt-2">
-                    <form-generator :getter="search.getter" :mutation="search.mutation" :schema="search.schema" @input="handleSearch()"></form-generator>
+                    <form-generator :item="search.item" :getter="search.getter" :mutation="search.mutation" :schema="search.schema" @input="handleSearch()"></form-generator>
                 </b-collapse>
                 <slot name="postSearch"></slot>
             </b-card>
@@ -18,7 +18,10 @@
             </div>
             <div v-for="item in items" :key="item._id">
                 <slot name="displayItem" v-bind:item="item"></slot>
-            </div>    
+            </div>   
+            <div>
+              {{numItems}} resultados obtenidos.  
+            </div> 
         </div>
       </b-col>
     </b-row>

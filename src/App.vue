@@ -1,10 +1,6 @@
 <template>
   <div id="app">
     <div class="staging">{{msg}}</div>
-    <div id="nav">
-      <router-link to="/">Home</router-link> |
-      <router-link to="/about">About</router-link>
-    </div>
     <router-view/>
   </div>
 </template>
@@ -27,6 +23,7 @@ export default {
           title: 'Notificación',
           autoHideDelay: 3000,
           variant: newVal.variant,
+          noAutoHide: newVal.noAutoHide,
           solid: true
       })
     }
@@ -38,6 +35,9 @@ export default {
 
 .staging{
   background-color: yellow;
+  position: fixed;
+  top: 0;
+  z-index: 100;
 }
 
 #app {

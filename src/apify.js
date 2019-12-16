@@ -1,5 +1,6 @@
 import axios from 'axios'
 import qs from 'qs'
+import { getUserData } from './user'
 
 function m2mApiStore(path){
     return {
@@ -38,7 +39,7 @@ function m2mApiStore(path){
                     })
                     commit('newItems', response.data)
                 }catch(err){
-                    commit('setToast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                    commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
                 }
             },
             async getRight({commit, rootState}, {_id, fields}){
@@ -52,7 +53,7 @@ function m2mApiStore(path){
                     })
                     commit('newItems', response.data)
                 }catch(err){
-                    commit('setToast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                    commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
                 }
             },
             async post({commit, rootState}, body){
@@ -92,7 +93,9 @@ function createApiStore(path, initialModel){
             items: {},
             itemList: [],
             item: initialModel ? initialModel() : {},
-            search: {}
+            search: {},
+            posting: false,
+            loading: false
         },
         mutations,
         getters: {
@@ -113,6 +116,9 @@ function createApiStore(path, initialModel){
             },
             getModel: (state) => (field) => {
               return state.item[field]
+            },
+            posting: (state) => {
+                return state.posting
             }
         },
         actions
@@ -121,11 +127,16 @@ function createApiStore(path, initialModel){
 
 function makeApiMutations(initialModel){
     return {
+        loading(state, v){
+            state.loading = v
+        },
+        posting(state, v){
+            state.posting = v
+        },
         newItem(state, item){
             state.item = item
-            state.items = {...state.items, [item._id]: JSON.parse(JSON.stringify(item))}
-            //state.items = {[item._id]: item, ...state.items.filter(x=>x._id !== item._id)}
-            state.itemList = Object.keys(state.items)
+            state.items = {...state.items, [item._id]: item}            
+            state.itemList = [item._id, ...state.itemList]
         },
         newItems(state, items){
             state.items = items.reduce((obj, v)=>{
@@ -177,26 +188,41 @@ function makeApiMutations(initialModel){
     }
 }
 
+function getJWT(){
+    return getUserData('JWT')
+}
+
 function makeApiCalls(path){
     return {
-        async fetchOne({commit, rootState}, {_id, query}){
+        async fetchOne({commit}, {_id, query}){
             try{
+                commit('loading', true) //, {root: true})
                 const response = await axios.get(path + '/' + _id, {
-                    headers: { Authorization: "Bearer " + rootState.JWT },
+                    headers: { Authorization: "Bearer " + getJWT() },
                     params: query,
                     paramsSerializer: params => {
                         return qs.stringify(params, {arrayFormat: 'comma' })
                     }
                 })
-                commit('newItem', response.data)
+                commit('newItems', [response.data])
             }catch(err){
-                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+            }finally{
+                commit('loading', false) //, {root: true})
             }
         },
-        async fetch({commit, rootState}, query){
+        async fetchOneAndEdit({commit, dispatch}, {_id, query}){
+            try{
+                await dispatch('fetchOne', {_id, query})
+                commit('editItem', _id)
+            }catch(err){
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+            }
+        },
+        async fetch({commit}, query){
             try{
                 const response = await axios.get(path, {
-                    headers: { Authorization: "Bearer " + rootState.JWT },
+                    headers: { Authorization: "Bearer " + getJWT() },
                     params: query,
                     paramsSerializer: params => {
                         return qs.stringify(params, {arrayFormat: 'comma' })
@@ -204,55 +230,63 @@ function makeApiCalls(path){
                 })
                 commit('newItems', response.data)
             }catch(err){
-                commit('setToast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         },
-        async postMany({commit, rootState}, arr){
+        async postMany({commit}, arr){
             try{
                 await axios.post(path, arr, {
-                    headers: {Authorization: "Bearer " + rootState.JWT}
+                    headers: {Authorization: "Bearer " + getJWT()}
                 })
                 commit('toast', {text: 'Datos guardados con éxito', variant: 'success'}, {root: true})
             }catch(err){
-                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         },
-        async post({commit, rootState}, body){
+        async post({commit}, body){
             delete body._id
             try{
+                commit('posting', true)
                 const response = await axios.post(path, body, {
-                    headers: {Authorization: "Bearer " + rootState.JWT}
+                    headers: {Authorization: "Bearer " + getJWT()}
                 })
                 body._id = response.data._id
                 commit('newItem', body)
                 commit('toast', {text: 'Datos guardados con éxito', variant: 'success'}, {root: true})
             }catch(err){
-                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
+            }finally{
+                commit('posting', false)
             }
         },
-        async patch({commit, rootState}, {_id, body}){
+        async patch({commit}, {_id, body}){
             try{
                 await axios.patch(path + '/'  + _id, body, {
-                    headers: {Authorization: "Bearer " + rootState.JWT}
+                    headers: {Authorization: "Bearer " + getJWT()}
                 })
                 body._id = _id
                 commit('updateItem', body)
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
-                console.log(err)
-                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         },
-        async delete({commit, rootState}, _id){
+        async save({dispatch}, model){
+            if(!model._id){
+                dispatch('post', model)
+            }else{
+                dispatch('patch', {_id: model._id, body: model})
+            }
+        }, 
+        async delete({commit}, _id){
             try{
                 await axios.delete(path + '/'  + _id, {
-                    headers: {Authorization: "Bearer " + rootState.JWT}
+                    headers: {Authorization: "Bearer " + getJWT()}
                 })
                 commit('removeItem', _id)
                 commit('toast', {text: 'Datos actualizados con éxito', variant: 'success'}, {root: true})
             }catch(err){
-                console.log(err)
-                commit('toast', {text: err.response.data.error, variant: 'error'}, {root: true})
+                commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
             }
         }
     }

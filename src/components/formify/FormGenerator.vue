@@ -1,50 +1,93 @@
 <template>
     <div>
-        <ValidationObserver ref="observer" v-slot="{ invalid, validate }">
-            <div v-for="key in keys" :key="key">
-                <ValidationProvider :name="schema[key].name" :rules="schema[key].rule" v-slot="{ validate, errors }">                    
-                    <b-form-group
-                        :label="schema[key].placeholder"
-                        :invalid-feedback="schema[key].errorMsg"
-                        :state="state(errors)"
-                    >
-                        <component :getter="getter"
-                                   :validate="validate"
-                                   @input="validate($event)"
-                                   :mutation="mutation"
-                                   :name="key" 
-                                   :placeholder="schema[key].placeholder" 
-                                   :is="schema[key].component" 
-                                   :opts="schema[key].opts" 
-                                   :state="state(errors)"></component>
-                    </b-form-group>
-                </ValidationProvider>
-            </div>
-            <b-button :disabled="invalid" @click="onSubmit">Submit</b-button>
-        </ValidationObserver>
+        <div v-for="key in keys" :key="key">
+            <b-form-group v-show="show(schema[key].show)"
+                :label="schema[key].placeholder"
+            >
+                <component  :_id="_id"
+                            :readOnly="schema[key].readOnly"
+                            :clicked="clicked"
+                            :getter="schema[key].getter || getter"
+                            :mutation="schema[key].mutation || mutation"
+                            :tag="tag"
+                            :name="key" 
+                            :required="required(schema[key].required)"
+                            :regex="schema[key].regex"
+                            :errorDepends="depends(schema[key].depends)"
+                            :errorMsg="schema[key].errorMsg"
+                            :is="schema[key].component" 
+                            :opts="schema[key].opts">
+                </component>
+            </b-form-group>
+        </div>
+        <b-button v-if="back" variant="warning" @click="$router.go(-1)">Atrás</b-button>
+        <b-button style="float: right;" variant="outline-primary" :disabled="isPosting" @click="onSubmit">{{buttonTitle || 'Guardar'}}</b-button>
+        <slot></slot>
     </div>    
 </template>
 
 <script>
+
 export default {
-    props: ['schema', 'getter', 'mutation'],
-    mounted(){
-        this.$refs.observer.validate()
+    props: ['tag', 'schema', 'getter', 'mutation', 'posting', 'itemGetter', 'buttonTitle', 'back'],    
+    data(){
+        return {
+            clicked: false
+        }
     },
     computed: {
+        _id(){
+            return this.$store.getters[this.itemGetter](this.tag)._id
+        },
+        isNotValid(){
+            return !this.isValid
+        },
+        isValid(){
+            const item = this.$store.getters[this.itemGetter](this.tag)
+            for(let key of Object.keys(this.schema)){
+                if(this.depends(this.schema[key].depends))
+                    return false
+                if(this.required(this.schema[key].required) && (item[key] === undefined || item[key] === null ||item[key] === '' ))
+                   return false 
+                if(this.schema[key].regex){
+                    if(!this.schema[key].regex.test(item[key] || '')){
+                        return false
+                    }
+                }
+            }
+            return true
+        },
         keys(){
             return Object.keys(this.schema)
+        },
+        isPosting(){
+            return this.posting && this.$store.getters[this.posting]
         }
     },
     methods: {
-        //handleInput(validate, v){
-        //    validate(v)
-        //},
-        state(errors){
-            return errors.length === 0? true: false
+        depends(d){
+            if(d === undefined) return false
+            const item = this.$store.getters[this.itemGetter](this.tag)
+            return !d(item)
         },
-        onSubmit(){
-            this.$emit('input')
+        required(r){
+            if(r === undefined) return false
+            if(r === true) return true
+            if(r === false) return false
+            const item = this.$store.getters[this.itemGetter](this.tag)
+            return r(item)
+        },
+        show(s){
+            if(s === undefined) return true
+            if(s === true) return true
+            if(s === false) return false
+            const item = this.$store.getters[this.itemGetter](this.tag)
+            return s(item)
+        },
+        async onSubmit(){
+            this.clicked = true
+            if(this.isValid)
+                this.$emit('input')
         }
     }
 }

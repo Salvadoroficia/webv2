@@ -1,36 +1,80 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
-import {createApiStore, m2mApiStore} from './apify'
+import axios from 'axios'
+import router from './router'
+import { setUserData, clearUserData } from './user'
+import tea from './storeApi/tea'
+import employee from './storeApi/employee'
+import user from './storeApi/user'
+import memorandum from './storeApi/memorandum'
+import parent from './storeApi/parent'
 
 Vue.use(Vuex)
 
 const prefix = process.env.VUE_APP_API_URI
-const tea = createApiStore(prefix + '/api/protected/tea')
-const memorandum = createApiStore(prefix + '/api/protected/memorandum', ()=>{
-  return {text: '', date: new Date()}
-})
-const TH = m2mApiStore(prefix + '/api/protected/m2m/xxx')
-/*
-const tea = api('http://localhost:3000/tea')
-const memorandum = api('http://localhost:3000/memorandum', ()=>{
-  return {text: '', date: new Date()}
-})
-*/
+
+//const TH = m2mApiStore(prefix + '/api/protected/m2m/xxx')
+
 export default new Vuex.Store({
   modules: {
     tea,
+    parent,
     memorandum,
-    TH
+    employee,
+    user,
+    //TH
   },
   state: {
     msg: null,
     toast: '',
-    //JWT: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjb29yZEBrLmVzIiwicm9sZSI6ImplZmEiLCJzZWRlIjoiY2FydGFnZW5hIiwiaWF0IjoxNTY4NDQ5OTUwfQ.7DU2w8B6v-JgUKAdOWCRP8FrlHL7EYIUgepLXebLqwg'
-    JWT: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjb29yZEBrLmVzIiwibmFtZSI6Im1pZ3VlbCIsInJvbGUiOiJqZWZhIiwic2VkZSI6ImNhcnRhZ2VuYSIsImlhdCI6MTU2ODgzNTA4MH0.UowsFpuTMNmbUZuGxCA9Ye-CZaav583_Ek-0TNf8uCE'
+    version: null,
+    loading: false,
+    userId: null,
+    role: null,
+    therapistId: null,
+    JWT: null
+  },
+  actions:{
+    signout({commit}){      
+      clearUserData()
+      commit('tea/reset')
+      commit('memorandum/reset')
+      commit('parent/reset')
+      commit('employee/reset')
+      commit('user/reset')
+      router.push({name: 'home'})
+    },
+    async login({commit}, {email, password, persistence}){
+      const ret = await axios.post(prefix + '/api/login',{
+        email,
+        password
+      })
+      if(ret.data.error){
+        commit('toast', {text: ret.data.error, variant: 'danger'})
+      }else{
+        const {email, jwt, role, _id, therapistId} = ret.data
+        //commit('user', {email, jwt, role, therapistId})
+        setUserData({_id, JWT: jwt, email, role, therapistId}, persistence)
+        router.push(router.currentRoute.query.nextUrl || {name: 'tea'})
+
+      }
+    }
   },
   mutations: {
+    version(state, version){
+      state.version = version
+    },
+    user(state, {email, jwt, role, therapistId}){
+      state.userId = email
+      state.JWT = jwt
+      state.role = role
+      state.therapistId = therapistId
+    },
     toast(state, v){
       state.toast = v
+    },
+    loading(state, v){
+      state.loading = v
     }
   }
 })
