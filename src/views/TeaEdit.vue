@@ -2,6 +2,7 @@
     <div>
         <form-generator @input="save()" 
                         :tag="'item'" 
+                        :back="true"
                         :schema="schema" 
                         :itemGetter="'tea/item'"
                         :getter="'tea/getModel'" 
@@ -53,6 +54,10 @@ export default {
                 },
                 father: {
                     placeholder: 'Padre',
+                    component: ParentReference
+                },
+                mother: {
+                    placeholder: 'Madre',
                     component: ParentReference
                 },
                 therapists: {

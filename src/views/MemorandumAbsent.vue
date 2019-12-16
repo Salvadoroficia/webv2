@@ -7,6 +7,7 @@
                             :schema="schema"
                             :getter="'memorandum/getModel'"
                             :mutation="'memorandum/updateModel'"
+                            buttonTitle="Buscar"
                             >                
         </form-generator>
         <div v-for="therapist in therapists" :key="therapist._id">
@@ -16,7 +17,7 @@
                 <tr v-for="row in therapist.absents" :key="row.tea._id + row.date">
                     <td>{{row.date | myDate}}</td>
                     <td>{{row.tea.name + ' ' + row.tea.surname}}</td>
-                    <td class="absent">{{row.reason}}</td>
+                    <td class="absent">{{row.type}}, {{row.reason}}</td>
                 </tr>
             </table>
         </div>

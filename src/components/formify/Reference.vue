@@ -73,8 +73,9 @@ export default {
         },
         handleRemove(item){
             if(this.opts.multiple){
+                console.log(this.x, item)
                 let w = this.x.filter(x=>x._id !== item._id)
-                this.$store.commit(this.mutation, {tag: this.tag, name: this.name, w})
+                this.$store.commit(this.mutation, {tag: this.tag, name: this.name, value: w})
             }else{
                 this.$store.commit(this.mutation, {tag: this.tag, name: this.name, value: null})
             }

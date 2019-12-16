@@ -28,6 +28,7 @@ export default createApiStorev2({
     fetchOne: {
       fields: ['name', 'surname', 'dateOfBirth', 
               'father', 'father.name', 'father.surname',
+              'mother', 'mother.name', 'mother.surname',
               'therapists', 'therapists.name', 'therapists.surname' 
             ],
     },
@@ -41,7 +42,7 @@ export default createApiStorev2({
       fields: ['name', 'surname'],
       page: 1,
       limit: 30,
-      sort: '-surname'
+      sort: 'surname'
     },
     modalSearch: {
       surname: '',
@@ -49,7 +50,7 @@ export default createApiStorev2({
       fields: ['name', 'surname'],
       page: 1,
       limit: 30,
-      sort: '-surname'
+      sort: 'surname'
     }
   }),/*
   reset: {

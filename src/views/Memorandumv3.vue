@@ -7,7 +7,7 @@
             <div v-for="mem in memorandums(day)" :key="mem._id">
                 <b class="tea" @click="updateMem(mem)">@{{mem.tea.name}}, </b>
                 <span>{{mem.text}}</span>
-                <div class="absent" v-if="mem.absent">Ausente: {{mem.absentReason}}</div>
+                <div class="absent" v-if="mem.absent">Ausente: {{mem.absentType}}, {{mem.absentReason}}</div>
             </div>
         </div>
         <b-modal v-model="show" :hide-footer="true" title="Crear una entrada en el memorándum">            
