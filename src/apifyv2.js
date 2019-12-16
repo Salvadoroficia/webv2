@@ -7,13 +7,10 @@ import store from './store'
 const MSG_TOKEN_INVALID_INACTIVE_USER = 'token invalid or inactive user'
 
 function checkVersion(version){
-    console.log('checking version', version)
     version = parseInt(version)
     if(store.state.version === null){
-        console.log('version state:', null)
         store.commit('version', version)
     }else if(store.state.version < version){
-        console.log('version state is <')
         store.commit('toast', {
             text: "Hay una nueva versión. Haz click en refrescar app", 
             variant: 'info',
