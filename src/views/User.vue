@@ -19,7 +19,7 @@
                 </b-card>
             </template>
         </search-generator>
-        <b-modal v-model="show" :hide-footer="true">
+        <b-modal title="Cambiar contraseña" v-model="show" :hide-footer="true">
             <div>
                 <div>Introduce el password</div>
                 <b-form-input v-model="password"></b-form-input>

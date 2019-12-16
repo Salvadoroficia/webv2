@@ -2,7 +2,9 @@
     <div>
         <form-generator @input="save()" 
                         :tag="'item'" 
+                        :back="true"
                         :schema="schema" 
+                        :itemGetter="'parent/item'"
                         :getter="'parent/getModel'" 
                         :mutation="'parent/updateModel'">
         </form-generator>

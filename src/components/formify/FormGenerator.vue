@@ -4,7 +4,8 @@
             <b-form-group v-show="show(schema[key].show)"
                 :label="schema[key].placeholder"
             >
-                <component
+                <component  :_id="_id"
+                            :readOnly="schema[key].readOnly"
                             :clicked="clicked"
                             :getter="schema[key].getter || getter"
                             :mutation="schema[key].mutation || mutation"
@@ -19,7 +20,8 @@
                 </component>
             </b-form-group>
         </div>
-        <b-button variant="outline-primary" :disabled="isPosting" @click="onSubmit">{{buttonTitle || 'Guardar'}}</b-button>
+        <b-button v-if="back" variant="warning" @click="$router.go(-1)">Atrás</b-button>
+        <b-button style="float: right;" variant="outline-primary" :disabled="isPosting" @click="onSubmit">{{buttonTitle || 'Guardar'}}</b-button>
         <slot></slot>
     </div>    
 </template>
@@ -27,13 +29,16 @@
 <script>
 
 export default {
-    props: ['tag', 'schema', 'getter', 'mutation', 'posting', 'itemGetter', 'buttonTitle'],    
+    props: ['tag', 'schema', 'getter', 'mutation', 'posting', 'itemGetter', 'buttonTitle', 'back'],    
     data(){
         return {
             clicked: false
         }
     },
     computed: {
+        _id(){
+            return this.$store.getters[this.itemGetter](this.tag)._id
+        },
         isNotValid(){
             return !this.isValid
         },

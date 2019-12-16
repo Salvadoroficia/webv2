@@ -2,6 +2,7 @@
     <div>
         <form-generator @input="save()" 
                         :tag="'item'" 
+                        :back="true"
                         :schema="schema" 
                         :itemGetter="'employee/item'"
                         :getter="'employee/getModel'" 
@@ -32,12 +33,14 @@ export default {
                 name: {
                     placeholder: 'Nombre',
                     component: StringField,
+                    required: true,
                     regex: /.+/,
                     errorMsg: 'El campo es obligatorio',
                 },
                 surname: {
                     placeholder: 'Apellidos',
                     component: StringField,
+                    required: true,
                     regex: /.+/,
                     errorMsg: 'El campo es obligatorio',
                 },
@@ -46,10 +49,12 @@ export default {
                     component: StringField,
                     required: true,
                     errorMsg: 'El campo es obligatorio',
+                    readOnly: true
                 },
                 emailRepeat: {
                     placeholder: 'Repite el email',
                     component: StringField,
+                    readOnly: true,
                     depends: (item) => item.email === item.emailRepeat,
                     errorMsg: 'El email debe coincidir con el introducido anteriormente',
                 },
@@ -82,7 +87,7 @@ export default {
                 phone:{
                     placeholder: 'Número de teléfono',
                     component: StringField,
-                    regex: /\d+/
+                    regex: /\d*/
                 },
                 car: {
                     placeholder: 'Matrícula de coche',   

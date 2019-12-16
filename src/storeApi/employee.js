@@ -16,26 +16,26 @@ export default createApiStorev2({
       },
       modalItems: [],
       fetchOne: {
-        fields: ['name', 'surname', 'role', 'phone', 'car', 'sede'],
+        fields: ['name', 'surname', 'role', 'phone', 'car', 'sede', 'email', 'emailRepeat'],
       },
       search: {
         surname: '',
         query: ['surname'],
         fields: ['name', 'surname'],
-        sort: '-surname'
+        sort: 'surname'
       },
       modalTherapistSearch: {
         surname: '',
-        role: 'terapeuta',
-        query: ['surname', 'role'],
+        isTherapist: true,
+        query: ['surname', 'isTherapist'],
         fields: ['name', 'surname'],
-        sort: '-surname'  
+        sort: 'surname'  
       },
       modalSearch: {
         surname: '',
         query: ['surname'],
         fields: ['name', 'surname'],
-        sort: '-surname'
+        sort: 'surname'
       }
     }),
     mapping: {}

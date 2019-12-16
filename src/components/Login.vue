@@ -1,7 +1,8 @@
 <template>
     <div class="container">
         <div class="card card-container">
-            <img id="profile-img" src="http://asteamur.org/media/fotos/images/logo_300.png" />
+            <!--<img id="profile-img" src="http://asteamur.org/media/fotos/images/logo_300.png" />-->
+            <img id="profile-img" src="../assets/logo_300.png" />
             <p id="profile-name" class="profile-name-card"></p>
             <form class="form-signin">
                 <span id="reauth-email" class="reauth-email"></span>

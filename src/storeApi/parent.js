@@ -17,13 +17,13 @@ export default createApiStorev2({
         surname: '',
         query: ['surname'],
         fields: ['name', 'surname', 'phone'],
-        sort: '-surname'
+        sort: 'surname'
       },
       modalSearch: {
         surname: '',
         query: ['surname'],
         fields: ['name', 'surname', 'phone'],
-        sort: '-surname'
+        sort: 'surname'
       }
     }),
     mapping: {}

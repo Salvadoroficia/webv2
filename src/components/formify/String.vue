@@ -1,6 +1,6 @@
 <template>
     <div>
-        <b-form-input v-model="x"></b-form-input>
+        <b-form-input :disabled="isDisabled" v-model="x"></b-form-input>
         <span class="text-danger">{{error?errorMsg:''}}</span>
     </div>
 </template>
@@ -9,8 +9,11 @@
  
 export default {
     props: ['tag', 'name', 'getter', 'mutation', 'regex', 'clicked', 
-            'errorMsg', 'required', 'errorDepends'],
+            'errorMsg', 'required', 'errorDepends', 'readOnly', '_id'],
     computed: {
+        isDisabled(){
+            return this.readOnly && !!this._id
+        },
         error(){
             if(this.errorDepends) return true
             if(this.required && (this.x === '' || this.x === undefined) && this.clicked)

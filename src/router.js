@@ -9,6 +9,7 @@ import TEA from './views/TEAv2.vue'
 import TeaEdit from './views/TeaEdit.vue'
 import Employee from './views/Employee.vue'
 import EmployeeEdit from './views/EmployeeEdit.vue'
+import Parent from './views/Parent.vue'
 import ParentEdit from './views/ParentEdit.vue'
 import Protected from './views/Protected.vue'
 import User from './views/User.vue'
@@ -71,6 +72,11 @@ export default new Router({
           path: 'user',
           name: 'user',
           component: User
+        },
+        {
+          path: 'parent',
+          name: 'parent',
+          component: Parent
         },
         {
           path: 'parentedit/:_id?',

@@ -51,7 +51,7 @@ export default {
     methods: {
         select(item, code){
             if(code === 'edit'){
-                this.$router.push({name: 'employeeEdit', params: item._id})
+                this.$router.push({name: 'employeeEdit', params: {_id: item._id}})
             }
             //this.selected = _id
         }
