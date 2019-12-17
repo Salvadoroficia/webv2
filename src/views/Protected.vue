@@ -1,4 +1,7 @@
 <template>
+<b-container>
+  <b-row align-h="center">
+  <b-col sm="8">
   <div>
     <div id="nav">
       <img id="profile-img" src="../assets/logo_300.png" width="50" height="50"/>
@@ -18,13 +21,17 @@
       <b-button style="float: right" @click="refresh()" variant="link">Refrescar app</b-button>
       <!--<b-button style="float: right" variant="danger" @click="disconnect()">Desconectar</b-button>-->
     </div>
-    <b-container>
-      <b-row align-h="center">      
+  </div>
+  </b-col>
+    </b-row>
+    <!--<router-view/>-->
+    <!--<b-container>-->
+      <b-row align-h="center">
         <b-col sm="8">
           <router-view/>
         </b-col>
       </b-row>
-    </b-container>
+    <!--</b-container>-->
     <b-modal title="Cambiar contraseña" v-model="show" :hide-footer="true">
         <div>
             <div>Introduce el password</div>
@@ -34,7 +41,7 @@
             <b-button :disabled="!equalPasswords" @click="changePassword()">Actualizar contraseña</b-button>
         </div>
     </b-modal>
-  </div>
+</b-container>
 </template>
 
 <script>
