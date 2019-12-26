@@ -20,6 +20,7 @@
                 </component>
             </b-form-group>
         </div>
+        <b-button v-if="clean" variant="warning" @click="reset()">Limpiar</b-button>
         <b-button v-if="back" variant="warning" @click="$router.go(-1)">Atrás</b-button>
         <b-button style="float: right;" variant="outline-primary" :disabled="isPosting" @click="onSubmit">{{buttonTitle || 'Guardar'}}</b-button>
         <slot></slot>
@@ -29,7 +30,8 @@
 <script>
 
 export default {
-    props: ['tag', 'schema', 'getter', 'mutation', 'posting', 'itemGetter', 'buttonTitle', 'back'],    
+    props: ['tag', 'schema', 'getter', 'mutation', 'posting', 'itemGetter', 
+            'buttonTitle', 'back', 'clean', 'resetMutation'],    
     data(){
         return {
             clicked: false
@@ -65,6 +67,9 @@ export default {
         }
     },
     methods: {
+        reset(){
+            this.$store.commit(this.resetMutation, this.tag)
+        },
         depends(d){
             if(d === undefined) return false
             const item = this.$store.getters[this.itemGetter](this.tag)

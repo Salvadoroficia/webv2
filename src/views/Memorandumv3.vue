@@ -5,7 +5,7 @@
         <div v-for="day in days" :key="day">
             <h3>{{day | myDate}}</h3>
             <div v-for="mem in memorandums(day)" :key="mem._id">
-                <b class="tea" @click="updateMem(mem)">@{{mem.tea.name}}, </b>
+                <b class="tea" @click="updateMem(mem)">@{{mem.tea.name + ' ' + mem.tea.surname}} , </b>
                 <span>{{mem.text}}</span>
                 <div class="absent" v-if="mem.absent">Ausente: {{mem.absentType}}, {{mem.absentReason}}</div>
             </div>

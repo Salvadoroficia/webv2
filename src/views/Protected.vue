@@ -70,22 +70,22 @@ export default {
       {
           text: 'Usuarios',
           code: 'users',
-          roles: ['admin', 'terapeuta']
+          roles: ['admin', 'terapeuta', 'administrativa']
       },
       {
           text: 'Padres',
           code: 'parents',
-          roles: ['admin', 'terapeuta']
+          roles: ['admin', 'terapeuta', 'administrativa']
       },
       {
           text: 'Empleados',
           code: 'employees',
-          roles: ['admin', 'terapeuta']
+          roles: ['admin', 'terapeuta', 'administrativa']
       },
       {
           text: 'Usuarios de aplicación',
           code: 'userapp',
-          roles: ['admin', 'terapeuta']
+          roles: ['admin']
       },
       {
           text: 'Memorandum',

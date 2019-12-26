@@ -19,7 +19,8 @@ export default createApiStorev2({
       searchAbsents: {
         dateInit: '',
         dateEnd: '',
-        query: ['dateInit', 'dateEnd']
+        tea_id: '',
+        query: ['tea_id', 'dateInit', 'dateEnd']
       },
       search: {
         query: [],
@@ -28,5 +29,6 @@ export default createApiStorev2({
       }
     }),
     mapping: {
+      tea_id: (v) => v &&  v._id,
     }
   })

@@ -7,15 +7,18 @@
         </b-button>
         <b-collapse id="collapse-search" class="mt-2">
             <form-generator @input="fetchData()" :tag="search" 
+                                                :clean="true"
+                                                :resetMutation="namespace + '/resetItem'"
                                                 buttonTitle="Buscar"
                                                 :schema="schema" 
                                                 :getter="getter"
                                                 :itemGetter="itemGetter" 
                                                 :mutation="mutation">
             <template v-slot>
-                <b-button variant="danger" v-if="createName" @click="$router.push({name: createName})">
+                <!--<b-button variant="danger" v-if="createName" @click="$router.push({name: createName})">
                     Crear
-                </b-button>     
+                </b-button>
+                -->     
             </template>
             </form-generator>
         </b-collapse>

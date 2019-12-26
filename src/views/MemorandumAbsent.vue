@@ -11,7 +11,7 @@
                             >                
         </form-generator>
         <div v-for="therapist in therapists" :key="therapist._id">
-            <h3>Terapeuta: {{therapist._id}}</h3>
+            <h3>Terapeuta: {{therapist._id}}, total: {{therapist.count}}</h3>
             <table>
                 <th>Fecha</th><th>Usuario</th><th>Motivo</th>
                 <tr v-for="row in therapist.absents" :key="row.tea._id + row.date">
@@ -28,6 +28,7 @@
 import dayjs from 'dayjs'
 import FormGenerator from '@/components/formify/FormGenerator.vue'
 import DatePicker from '@/components/formify/Date.vue'
+import TEAReferenceVue from '../components/TEAReference.vue'
 
 export default {
     data(){
@@ -50,6 +51,10 @@ export default {
                     opts: {
                         "monday-first": true
                     }
+                },
+                tea_id: {
+                    placeholder: 'Usuario',
+                    component: TEAReferenceVue
                 }
             }
         }
