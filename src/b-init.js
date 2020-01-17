@@ -13,7 +13,7 @@ import bcollapse from 'bootstrap-vue/es/components/collapse/collapse'
 import dtoggle from 'bootstrap-vue/es/directives/toggle/toggle'
 import bselect from 'bootstrap-vue/es/components/form-select/form-select'
 import bcard from 'bootstrap-vue/es/components/card/card'
-import { BVToastPlugin } from 'bootstrap-vue'
+//import { BVToastPlugin } from 'bootstrap-vue'
 import bmodal from 'bootstrap-vue/es/components/modal/modal'
 import bdropdown from 'bootstrap-vue/es/components/dropdown/dropdown'
 import bdropdownitem from 'bootstrap-vue/es/components/dropdown/dropdown-item'
@@ -38,5 +38,5 @@ Vue.component('b-modal', bmodal)
 Vue.component('b-dropdown', bdropdown)
 Vue.component('b-dropdown-item', bdropdownitem)
 
-Vue.use(BVToastPlugin)
+//Vue.use(BVToastPlugin)
 

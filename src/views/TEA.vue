@@ -21,6 +21,7 @@
 <script>
 import ViewGenerator from './ViewGenerator'
 import StringInput from '@/components/formify/String'
+import School from '@/components/School'
 import Reference from '@/components/formify/Reference'
 import dayjs from 'dayjs'
 import { getUserData } from './../user'
@@ -78,8 +79,13 @@ export default {
                     errorMsg: 'Al menos tres caracteres',
                     map: (v) => latinize(v)
                 },
+                school: {
+                    placeholder: 'Centro escolar',
+                    component: School
+                    //creo que no es necesario el campo name
+                },
                 father: {
-                    component: Reference,
+                    component: Reference, //probar con parentreference
                     placeholder: 'Padre',
                     opts: {
                         item: 'parent/search',     

@@ -29,6 +29,7 @@ import SearchGenerator from '@/components/formify/SearchGenerator'
 import StringInput from '@/components/formify/String'
 import SelectInput from '@/components/formify/Select'
 import ParentReference from '@/components/ParentReference'
+import School from '@/components/School'
 import { getUserData } from './../user'
 
 export default {
@@ -74,6 +75,10 @@ export default {
                     placeholder: 'Apellido',
                     regex: /(....*|^$)/,
                     errorMsg: 'Al menos tres caracteres'
+                },
+                school: {
+                    component: School,
+                    placeholder: 'Centro escolar'
                 },
                 father: {
                     component: ParentReference,

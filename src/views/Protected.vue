@@ -16,6 +16,9 @@
           </b-dropdown-item>
           <b-dropdown-item href="#">
               <span @click="disconnect()">Cerrar sesión</span>
+          </b-dropdown-item>
+          <b-dropdown-item href="#">
+              <span @click="disconnectAll()">Cerrar todas las sesiones</span>
           </b-dropdown-item>          
       </b-dropdown>
       <b-button style="float: right" @click="refresh()" variant="link">Refrescar app</b-button>
@@ -35,9 +38,9 @@
     <b-modal title="Cambiar contraseña" v-model="show" :hide-footer="true">
         <div>
             <div>Introduce el password</div>
-            <b-form-input v-model="password"></b-form-input>
+            <b-form-input type="password" v-model="password"></b-form-input>
             <div>Repite el password</div>
-            <b-form-input v-model="passwordRepeat"></b-form-input>
+            <b-form-input type="password" v-model="passwordRepeat"></b-form-input>
             <b-button :disabled="!equalPasswords" @click="changePassword()">Actualizar contraseña</b-button>
         </div>
     </b-modal>
@@ -133,6 +136,15 @@ export default {
       }
     },
     disconnect(){
+      this.$store.dispatch('signout')
+    },
+    disconnectAll(){
+      this.$store.dispatch('user/patchField', 
+          {
+              _id: getUserData('_id'),
+              field: 'timestamp', 
+              value: 0
+          })
       this.$store.dispatch('signout')
     },
     refresh(){

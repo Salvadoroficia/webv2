@@ -11,7 +11,7 @@ import Reference from './formify/Reference'
 import StringInput from './formify/String'
 
 export default {
-    props: ['tag', 'name', 'getter', 'mutation', 'errorMsg', 'required', 'clicked'],
+    props: ['tag', 'name', 'getter', 'mutation', 'errorMsg', 'required', 'clicked', 'multiple'],
     components: {
         Reference
     },
@@ -21,6 +21,7 @@ export default {
                 namespace: 'tea',
                 search: 'modalSearch',
                 items: 'modalItems',
+                multiple: this.multiple,
                 schema: {
                     surname: {
                         component: StringInput,

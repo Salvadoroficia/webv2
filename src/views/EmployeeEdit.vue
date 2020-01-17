@@ -15,6 +15,7 @@
 import FormGenerator from '../components/formify/FormGenerator'
 import StringField from '../components/formify/String'
 import SelectInput from '@/components/formify/Select'
+import TEAReference from '../components/TEAReference.vue'
 
 export default {
     created(){
@@ -73,7 +74,7 @@ export default {
                                 value: 'terapeuta-coordinadora', text: 'Terapeuta coordinadora'
                             },
                             {
-                                value: 'terapeuta-jefa', text: 'Terapeuta jefa'
+                                value: 'terapeuta-jefa', text: 'Directora técnica'
                             },
                             {
                                 value: 'contabilidad', text: 'Contabilidad'
@@ -95,6 +96,11 @@ export default {
                     show: (x) => x.role.startsWith('terapeuta'),
                     required: (x) => x.role.startsWith('terapeuta'),
                     errorMsg: 'El campo es obligatorio'
+                },
+                teas: {
+                    placeholder: 'Usuarios',
+                    component: TEAReference,
+                    multiple: true
                 },
                 sede: {
                     component: SelectInput,

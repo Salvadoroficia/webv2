@@ -1,6 +1,7 @@
 <template>
   <div id="app">
     <div class="staging">{{msg}}</div>
+    <div class="toast2" :class="{'bg-success': success, 'bg-danger': danger}">{{toast.text}}</div>
     <router-view/>
   </div>
 </template>
@@ -15,10 +16,23 @@ export default {
   computed: {
     toast(){
       return this.$store.state.toast
+    },
+    success(){
+      return this.toast.variant === 'success'
+    },
+    danger(){
+      return this.toast.variant === 'danger'
     }
   },
   watch:{
     toast(newVal){
+      if(newVal.text !== ''){
+        let commit = this.$store.commit
+        setTimeout(function(){
+          commit('toast', {text: ''})
+        }, 3000)
+      }
+      /*
       this.$bvToast.toast(newVal.text, {
           title: 'Notificación',
           autoHideDelay: 3000,
@@ -26,12 +40,21 @@ export default {
           noAutoHide: newVal.noAutoHide,
           solid: true
       })
+      */
     }
   }
 }
 </script>
 
 <style lang="scss">
+
+.toast2{
+  position: sticky;
+  top: 0;
+  right: 0;
+  color: white;
+  z-index: 101;
+}
 
 .staging{
   background-color: yellow;
