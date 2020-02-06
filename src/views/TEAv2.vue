@@ -13,7 +13,7 @@
                         <span>{{item.name + ' ' + item.surname}}</span>
                         <b-dropdown style="float: right" text="Acciones">
                             <b-dropdown-item href="#" v-for="action in actions" :key="action.code">
-                                <span @click="select(item._id, action.code)">{{action.text}}</span>
+                                <span @click="select(item.id, action.code)">{{action.text}}</span>
                             </b-dropdown-item>
                         </b-dropdown>
                     </div>    
@@ -25,9 +25,7 @@
 
 
 <script>
-import SearchGenerator from '@/components/formify/SearchGenerator'
-import StringInput from '@/components/formify/String'
-import SelectInput from '@/components/formify/Select'
+import SearchGenerator from '@/components/formifyv3/SearchGenerator'
 import ParentReference from '@/components/ParentReference'
 import School from '@/components/School'
 import { getUserData } from './../user'
@@ -54,10 +52,10 @@ export default {
         }
     },
     methods: {
-        select(_id, code){
+        select(id, code){
             this.$store.commit('memorandum/reset')
             if(code === 'edit'){
-                this.$router.push({name: 'teaEdit', params: {_id}})
+                this.$router.push({name: 'teaEdit', params: {id}})
             }
             //this.selected = _id
         }
@@ -66,12 +64,9 @@ export default {
     return {
         selected: null,
         search: {
-            posting: 'tea/posting',
-            getter: 'tea/getModel',
-            mutation: 'tea/updateModel',
             schema: {
                 surname: {
-                    component: StringInput,
+                    component: 'StringField',
                     placeholder: 'Apellido',
                     regex: /(....*|^$)/,
                     errorMsg: 'Al menos tres caracteres'
@@ -85,7 +80,7 @@ export default {
                     placeholder: 'Padre'
                 },
                 minAge: {
-                    component: StringInput,
+                    component: 'StringField',
                     placeholder: 'Mayor o igual que',
                     name: 'minAge',
                     regex: /\d{0,2}/,
@@ -93,7 +88,7 @@ export default {
                     //map: (v) => dayjs().startOf('day').subtract(parseInt(v), 'year').toISOString()
                 },
                 maxAge: {
-                    component: StringInput,
+                    component: 'StringField',
                     placeholder: 'Menor o igual que',
                     name: 'maxAge',
                     regex: /\d{0,2}/,
@@ -101,7 +96,7 @@ export default {
                     //map: (v) => dayjs().startOf('day').subtract(parseInt(v) + 1, 'year').toISOString()
                 },
                 sort: {
-                    component: SelectInput,
+                    component: 'SelectField',
                     placeholder: 'Criterio de ordenación',
                     opts: {
                         options: [

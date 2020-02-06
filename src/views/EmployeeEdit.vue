@@ -1,28 +1,19 @@
 <template>
     <div>
-        <form-generator @input="save()" 
-                        :tag="'item'" 
-                        :back="true"
-                        :schema="schema" 
-                        :itemGetter="'employee/item'"
-                        :getter="'employee/getModel'" 
-                        :mutation="'employee/updateModel'">
-        </form-generator>
+        <form-generator @input="save()" namespace="employee" item="item" :schema="schema" :back="true"></form-generator>
     </div>
 </template>
 
 <script>
-import FormGenerator from '../components/formify/FormGenerator'
-import StringField from '../components/formify/String'
-import SelectInput from '@/components/formify/Select'
+import FormGenerator from '../components/formifyv3/FormGenerator'
 import TEAReference from '../components/TEAReference.vue'
 
 export default {
     created(){
         this.$store.commit('employee/resetItem', 'item')
-        const _id = this.$route.params._id
-        if(_id){
-            this.fetchData(_id)
+        const id = this.$route.params.id
+        if(id){
+            this.fetchData(id)
         }
     },
     components: {
@@ -33,34 +24,34 @@ export default {
             schema: {
                 name: {
                     placeholder: 'Nombre',
-                    component: StringField,
+                    component: 'StringField',
                     required: true,
                     regex: /.+/,
                     errorMsg: 'El campo es obligatorio',
                 },
                 surname: {
                     placeholder: 'Apellidos',
-                    component: StringField,
+                    component: 'StringField',
                     required: true,
                     regex: /.+/,
                     errorMsg: 'El campo es obligatorio',
                 },
                 email: {
                     placeholder: 'email',
-                    component: StringField,
+                    component: 'StringField',
                     required: true,
                     errorMsg: 'El campo es obligatorio',
                     readOnly: true
                 },
                 emailRepeat: {
                     placeholder: 'Repite el email',
-                    component: StringField,
+                    component: 'StringField',
                     readOnly: true,
                     depends: (item) => item.email === item.emailRepeat,
                     errorMsg: 'El email debe coincidir con el introducido anteriormente',
                 },
                 role:{
-                    component: SelectInput,
+                    component: 'SelectField',
                     placeholder: 'Rol',
                     opts: {
                         options: [
@@ -74,7 +65,7 @@ export default {
                                 value: 'terapeuta-coordinadora', text: 'Terapeuta coordinadora'
                             },
                             {
-                                value: 'terapeuta-jefa', text: 'Directora técnica'
+                                value: 'terapeuta-directora-tecnica', text: 'Directora técnica'
                             },
                             {
                                 value: 'contabilidad', text: 'Contabilidad'
@@ -87,12 +78,12 @@ export default {
                 },                
                 phone:{
                     placeholder: 'Número de teléfono',
-                    component: StringField,
+                    component: 'StringField',
                     regex: /\d*/
                 },
                 car: {
                     placeholder: 'Matrícula de coche',   
-                    component: StringField,
+                    component: 'StringField',
                     show: (x) => x.role.startsWith('terapeuta'),
                     required: (x) => x.role.startsWith('terapeuta'),
                     errorMsg: 'El campo es obligatorio'
@@ -103,7 +94,7 @@ export default {
                     multiple: true
                 },
                 sede: {
-                    component: SelectInput,
+                    component: 'SelectField',
                     placeholder: 'Sede',
                     show: (x) => x.role.startsWith('terapeuta'),
                     required: (x) => x.role.startsWith('terapeuta'),
@@ -129,11 +120,11 @@ export default {
         }
     },
     methods: {
-        fetchData(_id){            
-            this.$store.dispatch('employee/fetchOne', {_id, fetch: 'fetchOne', tag: 'item'})
+        fetchData(id){            
+            this.$store.dispatch('employee/fetchOne', {id, fetch: 'fetchOne', dest: 'item'})
         },
         save(){
-            this.$store.dispatch('employee/save', {tag: 'item'})
+            this.$store.dispatch('employee/save', {from: 'item'})
         }
     }
 }

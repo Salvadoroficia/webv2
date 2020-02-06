@@ -58,7 +58,7 @@ function makeApiMutations(initialState){
         },
         updateItem(state, {item, tag}){            
             state[tag] = state[tag].map(x =>{
-                if(x._id === item._id){
+                if(x.id === item.id){
                     return {...item}
                 }else
                     return x
@@ -73,18 +73,17 @@ function makeApiMutations(initialState){
         updateModel(state, {tag, name, value}){
             state[tag] = {...state[tag], [name]: value}
         },
-        editItem(state, {_id, tag, listTag}){
-            const item = state[listTag].filter(x => x._id === _id)[0]
+        editItem(state, {id, tag, listTag}){
+            const item = state[listTag].filter(x => x.id === id)[0]
             state[tag] = {...item}
         },        
-        removeItem(state, {_id, tag}){
-            state[tag] = state[tag.filter(x => x._id !== _id)]
+        removeItem(state, {id, tag}){
+            state[tag] = state[tag.filter(x => x.id !== id)]
         },
         setItem(state, {data, tag}){
             state[tag] = data
         },
         resetItem(state, tag){
-            //state[tag] = {...state[tag], ...reset[tag]} //pendar esto   
             state[tag] = initialState()[tag]         
         },
         reset(state){
@@ -131,7 +130,7 @@ function makeApiCalls(path, mapping){
                 }
             }
         },
-        async fetchOne({commit, state}, {_id, fetch, tag}){
+        async fetchOne({commit, state}, {id, fetch, tag}){
             try{
                 const response = await axios.get(path + '/' + _id, {
                     headers: { Authorization: "Bearer " + getJWT() },

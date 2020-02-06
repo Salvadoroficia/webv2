@@ -4,33 +4,21 @@
         <b-button variant="success" @click="newMem()">Nueva entrada en el memorandum</b-button>
         <div v-for="day in days" :key="day">
             <h3>{{day | myDate}}</h3>
-            <div v-for="mem in memorandums(day)" :key="mem._id">
+            <div v-for="mem in memorandums(day)" :key="mem.id">
                 <b class="tea" @click="updateMem(mem)">@{{mem.tea.name + ' ' + mem.tea.surname}} , </b>
                 <span>{{mem.text}}</span>
                 <div class="absent" v-if="mem.absent">Ausente: {{mem.absentType}}, {{mem.absentReason}}</div>
             </div>
         </div>
         <b-modal v-model="show" :hide-footer="true" title="Crear una entrada en el memorándum">            
-            <form-generator @input="handle()"
-                            :tag="'item'"
-                            :itemGetter="'memorandum/item'"
-                            :schema="schema"
-                            :getter="'memorandum/getModel'"
-                            :mutation="'memorandum/updateModel'"
-                            >                
-            </form-generator>
+            <form-generator @input="handle()" namespace="memorandum" item="item" :schema="schema"></form-generator>
         </b-modal>
     </div>
 </template>
 
 <script>
 import dayjs from 'dayjs'
-import FormGenerator from '@/components/formify/FormGenerator.vue'
-import DatePicker from '@/components/formify/Date.vue'
-import Text from '@/components/formify/Text.vue'
-import StringField from '@/components/formify/String.vue'
-import Check from '@/components/formify/Check.vue'
-import SelectInput from '@/components/formify/Select.vue'
+import FormGenerator from '@/components/formifyv3/FormGenerator.vue'
 import TEAReference from '@/components/TEAReference.vue'
 
 export default {
@@ -40,7 +28,7 @@ export default {
             schema: {
                 date: {
                     placeholder: 'Fecha',
-                    component: DatePicker,
+                    component: 'DateField',
                     required: true,
                     errorMsg: 'El campo es obligatorio',
                     opts: {
@@ -56,7 +44,7 @@ export default {
                 },
                 text: {
                     placeholder: 'Texto',
-                    component: Text,
+                    component: 'TextField',
                     required: true,
                     errorMsg: 'El campo es obligatorio',
                     opts: {
@@ -65,11 +53,11 @@ export default {
                 },
                 absent: {
                     placeholder: 'Ausente',
-                    component: Check,
+                    component: 'CheckField',
                 },
                 absentType:{
                     placeholder: 'Tipo',
-                    component: SelectInput,
+                    component: 'SelectField',
                     show: (x) => x.absent,
                     required: (x) => x.absent,
                     errorMsg: 'El campo es obligatorio',
@@ -92,7 +80,7 @@ export default {
                 },
                 absentReason: {
                     placeholder: 'Motivo',
-                    component: StringField,
+                    component: 'StringField',
                     show: (x) => x.absent,
                     required: (x) => x.absent,
                     errorMsg: 'El campo es obligatorio'
@@ -118,17 +106,18 @@ export default {
             this.show = true
         },
         handle(){
-            this.$store.dispatch('memorandum/save', {tag: 'item', fetch: 'search', dest: 'items'})
+            {from, fetch, dest, go, data}
+            this.$store.dispatch('memorandum/save', {from: 'item', fetch: 'search', dest: 'items'})
             this.show = false
         },
         memorandums(day){
             return this.items.filter(x => x.date === day)
         },
         fetchData(){
-            this.$store.dispatch('memorandum/fetch', {fetch: 'search', tag: 'items'})
+            this.$store.dispatch('memorandum/fetch', {fetch: 'search', dest: 'items'})
         },
         updateMem(mem){
-            this.$store.commit('memorandum/setItem', {data: mem, tag: 'item'})
+            this.$store.commit('memorandum/setItem', {data: mem, dest: 'item'})
             this.show = true
         }
     },

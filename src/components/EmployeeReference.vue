@@ -1,5 +1,5 @@
 <template>
-    <reference v-bind="$props" :opts="opts">
+    <reference v-bind="$props" :opts="opts" namespace="employee">
          <template v-slot="{item}">
              <div>{{item.name}} {{item.surname}}</div>
          </template>
@@ -7,11 +7,10 @@
 </template>
 
 <script>
-import Reference from './formify/Reference'
-import StringInput from './formify/String'
+import Reference from './formifyv3/Reference'
 
 export default {
-    props: ['tag', 'name', 'getter', 'mutation'],
+    props: ['item', 'field'],
     components: {
         Reference
     },
@@ -24,7 +23,7 @@ export default {
                 multiple: true,
                 schema: {
                     surname: {
-                        component: StringInput,
+                        component: 'StringField',
                         placeholder: 'Apellido',
                         name: 'surname',
                         regex: /(....*|^$)/,

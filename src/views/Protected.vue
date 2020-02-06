@@ -107,7 +107,7 @@ export default {
     changePassword(){
       this.$store.dispatch('user/patchField', 
           {
-              _id: getUserData('_id'),
+              id: getUserData('id'),
               field: 'password', 
               value: this.password,
               fetch: 'search',
@@ -141,7 +141,7 @@ export default {
     disconnectAll(){
       this.$store.dispatch('user/patchField', 
           {
-              _id: getUserData('_id'),
+              id: getUserData('id'),
               field: 'timestamp', 
               value: 0
           })

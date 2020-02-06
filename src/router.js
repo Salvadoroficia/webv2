@@ -54,7 +54,7 @@ export default new Router({
           component: TEA
         },
         {
-          path: 'teaedit/:_id?',
+          path: 'teaedit/:id?',
           name: 'teaEdit',
           component: TeaEdit
         },
@@ -64,7 +64,7 @@ export default new Router({
           component: Employee
         },
         {
-          path: 'employeeedit/:_id?',
+          path: 'employeeedit/:id?',
           name: 'employeeEdit',
           component: EmployeeEdit
         },
@@ -79,7 +79,7 @@ export default new Router({
           component: Parent
         },
         {
-          path: 'parentedit/:_id?',
+          path: 'parentedit/:id?',
           name: 'parentEdit',
           component: ParentEdit
         },

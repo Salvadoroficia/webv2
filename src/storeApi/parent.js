@@ -1,7 +1,7 @@
-import {createApiStore as createApiStorev2} from '../apifyv2'
+import {createApiStore} from '../apifyv3'
 const prefix = process.env.VUE_APP_API_URI
 
-export default createApiStorev2({
+export default createApiStore({
     path: prefix + '/api/protected/parent',
     initialState: () => ({
       items: [], 

@@ -1,10 +1,10 @@
-import {createApiStore as createApiStorev2} from '../apifyv2'
+import {createApiStore} from '../apifyv3'
 import latinize from 'latinize'
 import dayjs from 'dayjs'
 
 const prefix = process.env.VUE_APP_API_URI
 
-export default createApiStorev2({
+export default createApiStore({
   path: prefix + '/api/protected/tea', 
   initialState: ()=>({
     items: [], 
@@ -19,9 +19,8 @@ export default createApiStorev2({
     },
     fetchOne: {
       fields: ['name', 'surname', 'dateOfBirth', 'school',
-              'father', //'father.name', 'father.surname',
-              'mother', //'mother.name', 'mother.surname',
-              //'therapists', 'therapists.name', 'therapists.surname' 
+              'father', 
+              'mother', 
             ],
     },
     search: {
@@ -50,7 +49,7 @@ export default createApiStorev2({
     surname: (v) => latinize(v),
     minAge: (v) => dayjs().startOf('day').subtract(parseInt(v), 'year').toISOString(),
     maxAge: (v) => dayjs().startOf('day').subtract(parseInt(v) + 1, 'year').toISOString(),
-    father: (v) => v &&  v._id,
-    mother: (v) => v && v._id
+    father: (v) => v &&  v.id,
+    mother: (v) => v && v.id
   }
 })

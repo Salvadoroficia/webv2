@@ -33,7 +33,7 @@
 
 
 <script>
-import SearchGenerator from '@/components/formify/SearchGenerator'
+import SearchGenerator from '@/components/formifyv3/SearchGenerator'
 import { getUserData } from './../user'
 
 export default {
@@ -66,7 +66,7 @@ export default {
         changePassword(){
             this.$store.dispatch('user/patchField', 
                 {
-                    _id: this.selected,
+                    id: this.selected,
                     field: 'password', 
                     value: this.password,
                     fetch: 'search',
@@ -78,14 +78,14 @@ export default {
             if(code === 'toggleActive'){
                 this.$store.dispatch('user/patchField', 
                                     {
-                                        _id: item._id,
+                                        id: item.id,
                                         field: 'status', 
                                         value: item.status === 'active'? 'inactive': 'active',
                                         fetch: 'search',
                                         dest: 'items'
                                     })
             }else if(code == 'changePassword'){
-                this.selected = item._id
+                this.selected = item.id
                 this.show = true
             }
             //this.selected = _id

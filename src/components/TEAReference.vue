@@ -7,11 +7,10 @@
 </template>
 
 <script>
-import Reference from './formify/Reference'
-import StringInput from './formify/String'
+import Reference from './formifyv3/Reference'
 
 export default {
-    props: ['tag', 'name', 'getter', 'mutation', 'errorMsg', 'required', 'clicked', 'multiple'],
+    props: ['item', 'field', 'multiple'],
     components: {
         Reference
     },
@@ -24,7 +23,7 @@ export default {
                 multiple: this.multiple,
                 schema: {
                     surname: {
-                        component: StringInput,
+                        component: 'StringField',
                         placeholder: 'Apellido',
                         name: 'surname',
                         regex: /(....*|^$)/,

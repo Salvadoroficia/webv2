@@ -21,6 +21,20 @@ import bdropdownitem from 'bootstrap-vue/es/components/dropdown/dropdown-item'
 import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap-vue/dist/bootstrap-vue.css'
 
+import CheckField from '@/components/formifyv3/CheckField'
+import StringField from '@/components/formifyv3/StringField'
+import ArrayField from '@/components/formifyv3/ArrayField'
+import DateField from '@/components/formifyv3/DateField'
+import TextField from '@/components/formifyv3/TextField'
+import SelectField from '@/components/formifyv3/SelectField'
+
+Vue.component('CheckField', CheckField)
+Vue.component('StringField', StringField)
+Vue.component('ArrayField', ArrayField)
+Vue.component('DateField', DateField)
+Vue.component('TextField', TextField)
+Vue.component('SelectField', SelectField)
+
 Vue.component('b-button', button)
 Vue.component('b-form', bform)
 Vue.component('b-form-checkbox', bfcheckbox)

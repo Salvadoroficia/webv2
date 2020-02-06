@@ -7,11 +7,10 @@
 </template>
 
 <script>
-import Reference from './formify/Reference'
-import StringInput from './formify/String'
+import Reference from './formifyv3/Reference'
 
 export default {
-    props: ['tag', 'name', 'getter', 'mutation'],
+    props: ['item', 'field'],
     components: {
         Reference
     },
@@ -23,7 +22,7 @@ export default {
                 items: 'modalItems',
                 schema: {
                     surname: {
-                        component: StringInput,
+                        component: 'StringField',
                         placeholder: 'Apellido',
                         name: 'surname',
                         regex: /(....*|^$)/,

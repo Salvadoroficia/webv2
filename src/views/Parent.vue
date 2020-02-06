@@ -25,9 +25,7 @@
 
 
 <script>
-import SearchGenerator from '@/components/formify/SearchGenerator'
-import StringInput from '@/components/formify/String'
-import SelectInput from '@/components/formify/Select'
+import SearchGenerator from '@/components/formifyv3/SearchGenerator'
 import { getUserData } from './../user'
 
 export default {
@@ -51,7 +49,7 @@ export default {
     methods: {
         select(item, code){
             if(code === 'edit'){
-                this.$router.push({name: 'parentEdit', params: {_id: item._id} })
+                this.$router.push({name: 'parentEdit', params: {id: item.id} })
             }
             //this.selected = _id
         }
@@ -60,18 +58,15 @@ export default {
     return {
         selected: null,
         search: {
-            posting: 'parent/posting',
-            getter: 'parent/getModel',
-            mutation: 'parent/updateModel',
             schema: {
                 surname: {
-                    component: StringInput,
+                    component: 'StringField',
                     placeholder: 'Apellido',
                     regex: /(....*|^$)/,
                     errorMsg: 'Al menos tres caracteres'
                 },
                 sort: {
-                    component: SelectInput,
+                    component: 'SelectField',
                     placeholder: 'Criterio de ordenación',
                     opts: {
                         options: [
