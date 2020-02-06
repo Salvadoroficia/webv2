@@ -45,7 +45,7 @@ export default {
                                                                          field: this.field
                                                                          }) || []
             }else{
-                return this.$store.getters[this.namespace + '/getModel']({item: this.item, 
+                let v = this.$store.getters[this.namespace + '/getModel']({item: this.item, 
                                                                          field: this.field
                                                                          })
                 if(v)

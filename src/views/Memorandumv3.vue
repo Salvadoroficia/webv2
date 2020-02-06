@@ -106,7 +106,6 @@ export default {
             this.show = true
         },
         handle(){
-            {from, fetch, dest, go, data}
             this.$store.dispatch('memorandum/save', {from: 'item', fetch: 'search', dest: 'items'})
             this.show = false
         },

@@ -2,7 +2,7 @@ import {createApiStore} from '../apifyv3'
 const prefix = process.env.VUE_APP_API_URI
 
 export default createApiStore({
-    path: prefix + '/api/protected/parent',
+    path: prefix + '/api/parent',
     initialState: () => ({
       items: [], 
       item: {
@@ -11,18 +11,18 @@ export default createApiStore({
       },
       modalItems: [],
       fetchOne: {
-        fields: ['name', 'surname', 'phone'],
+        fields: ['name', 'surname',],
       },
       search: {
         surname: '',
         query: ['surname'],
-        fields: ['name', 'surname', 'phone'],
+        fields: ['name', 'surname', ],
         sort: 'surname'
       },
       modalSearch: {
         surname: '',
         query: ['surname'],
-        fields: ['name', 'surname', 'phone'],
+        fields: ['name', 'surname', ],
         sort: 'surname'
       }
     }),

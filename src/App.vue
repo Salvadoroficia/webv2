@@ -32,15 +32,6 @@ export default {
           commit('toast', {text: ''})
         }, 3000)
       }
-      /*
-      this.$bvToast.toast(newVal.text, {
-          title: 'Notificación',
-          autoHideDelay: 3000,
-          variant: newVal.variant,
-          noAutoHide: newVal.noAutoHide,
-          solid: true
-      })
-      */
     }
   }
 }

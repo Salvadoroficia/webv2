@@ -1,6 +1,6 @@
 import axios from 'axios'
 import qs from 'qs'
-//import { getUserData } from './user'
+import { getUserData } from './user'
 import store from './store'
 import router from './router'
 
@@ -135,7 +135,7 @@ function makeApiMutations(initialState){
 }
 
 function getJWT(){
-    return 'xxx'//getUserData('JWT')
+    return getUserData('JWT')
 }
 
 async function _aggregate(path, mapping, {commit, state}, {fetch, dest, name}){
@@ -214,12 +214,14 @@ async function _fetch(path, mapping, {commit, state}, {fetch, dest, pagination, 
             headers: { Authorization: "Bearer " + getJWT() },
             params: query,
             paramsSerializer: params => {
-                return qs.stringify(params, {arrayFormat: 'comma' })
+                return qs.stringify(params, {arrayFormat: 'repeat' })
             }
         })
         checkVersion(response.data.version)
+        console.log(response.data)
         commit('newItems', {dest, items: response.data.data})
     }catch(err){
+        console.log(err)
         commit('toast', {text: err.response.data.error, variant: 'danger'}, {root: true})
         if(err.response.data.error === MSG_TOKEN_INVALID_INACTIVE_USER){
             signout()

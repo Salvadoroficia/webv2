@@ -4,11 +4,11 @@
 </template>
 
 <script>
-import Typeselect from './formify/TypeSelect'
+import Typeselect from './formifyv3/TypeSelect'
 import centers from '../school'
 
 export default {
-    props: ['tag', 'name', 'getter', 'mutation', 'errorMsg', 'required', 'clicked', 'multiple'],
+    props: ['namespace', 'item', 'field', 'errorMsg', 'required', 'clicked', 'multiple'],
     components: {
         Typeselect
     },
