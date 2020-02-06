@@ -137,7 +137,7 @@ function makeApiCalls(path, mapping){
                     headers: { Authorization: "Bearer " + getJWT() },
                     params: {fields: state[fetch].fields},
                     paramsSerializer: params => {
-                        return qs.stringify(params, {arrayFormat: 'comma' })
+                        return qs.stringify(params, {arrayFormat: 'repeat' })
                     }
                 })
                 checkVersion(response.data.version)
@@ -173,7 +173,7 @@ function makeApiCalls(path, mapping){
                     headers: { Authorization: "Bearer " + getJWT() },
                     params: query,
                     paramsSerializer: params => {
-                        return qs.stringify(params, {arrayFormat: 'comma' })
+                        return qs.stringify(params, {arrayFormat: 'repeat' })
                     }
                 })
                 checkVersion(response.data.version)
@@ -185,8 +185,11 @@ function makeApiCalls(path, mapping){
                 }
             }
         },
-        async post({commit, dispatch, state}, {tag, fetch, dest}){
-            const body = {...state[tag]}
+        async post({commit, dispatch, state}, {doc, tag, fetch, dest}){
+            if(tag)
+                let body = {...state[tag]}
+            else
+                let body = doc
             delete body._id
             try{
                 commit('posting', true)
@@ -211,8 +214,11 @@ function makeApiCalls(path, mapping){
                 commit('posting', false)
             }
         },
-        async patch({commit, state, dispatch}, {tag, fetch, dest}){
-            const {_id, ...body} = {...state[tag]}
+        async patch({commit, state, dispatch}, {doc, tag, fetch, dest}){
+            if(tag)
+                let {_id, ...body} = {...state[tag]}
+            else
+                let {_id, ...body} = doc
             try{
                 const response = await axios.patch(path + '/'  + _id, body, {
                     headers: {Authorization: "Bearer " + getJWT()}
@@ -232,12 +238,15 @@ function makeApiCalls(path, mapping){
                 }
             }
         },
-        async save({dispatch, state}, {tag, fetch, dest}){
-            const model = {...state[tag]}
-            if(!model._id){
-                await dispatch('post', {tag, fetch, dest})
+        async save({dispatch, state}, {doc, tag, fetch, dest}){
+            if(tag)
+                let {_id} = state[tag]
+            else
+                let {_id} = doc
+            if(!_id){
+                await dispatch('post', {doc, tag, fetch, dest})
             }else{
-                await dispatch('patch', {tag, fetch, dest})
+                await dispatch('patch', {doc, tag, fetch, dest})
             }
         },
         async patchField({commit, dispatch}, {_id, field, value, fetch, dest}){
