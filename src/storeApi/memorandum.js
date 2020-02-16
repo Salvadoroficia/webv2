@@ -2,7 +2,7 @@ import {createApiStore} from '../apifyv3'
 const prefix = process.env.VUE_APP_API_URI
 
 export default createApiStore({
-    path: prefix + '/api/protected/memorandum', 
+    path: prefix + '/api/memorandum', 
     initialState: ()=>({
       items: [], 
       absents: [],
@@ -13,8 +13,8 @@ export default createApiStore({
         date: '',
         text: '',
         absent: false,
-        absentType: '',
-        absentReason: ''
+        absent_type: '',
+        absent_reason: ''
       },
       searchAbsents: {
         dateInit: '',
@@ -24,7 +24,7 @@ export default createApiStore({
       },
       search: {
         query: [],
-        fields: ['author', 'tea', 'date', 'text', 'absent', 'absentReason', 'absentType'],
+        fields: 'author tea date text absent absent_reason absent_type',
         sort: '-date'
       }
     }),

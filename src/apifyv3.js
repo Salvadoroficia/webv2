@@ -4,7 +4,7 @@ import { getUserData } from './user'
 import store from './store'
 import router from './router'
 
-const MSG_TOKEN_INVALID_INACTIVE_USER = 'token invalid or inactive user'
+const MSG_TOKEN_INVALID_INACTIVE_USER = 'token error/user not active or obsolet timestamp' // 'token invalid or inactive user'
 
 function checkVersion(version){
     if(store.state.version === null){
@@ -201,7 +201,7 @@ async function _fetch(path, mapping, {commit, state}, {fetch, dest, pagination, 
 
     for(let key of search.query){
         if(search[key] !== '' && search[key] !== null){
-            if(mapping[key])
+            if(mapping && mapping[key])
                 query[key] = mapping[key](search[key])
             else
                 query[key] = search[key]

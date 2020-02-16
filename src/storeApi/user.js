@@ -2,7 +2,7 @@ import {createApiStore} from '../apifyv3'
 const prefix = process.env.VUE_APP_API_URI
 
 export default createApiStore({
-    path: prefix + '/api/protected/user',
+    path: prefix + '/api/user',
     initialState: () => ({
       items: [],
       item: {
@@ -11,7 +11,7 @@ export default createApiStore({
       },
       search: {
         query: [],
-        fields: ['email', 'status'],
+        fields: 'email status',
         sort: '-email'
       }
     }),

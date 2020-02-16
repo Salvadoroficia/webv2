@@ -5,7 +5,7 @@ import dayjs from 'dayjs'
 const prefix = process.env.VUE_APP_API_URI
 
 export default createApiStore({
-  path: prefix + '/api/protected/tea', 
+  path: prefix + '/api/tea', 
   initialState: ()=>({
     items: [], 
     modalItems: [],
@@ -18,10 +18,7 @@ export default createApiStore({
       school: ''
     },
     fetchOne: {
-      fields: ['name', 'surname', 'dateOfBirth', 'school',
-              'father', 
-              'mother', 
-            ],
+      fields: 'name surname date_of_birth school father mother',
     },
     search: {
       surname: '',
@@ -31,7 +28,7 @@ export default createApiStore({
       maxAge: '',
       minAge: '',
       query: ['surname', 'father', 'mother', 'maxAge', 'minAge', 'school'],
-      fields: ['name', 'surname'],
+      fields: 'name surname',
       page: 1,
       limit: 30,
       sort: 'surname'
@@ -39,7 +36,7 @@ export default createApiStore({
     modalSearch: {
       surname: '',
       query: ['surname'],
-      fields: ['name', 'surname'],
+      fields: 'name surname',
       page: 1,
       limit: 30,
       sort: 'surname'

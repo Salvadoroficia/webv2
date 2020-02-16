@@ -11,18 +11,18 @@ export default createApiStore({
       },
       modalItems: [],
       fetchOne: {
-        fields: ['name', 'surname',],
+        fields: 'name surname',
       },
       search: {
         surname: '',
         query: ['surname'],
-        fields: ['name', 'surname', ],
+        fields: 'name surname',
         sort: 'surname'
       },
       modalSearch: {
         surname: '',
         query: ['surname'],
-        fields: ['name', 'surname', ],
+        fields: 'name surname',
         sort: 'surname'
       }
     }),

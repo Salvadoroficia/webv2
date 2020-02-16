@@ -1,5 +1,32 @@
 import Vue from 'vue'
 
+//import { BootstrapVue } from 'bootstrap-vue'
+//Vue.use(BootstrapVue)
+
+import { BButton, BForm, BFormGroup, BFormCheckbox, BFormInput,
+         BFormTextarea, BContainer, BCol, BRow, BCollapse, //dtoggle
+         BFormSelect, BCard, BModal, BDropdown, BDropdownItem, VBToggle
+} from 'bootstrap-vue'
+
+Vue.component('b-button', BButton)
+Vue.component('b-form', BForm)
+Vue.component('b-form-checkbox', BFormCheckbox)
+Vue.component('b-form-input', BFormInput)
+Vue.component('b-form-textarea', BFormTextarea)
+Vue.component('b-form-group', BFormGroup)
+Vue.component('b-container', BContainer)
+Vue.component('b-col', BCol)
+Vue.component('b-row', BRow)
+Vue.component('b-collapse', BCollapse)
+Vue.directive('b-toggle', VBToggle)
+Vue.component('b-form-select', BFormSelect)
+Vue.component('b-card', BCard)
+Vue.component('b-modal', BModal)
+Vue.component('b-dropdown', BDropdown)
+Vue.component('b-dropdown-item', BDropdownItem)
+
+
+/*
 import button from "bootstrap-vue/es/components/button/button"
 import bform from 'bootstrap-vue/es/components/form/form'
 import bformgroup from 'bootstrap-vue/es/components/form-group/form-group'
@@ -17,7 +44,7 @@ import bcard from 'bootstrap-vue/es/components/card/card'
 import bmodal from 'bootstrap-vue/es/components/modal/modal'
 import bdropdown from 'bootstrap-vue/es/components/dropdown/dropdown'
 import bdropdownitem from 'bootstrap-vue/es/components/dropdown/dropdown-item'
-
+*/
 import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap-vue/dist/bootstrap-vue.css'
 
@@ -34,7 +61,7 @@ Vue.component('ArrayField', ArrayField)
 Vue.component('DateField', DateField)
 Vue.component('TextField', TextField)
 Vue.component('SelectField', SelectField)
-
+/*
 Vue.component('b-button', button)
 Vue.component('b-form', bform)
 Vue.component('b-form-checkbox', bfcheckbox)
@@ -51,6 +78,4 @@ Vue.component('b-card', bcard)
 Vue.component('b-modal', bmodal)
 Vue.component('b-dropdown', bdropdown)
 Vue.component('b-dropdown-item', bdropdownitem)
-
-//Vue.use(BVToastPlugin)
-
+*/
