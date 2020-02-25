@@ -100,7 +100,8 @@ export default {
           code: 'absent',
           roles: ['admin', 'terapeuta']
       }
-      ].filter(x => x.roles.includes(this.role))
+      ]//.filter(x => x.roles.includes(this.role))
+      .filter(x => x.roles.reduce((prev, curr) => prev || this.role.startsWith(curr), false) == true)
     }
   },
   methods: {

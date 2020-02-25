@@ -35,7 +35,29 @@ export default {
                     regex: /.+/,
                     errorMsg: 'El campo es obligatorio',
                 },
-                dateOfBirth:{
+                sede: {
+                    component: 'SelectField',
+                    placeholder: 'Sede',
+                    required: true,
+                    errorMsg: 'El campo es obligatorio',
+                    opts: {
+                        options: [
+                            {
+                                value: 'murcia', text: 'Murcia'
+                            },
+                            {
+                                value: 'cartagena', text: 'Cartagena'
+                            },
+                            {
+                                value: 'puertoLumbreras', text: 'Puerto Lumbreras'
+                            },
+                            {
+                                value: 'aguilas', text: 'Águilas'
+                            },
+                        ],
+                    }
+                },
+                date_of_birth:{
                     placeholder: 'Fecha de nacimiento',
                     component: 'DateField',
                     opts: {

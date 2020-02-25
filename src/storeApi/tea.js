@@ -14,11 +14,11 @@ export default createApiStore({
       surname: '',
       father: null,
       mother: null,
-      dateOfBirth: '',
+      date_of_birth: '',
       school: ''
     },
     fetchOne: {
-      fields: 'name surname date_of_birth school father mother',
+      fields: 'name surname date_of_birth school father mother sede',
     },
     search: {
       surname: '',
@@ -48,5 +48,8 @@ export default createApiStore({
     maxAge: (v) => dayjs().startOf('day').subtract(parseInt(v) + 1, 'year').toISOString(),
     father: (v) => v &&  v.id,
     mother: (v) => v && v.id
+  },
+  computed: {
+    name_search: (doc) => latinize(doc.name + ' ' + doc.surname)
   }
 })

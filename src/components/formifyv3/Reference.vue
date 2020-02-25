@@ -28,6 +28,10 @@
 <script>
 import SearchGenerator from './SearchGenerator'
 
+function filterNull(obj){
+    return Object.entries(obj).reduce((a,[k,v]) => (v === null ? a : {...a, [k]:v}), {})
+}
+
 export default {
     props: ['namespace', 'item', 'field', 'opts', 'clicked', 'errorMsg', 'required'],
     components: {
@@ -74,6 +78,7 @@ export default {
                                                                     value: w
                                                                     })
             }else{
+                v = filterNull(v)
                 this.$store.commit(this.namespace + '/updateField', {dest: this.item, 
                                                                     field: this.field, 
                                                                     value: v

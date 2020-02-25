@@ -22,9 +22,9 @@ function signout(){
     store.dispatch('signout')
 }
 
-function createApiStore({path, initialState, mapping}){
+function createApiStore({path, initialState, mapping, computed}){
     const mutations = makeApiMutations(initialState)
-    const actions = makeApiCalls(path, mapping)
+    const actions = makeApiCalls(path, mapping, computed)
     return {
         namespaced: true,
         state: {
@@ -229,13 +229,20 @@ async function _fetch(path, mapping, {commit, state}, {fetch, dest, pagination, 
     }
 }
 
-async function _post(path, {commit, dispatch, state}, {from, fetch, dest, go, data}){
+function objectMap(object, source, mapFn) {
+    return Object.keys(object).reduce(function(result, key) {
+      result[key] = mapFn(source, key/*, object[key]*/)
+      return result
+    }, {})
+}
+
+async function _post(path, {commit, dispatch, state}, {computed, from, fetch, dest, go, data}){
     let body
     if(typeof from === 'string')
         body = {...state[from]}
     else
         body = from
-    body = {...body, ...data}
+    body = {...body, ...data, ...objectMap(computed, body, (doc, key)=>computed[key](doc))}
     delete body.id
     try{
         commit('posting', true)
@@ -264,14 +271,14 @@ async function _post(path, {commit, dispatch, state}, {from, fetch, dest, go, da
     }
 }
 
-async function _patch(path, {commit, state, dispatch}, {from, fetch, dest, data}){
+async function _patch(path, {commit, state, dispatch}, {computed, from, fetch, dest, data}){
     let aux
     if(typeof from === 'string')
         aux = {...state[from]}
     else
         aux = {...from}
     let {id, ...body} = aux
-    body = {...body, ...data}
+    body = {...body, ...data, ...objectMap(computed, body, (doc, key)=>computed[key](doc))}
     try{
         const response = await axios.patch(path + '/'  + id, body, {
             headers: {Authorization: "Bearer " + getJWT()}
@@ -337,7 +344,7 @@ async function _delete(path, {commit}, {id, dest}){
     }
 }
 
-function makeApiCalls(path, mapping){
+function makeApiCalls(path, mapping, computed){
     return {
         async aggregate({commit, state}, {fetch, dest, name}){
             await _aggregate(path, mapping, {commit, state}, {fetch, dest, name})
@@ -349,10 +356,10 @@ function makeApiCalls(path, mapping){
             await _fetch(path, mapping, {commit, state}, {fetch, dest, pagination, query})
         },
         async post({commit, dispatch, state}, {from, fetch, dest, go, data}){
-            await _post(path, {commit, dispatch, state}, {from, fetch, dest, go, data})
+            await _post(path, {commit, dispatch, state}, {computed, from, fetch, dest, go, data})
         },
         async patch({commit, state, dispatch}, {from, fetch, dest, data}){
-            await _patch(path, {commit, state, dispatch}, {from, fetch, dest, data})
+            await _patch(path, {commit, state, dispatch}, {computed, from, fetch, dest, data})
         },
         async save({dispatch, state}, {from, fetch, dest, go, data}){
             await _save({dispatch, state}, {from, fetch, dest, go, data})

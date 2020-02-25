@@ -1,5 +1,5 @@
 <template>
-    <reference v-bind="$props" :opts="opts" namespace="parent">
+    <reference v-bind="$props" :opts="opts">
          <template v-slot="{item}">
              <div>{{item.name}}, {{item.surname}}</div>
          </template>
@@ -10,7 +10,7 @@
 import Reference from './formifyv3/Reference'
 
 export default {
-    props: ['item', 'field'],
+    props: ['namespace', 'item', 'field'],
     components: {
         Reference
     },
