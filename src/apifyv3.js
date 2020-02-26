@@ -208,7 +208,7 @@ async function _fetch(path, mapping, {commit, state}, {fetch, dest, pagination, 
         }
     }
     //query = {...query, ...addQuery}
-    
+    console.log(query)
     try{
         const response = await axios.get(path, {
             headers: { Authorization: "Bearer " + getJWT() },
@@ -237,6 +237,7 @@ function objectMap(object, source, mapFn) {
 }
 
 async function _post(path, {commit, dispatch, state}, {computed, from, fetch, dest, go, data}){
+    computed = computed || {}
     let body
     if(typeof from === 'string')
         body = {...state[from]}
@@ -272,6 +273,7 @@ async function _post(path, {commit, dispatch, state}, {computed, from, fetch, de
 }
 
 async function _patch(path, {commit, state, dispatch}, {computed, from, fetch, dest, data}){
+    computed = computed || {}
     let aux
     if(typeof from === 'string')
         aux = {...state[from]}

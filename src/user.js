@@ -17,6 +17,7 @@ const getUserData = mem(function (arg){
 
 function setUserData(obj, persistence){
     mem.clear(getUserData)
+    console.log(JSON.stringify(obj))
     if(persistence)
         localStorage.setItem('userData', JSON.stringify(obj))
     else

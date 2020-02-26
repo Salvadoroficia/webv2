@@ -1,6 +1,7 @@
 <template>
     <div>
         <h2>Memorándum</h2>
+        <v-select v-model="therapist" :options="therapists"></v-select>
         <b-button variant="success" @click="newMem()">Nueva entrada en el memorandum</b-button>
         <div v-for="day in days" :key="day">
             <h3>{{day | myDate}}</h3>
@@ -20,10 +21,17 @@
 import dayjs from 'dayjs'
 import FormGenerator from '@/components/formifyv3/FormGenerator.vue'
 import TEAReference from '@/components/TEAReference.vue'
+import { getUserData } from '../user'
 
 export default {
+    watch:{
+        therapist: function(val){
+            console.log(val)
+        }
+    },
     data(){
         return {
+            therapist: null,
             show: false,
             schema: {
                 date: {
@@ -90,7 +98,9 @@ export default {
     },
     created(){
         this.$store.commit('memorandum/reset')
-        this.fetchData()
+        //this.fetchData()
+        const therapist_id = getUserData('therapist_id')
+        this.$store.dispatch('memorandum/fetch', {fetch: 'search', dest: 'items', query: {therapist_id}})
     },
     components: {
         FormGenerator
@@ -121,6 +131,9 @@ export default {
         }
     },
     computed: {
+        therapists(){
+            return []
+        },
         items(){
             return this.$store.getters['memorandum/items']('items')
         },

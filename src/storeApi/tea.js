@@ -36,7 +36,7 @@ export default createApiStore({
     modalSearch: {
       surname: '',
       query: ['surname'],
-      fields: 'name surname',
+      fields: 'name surname name_search',
       page: 1,
       limit: 30,
       sort: 'surname'

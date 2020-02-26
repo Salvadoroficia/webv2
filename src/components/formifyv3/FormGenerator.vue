@@ -6,6 +6,7 @@
             >
                 <component  :id="id"
                             :namespace="namespace"
+                            :multiple="schema[key].multiple"
                             :readOnly="schema[key].readOnly"
                             :clicked="clicked"
                             :item="item"

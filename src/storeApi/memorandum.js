@@ -23,7 +23,8 @@ export default createApiStore({
         query: ['tea_id', 'dateInit', 'dateEnd']
       },
       search: {
-        query: [],
+        therapist_id: null,
+        query: ['therapist_id'],
         fields: 'author tea date text absent absent_reason absent_type',
         sort: '-date'
       }

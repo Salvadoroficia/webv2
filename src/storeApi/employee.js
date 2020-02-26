@@ -1,3 +1,4 @@
+import latinize from 'latinize'
 import {createApiStore} from '../apifyv3'
 const prefix = process.env.VUE_APP_API_URI
 
@@ -16,7 +17,7 @@ export default createApiStore({
       },
       modalItems: [],
       fetchOne: {
-        fields: 'name surname role phone car sede email emailRepeat',
+        fields: 'name surname role phone car sede email email_repeat teas',
       },
       search: {
         surname: '',
@@ -38,5 +39,8 @@ export default createApiStore({
         sort: 'surname'
       }
     }),
-    mapping: {}
+    mapping: {},
+    computed: {
+      name_search: (doc) => latinize(doc.name + ' ' + doc.surname)
+    }
   })                            

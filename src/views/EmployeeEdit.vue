@@ -1,5 +1,6 @@
 <template>
     <div>
+        <h1>Empledado</h1>
         <form-generator @input="save()" namespace="employee" item="item" :schema="schema" :back="true"></form-generator>
     </div>
 </template>
@@ -43,11 +44,11 @@ export default {
                     errorMsg: 'El campo es obligatorio',
                     readOnly: true
                 },
-                emailRepeat: {
+                email_repeat: {
                     placeholder: 'Repite el email',
                     component: 'StringField',
                     readOnly: true,
-                    depends: (item) => item.email === item.emailRepeat,
+                    depends: (item) => item.email === item.email_repeat,
                     errorMsg: 'El email debe coincidir con el introducido anteriormente',
                 },
                 role:{

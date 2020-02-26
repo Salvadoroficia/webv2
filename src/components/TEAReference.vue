@@ -1,5 +1,5 @@
 <template>
-    <reference v-bind="$props" :opts="opts" namespace="tea">
+    <reference v-bind="$props" :opts="opts">
          <template v-slot="{item, removeItem, showRemove}">
              <div>{{item.name}} {{item.surname}} <span v-if="showRemove" class="remove-x" @click="removeItem(item)">x</span></div>
          </template>
@@ -10,7 +10,7 @@
 import Reference from './formifyv3/Reference'
 
 export default {
-    props: ['item', 'field', 'multiple'],
+    props: ['namespace', 'item', 'field', 'multiple'],
     components: {
         Reference
     },

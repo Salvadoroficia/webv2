@@ -70,6 +70,7 @@ export default {
             this.show = true
         },
         handleSelection(v){
+            console.log('--->', this.opts)
             if(this.opts.multiple){
                 if(this.x.map(x=>x.id).includes(v.id)) return
                 let w = [...this.x, v]
