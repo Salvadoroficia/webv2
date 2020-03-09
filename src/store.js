@@ -49,12 +49,12 @@ export default new Vuex.Store({
         email,
         password
       })
-      if(ret.data.error){ // TODO: incluir sede 
+      if(ret.data.error){
         commit('toast', {text: ret.data.error, variant: 'danger'})
       }else{
-        const {email, jwt, role, id, therapist_id} = ret.data
+        const {email, jwt, role, id, therapist_id, sede} = ret.data
         
-        setUserData({id, JWT: jwt, email, role, therapist_id}, persistence)
+        setUserData({id, JWT: jwt, email, role, therapist_id, sede}, persistence)
         router.push(router.currentRoute.query.nextUrl || {name: 'tea'})
       }
     }
